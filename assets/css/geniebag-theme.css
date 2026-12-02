@@ -11,7 +11,7 @@
   --gb-blue-accent: #1D4ED8;
   --gb-blue-soft: #EFF6FF;
   --gb-orange: #E8772E;       /* Used ONLY for primary CTAs */
-  --gb-orange-hover: #CF621E;
+  --gb-orange-hover: #F08A48; /* Lighter warm orange for 5.64:1 hover contrast with #0B2A5B */
 
   /* Neutral Greys */
   --gb-white: #FFFFFF;
@@ -71,7 +71,7 @@ body {
   background-color: var(--gb-white);
 }
 
-/* Minimum 44px tap targets for mobile accessibility */
+/* Minimum 44px tap targets for mobile & desktop accessibility */
 .theme-btn,
 .gb-btn-primary,
 .gb-btn-secondary,
@@ -80,8 +80,40 @@ body {
 .gbc-chip,
 .gbc-copy,
 .sidebar__toggle,
-.gb-footer__social {
+.gb-footer__social,
+#header-sticky .logo,
+#header-sticky .main-menu ul li a,
+.gb-footer__links a,
+.gbc-field input,
+.gbc-field select {
+  min-height: 48px !important;
+}
+
+#header-sticky .logo,
+#header-sticky .main-menu ul li a,
+.gb-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+}
+
+.gbc-consent {
+  position: relative;
+}
+
+.gbc-consent input[type="checkbox"] {
+  min-width: 44px;
   min-height: 44px;
+}
+
+.gbc-consent label {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.gbc-field__err {
+  color: #B91C1C !important;
 }
 
 .sidebar__toggle,
@@ -99,6 +131,13 @@ h1, h2, h3, h4, h5, h6,
 .gb-tiers__title {
   font-family: var(--gb-font-heading);
   color: var(--gb-navy);
+}
+
+/* Non-blocking preloader so FCP/LCP paint on first frame */
+#genie-initial-preloader {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 /* Skip to main content link (visible on focus only) */
@@ -144,44 +183,66 @@ textarea:focus-visible {
 }
 
 /* ---------- Three Standardised Button Styles ---------- */
-/* 1. Primary CTA: Warm Orange (#E8772E), filled */
+/* 1. Primary CTA: Warm Orange (#E8772E) with Deep Navy (#0B2A5B) text = 4.75:1 WCAG AA */
 .theme-btn,
 .gb-btn-primary,
-.gbh-cta__btn--light {
+.gbh-cta__btn--light,
+.offcanvas__book.theme-btn,
+#header-sticky .theme-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 44px;
   background-color: var(--gb-orange) !important;
-  color: var(--gb-white) !important;
+  color: var(--gb-navy) !important;
   border: 1.5px solid var(--gb-orange) !important;
   border-radius: var(--gb-radius-pill) !important;
-  padding: 13px 24px !important;
+  padding: 12px 24px !important;
   font-family: var(--gb-font-body);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.25;
   text-decoration: none;
   transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
 }
 
 .theme-btn .btn-title,
+.theme-btn i,
 .gb-btn-primary .btn-title,
-.gbh-cta__btn--light {
-  color: var(--gb-white) !important;
+.gb-btn-primary i,
+.gbh-cta__btn--light,
+.gbh-cta__btn--light i,
+.offcanvas__book.theme-btn,
+#header-sticky .theme-btn {
+  color: var(--gb-navy) !important;
 }
 
 .theme-btn:hover,
 .theme-btn:focus-visible,
+.theme-btn:active,
 .gb-btn-primary:hover,
 .gb-btn-primary:focus-visible,
+.gb-btn-primary:active,
 .gbh-cta__btn--light:hover,
-.gbh-cta__btn--light:focus-visible {
+.gbh-cta__btn--light:focus-visible,
+.gbh-cta__btn--light:active,
+.offcanvas__book.theme-btn:hover,
+#header-sticky .theme-btn:hover {
   background-color: var(--gb-orange-hover) !important;
   border-color: var(--gb-orange-hover) !important;
-  color: var(--gb-white) !important;
+  color: var(--gb-navy) !important;
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(232, 119, 46, 0.28);
+  box-shadow: 0 8px 20px rgba(11, 42, 91, 0.2);
+}
+
+.theme-btn:disabled,
+.theme-btn[aria-disabled="true"],
+.gb-btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  color: var(--gb-navy) !important;
 }
 
 /* 2. Secondary Button: Deep Navy (#0B2A5B) outline */

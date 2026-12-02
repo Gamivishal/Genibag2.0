@@ -1,6 +1,22 @@
 # Geniebag Solutions — Deployment & Maintenance Notes
 
-## 1. Vercel Environment Variables
+## 1. Source vs. Generated Assets
+- **Source files (edit these):**
+  - Shared layout partials: `scripts/sync-shared.js`
+  - CSS sources: `assets/css/*.css` (`geniebag-theme.css`, `home-v2.css`, `about-v2.css`, `services-v2.css`, `case-studies-v2.css`, `faq-v2.css`, `contact.css`, `legacy-sections.css`, `main.css`, vendor CSS)
+  - JS sources: `assets/js/*.js` (`main.js`, `about.js`, `contact.js`, vendor JS)
+- **Generated files (do not edit directly):**
+  - `assets/dist/site.min.css` (PurgeCSS + esbuild minified bundle of base/vendor/legacy/theme CSS)
+  - `assets/dist/*.min.css` and `assets/dist/*.min.js` (minified page CSS & `core.min.js`)
+
+## 2. Pre-Deploy Build Workflow
+Always run **both** commands before committing or deploying to Vercel:
+```bash
+npm run sync          # Injects shared header, offcanvas, skip link, CTA, footer, WhatsApp into all 8 HTML files
+npm run build:assets  # Purges unused CSS, minifies CSS & JS into assets/dist/, and links them in HTML
+```
+
+## 3. Vercel Environment Variables
 Set these in **Vercel Dashboard → Project Settings → Environment Variables** (see `.env.example`):
 
 | Variable | Required | Purpose |
@@ -10,18 +26,9 @@ Set these in **Vercel Dashboard → Project Settings → Environment Variables**
 | `CONTACT_FROM` | Recommended | Verified Resend sender (e.g. `Geniebag Website <website@geniebag.com>`). |
 | `LEADS_WEBHOOK_URL` | Optional | Google Sheets / Apps Script webhook URL to append each lead (`status: "New"`). |
 
-## 2. Keeping Shared Layout in Sync
-Header, offcanvas menu, skip link, closing CTA banner, footer, and floating WhatsApp button are managed centrally in `scripts/sync-shared.js`.
-
-After editing `scripts/sync-shared.js`, run:
-```bash
-npm run sync
-```
-This updates all 8 HTML files (`index.html`, `about.html`, `service.html`, `service-details.html`, `case-studies.html`, `faq.html`, `contact.html`, `404.html`).
-
-## 3. Testing the Contact Form After Deploy
-`npm run dev` serves static HTML/CSS/JS only and does **not** run `/api/contact`. After deploying to Vercel:
-1. Open `/contact` and submit an empty/invalid form to verify inline validation.
+## 4. Testing the Contact Form After Deploy
+`npm run dev` serves static files only and does **not** run `/api/contact`. After deploying to Vercel:
+1. Open `/contact` and submit an empty/invalid form to verify inline validation (`novalidate` + `contact.js` errors).
 2. Submit a valid test enquiry and confirm:
    - The success screen appears (`"Enquiry Received!"`).
    - An internal notification email arrives at `CONTACT_TO` with `[New Lead] HR Readiness Call`.

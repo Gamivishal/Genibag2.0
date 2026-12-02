@@ -203,7 +203,7 @@
 }
 
 .gb-dash {
-  color: #94A3B8;
+  color: var(--gb-muted);
 }
 
 /* Process & Confidentiality Strip */

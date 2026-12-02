@@ -4,9 +4,12 @@
   "description": "Geniebag Solutions - HR Compliance & Audit Consultancy",
   "scripts": {
     "dev": "node dev-server.js",
-    "sync": "node scripts/sync-shared.js"
+    "sync": "node scripts/sync-shared.js",
+    "build:assets": "node scripts/build-assets.js"
   },
   "devDependencies": {
-    "live-server": "^1.2.2"
+    "esbuild": "^0.28.2",
+    "live-server": "^1.2.2",
+    "purgecss": "^9.1.0"
   }
 }

@@ -1353,7 +1353,7 @@
                         display: grid;
                         place-items: center;
                         font-size: 15px;
-                        box-shadow: 0 4px 12px rgba(232, 91, 47, 0.45);
+                        box-shadow: 0 4px 12px rgba(29, 78, 216, 0.45);
                         z-index: 2;
                     }
                     .gb-method-card__body {
@@ -1412,7 +1412,7 @@
                     }
                     .gb-method__cta-btn:hover {
                         transform: translateY(-2px);
-                        box-shadow: 0 8px 20px rgba(232, 91, 47, 0.45);
+                        box-shadow: 0 8px 20px rgba(29, 78, 216, 0.45);
                     }
                     @media (max-width: 1199px) {
                         .gb-method__grid {
@@ -1528,7 +1528,7 @@
                     .gbh-register tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
                     .gbh-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; white-space: nowrap; }
                     .gbh-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-                    .gbh-pill--high { color: #FF8A73; background: rgba(239, 68, 68, 0.16); }
+                    .gbh-pill--high { color: #93C5FD; background: rgba(239, 68, 68, 0.16); }
                     .gbh-pill--med { color: #F5B95C; background: rgba(245, 165, 64, 0.16); }
 
                     @media (max-width: 1199px) {
@@ -1918,7 +1918,7 @@
                     .gbh-cta__card {
                         position: relative; overflow: hidden; border-radius: 28px; padding: 52px 56px;
                         background: linear-gradient(120deg, #1D4ED8 0%, #1D4ED8 55%, #1D4ED8 120%);
-                        box-shadow: 0 30px 60px rgba(204, 74, 34, 0.30);
+                        box-shadow: 0 30px 60px rgba(11, 42, 91, 0.30);
                         display: flex; align-items: center; justify-content: space-between; gap: 32px;
                     }
                     .gbh-cta__card::before {
@@ -2187,7 +2187,7 @@
                         transform: translateY(-3px);
                         box-shadow: 0 12px 28px rgba(17, 27, 56, 0.08);
                         border-left-color: #1D4ED8;
-                        border-color: rgba(242, 103, 58, 0.3);
+                        border-color: rgba(29, 78, 216, 0.3);
                     }
                     .gba-corp-val__head {
                         display: flex;
@@ -2273,8 +2273,8 @@
                         width: 44px;
                         height: 44px;
                         border-radius: 10px;
-                        background: rgba(242, 103, 58, 0.15);
-                        border: 1px solid rgba(242, 103, 58, 0.3);
+                        background: rgba(29, 78, 216, 0.15);
+                        border: 1px solid rgba(29, 78, 216, 0.3);
                         color: #1D4ED8;
                         display: flex;
                         align-items: center;
@@ -2497,150 +2497,25 @@
 
 /* From service.html */
 /* Service Deep-Dive Modal Styles */
-            .service-modal-backdrop {
-                position: fixed;
-                inset: 0;
-                background: rgba(17, 27, 56, 0.72);
-                backdrop-filter: blur(8px);
-                -webkit-backdrop-filter: blur(8px);
-                z-index: 999999;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 20px;
-                opacity: 0;
-                visibility: hidden;
-                transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            }
-            .service-modal-backdrop.is-open {
-                opacity: 1;
-                visibility: visible;
-            }
-            .service-modal-dialog {
-                width: 100%;
-                max-width: 840px;
-                max-height: 90vh;
-                display: flex;
-                transform: scale(0.92) translateY(20px);
-                transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            }
-            .service-modal-backdrop.is-open .service-modal-dialog {
-                transform: scale(1) translateY(0);
-            }
-            .service-modal-content {
-                background: #FFFFFF;
-                border-radius: 24px;
-                box-shadow: 0 25px 70px rgba(17, 27, 56, 0.28);
-                width: 100%;
-                overflow: hidden;
-                display: flex;
-                flex-direction: column;
-                max-height: 90vh;
-            }
-            .service-modal-header {
-                padding: 24px 32px;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                border-bottom: 1px solid #EDF2F7;
-                background: #FAFCFF;
-            }
-            .service-modal-badge {
-                background: #1D4ED8;
-                color: #FFFFFF;
-                font-size: 12px;
-                font-weight: 800;
-                letter-spacing: 0.08em;
-                padding: 4px 14px;
-                border-radius: 999px;
-            }
-            .service-modal-subtag {
-                font-size: 13.5px;
-                font-weight: 600;
-                color: #718096;
-            }
-            .service-modal-close {
-                background: rgba(17, 27, 56, 0.06);
-                border: none;
-                width: 38px;
-                height: 38px;
-                border-radius: 50%;
-                font-size: 24px;
-                line-height: 1;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: #111B38;
-                cursor: pointer;
-                transition: all 0.2s ease;
-            }
-            .service-modal-close:hover {
-                background: #1D4ED8;
-                color: #FFFFFF;
-                transform: rotate(90deg);
-            }
-            .service-modal-body {
-                padding: 32px;
-                overflow-y: auto;
-            }
-            .service-modal-title {
-                font-size: 26px;
-                font-weight: 800;
-                color: #111B38;
-                margin: 0 0 12px;
-                line-height: 1.25;
-            }
-            .service-modal-desc {
-                color: #4A5568;
-                font-size: 15px;
-                line-height: 1.7;
-                margin-bottom: 24px;
-            }
-            .service-modal-card {
-                background: #F8FAFD;
-                border: 1px solid #E2E8F0;
-                border-radius: 16px;
-                padding: 22px;
-                height: 100%;
-            }
-            .service-modal-section-title {
-                font-size: 15px;
-                font-weight: 700;
-                color: #111B38;
-                margin-bottom: 14px;
-            }
-            .service-modal-list {
-                list-style: none;
-                padding: 0;
-                margin: 0;
-                display: flex;
-                flex-direction: column;
-                gap: 12px;
-            }
-            .service-modal-list li {
-                font-size: 13.5px;
-                color: #2D3748;
-                line-height: 1.6;
-                display: flex;
-                align-items: flex-start;
-                gap: 10px;
-            }
-            .service-modal-list li i {
-                color: #0D9488;
-                margin-top: 4px;
-                font-size: 14px;
-                flex-shrink: 0;
-            }
-            .service-modal-deliverable-card {
-                background: linear-gradient(145deg, #111B38 0%, #1A274E 100%);
-                border-radius: 16px;
-                padding: 24px;
-                color: #FFFFFF;
-                height: 100%;
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-            }
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
             .service-deliverable-tag {
                 font-size: 11px;
                 font-weight: 800;
@@ -2662,45 +2537,16 @@
                 color: #CBD5E1;
                 margin: 0;
             }
-            .service-modal-footer {
-                padding: 20px 32px;
-                border-top: 1px solid #EDF2F7;
-                background: #FAFCFF;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                flex-wrap: wrap;
-                gap: 16px;
-            }
-            .service-modal-footer-note strong {
-                display: block;
-                font-size: 14px;
-                color: #111B38;
-            }
-            .service-modal-footer-note span {
-                font-size: 12.5px;
-                color: #718096;
-            }
-            .service-modal-btn-cancel {
-                background: transparent;
-                border: 1px solid #CBD5E1;
-                color: #4A5568;
-                padding: 10px 22px;
-                border-radius: 999px;
-                font-weight: 600;
-                font-size: 13.5px;
-                cursor: pointer;
-                transition: all 0.2s ease;
-            }
-            .service-modal-btn-cancel:hover {
-                background: #EDF2F7;
-                color: #111B38;
-            }
+            
+            
+            
+            
+            
             @media (max-width: 767px) {
-                .service-modal-header { padding: 18px 20px; }
-                .service-modal-body { padding: 20px; }
-                .service-modal-footer { padding: 16px 20px; flex-direction: column; align-items: stretch; }
-                .service-modal-footer > div { justify-content: flex-end; }
+                
+                
+                
+                
             }
 
 /* From service-details.html */
@@ -2710,7 +2556,7 @@
             }
             .module-card:target {
                 border-color: var(--gb-blue-accent) !important;
-                box-shadow: 0 10px 32px rgba(242, 103, 58, 0.18) !important;
+                box-shadow: 0 10px 32px rgba(29, 78, 216, 0.18) !important;
                 background: #FFFFFF !important;
             }
             @media (max-width: 575px) {

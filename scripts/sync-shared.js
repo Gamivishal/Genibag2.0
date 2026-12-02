@@ -32,7 +32,7 @@ function getOffcanvasHtml() {
                             </div>
                             <div class="offcanvas__close">
                                 <button type="button" aria-label="Close navigation menu">
-                                    <i class="fa-thin fa-times" aria-hidden="true"></i>
+                                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </div>
@@ -40,7 +40,7 @@ function getOffcanvasHtml() {
                             Geniebag Solutions is an HR compliance and governance partner for SMEs and growing organisations across manufacturing, hospitality, engineering, healthcare, IT, and BFSI.
                         </p>
                         <div class="offcanvas__cta">
-                            <a href="contact#contact-form" class="theme-btn offcanvas__book">Book a Free HR Readiness Call <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+                            <a href="contact#contact-form" class="theme-btn offcanvas__book">Book a Free HR Readiness Call <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                             <a href="mailto:info@geniebag.com" class="offcanvas__link"><i class="fa-solid fa-envelope" aria-hidden="true"></i> info@geniebag.com</a>
                             <!-- CLIENT INPUT NEEDED: phone (tel:) for offcanvas quick link -->
                         </div>
@@ -108,7 +108,7 @@ ${nav}
                                     </nav>
                                 </div>
                             </div>
-                            <a href="contact#contact-form" class="theme-btn header-bg">Book a Free HR Readiness Call <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+                            <a href="contact#contact-form" class="theme-btn header-bg">Book a Free HR Readiness Call <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                             <div class="header__hamburger my-auto">
                                 <button type="button" class="sidebar__toggle" aria-label="Open navigation menu">
                                     <span></span>
@@ -136,7 +136,7 @@ function getCtaHtml(ctaTitle) {
                                 <p class="gbh-cta__text">Start with a free 30-minute HR Readiness Call.</p>
                             </div>
                             <div class="gbh-cta__actions">
-                                <a href="contact#contact-form" class="gbh-cta__btn gbh-cta__btn--light">Book a Free HR Readiness Call <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+                                <a href="contact#contact-form" class="gbh-cta__btn gbh-cta__btn--light">Book a Free HR Readiness Call <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                                 <a href="https://wa.me/[PLACEHOLDER_NUMBER]?text=Hi%20Geniebag%2C%20I%27d%20like%20to%20discuss%20an%20HR%20compliance%20review." target="_blank" rel="noopener noreferrer" class="gbh-cta__btn gbh-cta__btn--ghost"><i class="fa-brands fa-whatsapp me-1" aria-hidden="true"></i> WhatsApp Us</a>
                             </div>
                         </div>
