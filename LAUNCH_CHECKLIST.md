@@ -10,6 +10,22 @@ Updated after full quality, consistency, image, and accessibility cleanup.
 - [ ] Verify `/api/contact` live after Vercel deploy (valid submission, invalid submission, internal notification email, visitor acknowledgement email, and lead log).
 - [ ] Run live Chrome DevTools mobile Lighthouse & 360px/390px/768px/1280px visual pass on the deployed URL.
 
+## 1B. Launch-Mode Rewritten Claims Pending Owner Confirmation
+
+In `MODE: "launch"` (`scripts/site-config.js`), unconfirmed `[CONFIRM WITH GENIEBAG]` and `[CONFIRM SLA]` claims were rewritten to safe, general wording. Once confirmed by Geniebag Solutions, restore the specific wording (or switch to confirmed values in `scripts/mode-content.js` / `scripts/sync-shared.js`):
+
+| Page | Location / Item | Original Specific Wording (`review` mode) | Safe `launch` Mode Wording |
+| :--- | :--- | :--- | :--- |
+| `about.html` | Confidentiality & Data Handling (Item 1) | Mutual NDA executed on request before any employee or payroll documents are shared. `[CONFIRM WITH GENIEBAG]` | Your information is handled confidentially and shared only with the assigned review team. |
+| `about.html` | Confidentiality & Data Handling (Item 2) | Restricted access limited strictly to the assigned review team on a need-to-know basis. `[CONFIRM WITH GENIEBAG]` | Employee and payroll records are reviewed discreetly using agreed document-sharing protocols. |
+| `about.html` | Confidentiality & Data Handling (Item 3) | Secure digital storage and controlled document-transfer protocols throughout the review. `[CONFIRM WITH GENIEBAG]` | Scope and confidentiality expectations are confirmed in writing before any review begins. |
+| `about.html` | Confidentiality & Data Handling (Item 4) | Client working files returned or permanently deleted at engagement closure. `[CONFIRM WITH GENIEBAG]` | Working access is limited strictly to the purpose of completing the agreed HR review. |
+| `faq.html` | Q: Do you work with companies outside Ahmedabad or Gujarat? | Yes. While our head office is in Ahmedabad, Gujarat, we support clients across India and international markets through virtual document reviews, remote leadership readouts, and on-site visits where required. `[CONFIRM WITH GENIEBAG]` | Yes. While our head office is in Ahmedabad, Gujarat, we work with organisations across India and international markets based on the agreed engagement scope. |
+| `faq.html` | Q: How long does each engagement take? | An HR Health Check typically takes 5 to 7 business days, while a Comprehensive HR Audit generally takes 1 to 3 weeks depending on headcount, number of locations, and sampling scope. Governance & Implementation Support runs on agreed milestones or a monthly cadence. `[CONFIRM WITH GENIEBAG]` | Engagement timelines depend on your workforce size, number of operating locations, and review scope. A clear schedule is agreed with you during the initial HR Readiness Call. |
+| `faq.html` | Q: How is pricing decided? | Fees are scoped proportionately based on your employee strength, number of operating locations, industry complexity, and the package selected. You receive a clear, custom quote after the initial readiness call with no hidden retainers. `[CONFIRM WITH GENIEBAG]` | Pricing is customised based on your employee strength, operating locations, and the package selected, and is confirmed in a tailored proposal after the readiness call. |
+| `faq.html` | Q: How do you keep our employee information confidential? | All reviews are governed by mutual NDA on request, with access restricted strictly to the assigned review team. We use secure document-handling protocols and representative sampling, and client working files are returned or deleted at engagement closure. `[CONFIRM WITH GENIEBAG]` | Your information is handled confidentially and shared only with the review team, with document-handling expectations confirmed before any records are shared. |
+| `contact.html` | Hero SLA subtitle | Tell us a little about your business. We'll respond within one business day. `[CONFIRM SLA]` | Tell us a little about your business. We'll get back to you promptly. |
+
 ## 2. Content & Client Inputs Required
 
 | File | Line | Marker | Context / What Is Needed |
