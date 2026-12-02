@@ -55,7 +55,7 @@
                     rio.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+        }, { threshold: 0.05, rootMargin: "0px 0px 20% 0px" });
         revealEls.forEach(function (el) { rio.observe(el); });
     }
 

@@ -9,10 +9,16 @@
   - `assets/dist/site.min.css` (PurgeCSS + esbuild minified bundle of base/vendor/legacy/theme CSS)
   - `assets/dist/*.min.css` and `assets/dist/*.min.js` (minified page CSS & `core.min.js`)
 
-## 2. Pre-Deploy Build Workflow
-Always run **both** commands before committing or deploying to Vercel:
+## 2. Review vs. Launch Mode (`scripts/site-config.js`)
+Site-wide contact details, logo paths, package pricing, and `MODE` live in `scripts/site-config.js`:
+- `MODE: "review"` *(default)* — Shows clearly labelled `[SAMPLE - REPLACE WITH REAL CLIENT DATA]` case studies and `[PLACEHOLDER]` proof/testimonial slots for stakeholder review. Empty contact/pricing/booking fields are still omitted so no broken links or `₹[PLACEHOLDER]` strings appear.
+- `MODE: "launch"` — Hides all unverified `[PLACEHOLDER]`, `[SAMPLE]`, and `[CONFIRM]` blocks, removes `Case Studies` from nav/footer when `hasRealCaseStudies` is `false`, and adds `noindex` to `case-studies.html`.
+
+To switch modes or update contact details:
+1. Edit `scripts/site-config.js`.
+2. Run:
 ```bash
-npm run sync          # Injects shared header, offcanvas, skip link, CTA, footer, WhatsApp into all 8 HTML files
+npm run sync          # Injects shared header, offcanvas, skip link, CTA, footer, and mode blocks
 npm run build:assets  # Purges unused CSS, minifies CSS & JS into assets/dist/, and links them in HTML
 ```
 

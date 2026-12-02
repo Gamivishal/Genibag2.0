@@ -75,26 +75,39 @@ body {
 .theme-btn,
 .gb-btn-primary,
 .gb-btn-secondary,
+.gb-btn-secondary--dark,
+.gb-link-btn,
 .gb-faq-tab,
 .gb-faq-trigger,
 .gbc-chip,
 .gbc-copy,
 .sidebar__toggle,
 .gb-footer__social,
+.gb-footer__link,
 #header-sticky .logo,
 #header-sticky .main-menu ul li a,
 .gb-footer__links a,
 .gbc-field input,
 .gbc-field select {
-  min-height: 48px !important;
+  min-height: 44px !important;
 }
 
 #header-sticky .logo,
 #header-sticky .main-menu ul li a,
-.gb-footer__links a {
+.gb-footer__links a,
+.gb-link-btn,
+.gb-footer__link {
   display: inline-flex;
   align-items: center;
   min-width: 44px;
+}
+
+#header-sticky .main-menu ul li a {
+  padding: 8px 10px;
+}
+
+.gb-footer__links a {
+  padding: 6px 4px;
 }
 
 .gbc-consent {
@@ -189,11 +202,14 @@ textarea:focus-visible {
 .gbh-cta__btn--light,
 .offcanvas__book.theme-btn,
 #header-sticky .theme-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
+  position: relative;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  height: auto !important;
+  min-height: 46px !important;
+  max-width: 100%;
   background-color: var(--gb-orange) !important;
   color: var(--gb-navy) !important;
   border: 1.5px solid var(--gb-orange) !important;
@@ -202,9 +218,34 @@ textarea:focus-visible {
   font-family: var(--gb-font-body);
   font-size: 15px;
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.3;
+  white-space: normal !important;
+  text-align: center;
   text-decoration: none;
   transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+/* Override legacy template absolute circular arrow overlays so icons sit cleanly beside text */
+.theme-btn .btn-arrow-left {
+  display: none !important;
+}
+
+.theme-btn .btn-arrow-right,
+.gb-btn-primary .btn-arrow-right {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .theme-btn .btn-title,
@@ -245,28 +286,31 @@ textarea:focus-visible {
   color: var(--gb-navy) !important;
 }
 
-/* 2. Secondary Button: Deep Navy (#0B2A5B) outline */
+/* 2a. Secondary Button (Light Backgrounds): Deep Navy (#0B2A5B) outline */
 .gb-btn-secondary,
 .theme-btn.gb-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  min-height: 46px !important;
   background-color: transparent !important;
   color: var(--gb-navy) !important;
   border: 1.5px solid var(--gb-navy) !important;
   border-radius: var(--gb-radius-pill) !important;
-  padding: 13px 24px !important;
+  padding: 12px 24px !important;
   font-family: var(--gb-font-body);
   font-size: 15px;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.3;
+  white-space: normal !important;
   text-decoration: none;
   transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
 }
 
 .gb-btn-secondary .btn-title,
-.theme-btn.gb-btn-secondary .btn-title {
+.theme-btn.gb-btn-secondary .btn-title,
+.theme-btn.gb-btn-secondary i {
   color: var(--gb-navy) !important;
 }
 
@@ -281,8 +325,53 @@ textarea:focus-visible {
 }
 
 .gb-btn-secondary:hover .btn-title,
-.theme-btn.gb-btn-secondary:hover .btn-title {
+.theme-btn.gb-btn-secondary:hover .btn-title,
+.theme-btn.gb-btn-secondary:hover i {
   color: var(--gb-white) !important;
+}
+
+/* 2b. Secondary Button (Dark Hero / Dark Band Backgrounds): White text & border */
+.gb-btn-secondary--dark,
+.theme-btn.gb-btn-secondary--dark {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  min-height: 46px !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: var(--gb-white) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+  border-radius: var(--gb-radius-pill) !important;
+  padding: 12px 24px !important;
+  font-family: var(--gb-font-body);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: normal !important;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.gb-btn-secondary--dark .btn-title,
+.theme-btn.gb-btn-secondary--dark .btn-title,
+.theme-btn.gb-btn-secondary--dark i {
+  color: var(--gb-white) !important;
+}
+
+.gb-btn-secondary--dark:hover,
+.gb-btn-secondary--dark:focus-visible,
+.theme-btn.gb-btn-secondary--dark:hover,
+.theme-btn.gb-btn-secondary--dark:focus-visible {
+  background-color: var(--gb-white) !important;
+  border-color: var(--gb-white) !important;
+  color: var(--gb-navy) !important;
+  transform: translateY(-1px);
+}
+
+.gb-btn-secondary--dark:hover .btn-title,
+.theme-btn.gb-btn-secondary--dark:hover .btn-title,
+.theme-btn.gb-btn-secondary--dark:hover i {
+  color: var(--gb-navy) !important;
 }
 
 /* 3. Text Link */
@@ -361,21 +450,76 @@ textarea:focus-visible {
   outline: none;
 }
 
-/* ---------- Header & Navigation ---------- */
+/* ---------- Header & Navigation (Top + Sticky + Offcanvas) ---------- */
 #header-sticky.header-1 {
   background-color: var(--gb-white);
   border-bottom: 1px solid var(--gb-border-light);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 #header-sticky .main-menu ul li a {
   font-family: var(--gb-font-body);
   font-weight: 600;
   color: var(--gb-navy);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
 }
 
-#header-sticky .main-menu ul li.active > a,
-#header-sticky .main-menu ul li a:hover {
+#header-sticky .main-menu ul li.active > a {
   color: var(--gb-blue-accent);
+  border-bottom-color: var(--gb-blue-accent);
+}
+
+#header-sticky .main-menu ul li a:hover,
+#header-sticky .main-menu ul li a:focus-visible {
+  color: var(--gb-blue-accent);
+}
+
+/* Sticky Dark Navy State: White text, light accent underline, light hamburger */
+#header-sticky.header-1.sticky {
+  background-color: var(--gb-navy) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 10px 28px rgba(7, 29, 66, 0.28);
+}
+
+#header-sticky.header-1.sticky .main-menu ul li a {
+  color: var(--gb-white) !important;
+}
+
+#header-sticky.header-1.sticky .main-menu ul li.active > a {
+  color: var(--gb-white) !important;
+  border-bottom-color: var(--gb-orange) !important;
+}
+
+#header-sticky.header-1.sticky .main-menu ul li a:hover,
+#header-sticky.header-1.sticky .main-menu ul li a:focus-visible {
+  color: #93C5FD !important;
+}
+
+#header-sticky.header-1.sticky .sidebar__toggle span {
+  background-color: var(--gb-white) !important;
+}
+
+/* Light-on-dark logo slot */
+.gb-logo--light {
+  display: none;
+}
+
+#header-sticky.sticky .gb-logo--dark {
+  display: none;
+}
+
+#header-sticky.sticky .gb-logo--light {
+  display: inline-block;
+  filter: brightness(0) invert(1);
+}
+
+/* Scroll-reveal safety: never hide large sections at opacity 0 */
+.wow,
+[data-reveal] {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition-duration: 0.35s !important;
 }
 
 /* ---------- Shared Footer ---------- */

@@ -5,6 +5,7 @@ Updated after full quality, consistency, image, and accessibility cleanup.
 **Total items to resolve before launch:** 175 (0 lorem ipsum found)
 
 ## 1. Environment & Post-Deploy API Checks
+- [ ] **Confirm Official Logo & Brand Name:** Confirm with the owner whether the official brand/logo is **"GENIEBAG SOLUTIONS (The Management Basket)"** or **"GENIEBAG HR & OUTSOURCING SOLUTIONS"**, and update `logo` / `logoLight` in `scripts/site-config.js` (add light-on-dark logo file for sticky header).
 - [ ] Set `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`, and optional `LEADS_WEBHOOK_URL` in Vercel Project Settings (see `DEPLOY_NOTES.md` and `.env.example`).
 - [ ] Verify `/api/contact` live after Vercel deploy (valid submission, invalid submission, internal notification email, visitor acknowledgement email, and lead log).
 - [ ] Run live Chrome DevTools mobile Lighthouse & 360px/390px/768px/1280px visual pass on the deployed URL.
