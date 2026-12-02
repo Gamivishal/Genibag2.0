@@ -500,6 +500,15 @@ textarea:focus-visible {
   background-color: var(--gb-white) !important;
 }
 
+#header-sticky.header-1:not(.sticky) .sidebar__toggle span {
+  background-color: var(--gb-navy) !important;
+}
+
+body.gbc-page #header-sticky.header-1:not(.sticky) {
+  background: var(--gb-white) !important;
+  border-bottom: 1px solid rgba(11, 42, 91, 0.08) !important;
+}
+
 /* Light-on-dark logo slot (strictly one logo visible at a time) */
 #header-sticky .logo .gb-logo--dark {
   display: inline-block !important;
@@ -516,6 +525,28 @@ textarea:focus-visible {
 #header-sticky.sticky .logo .gb-logo--light {
   display: inline-block !important;
   filter: brightness(0) invert(1);
+}
+
+/* Mobile/tablet header: hide desktop CTA button so logo + hamburger never collide */
+@media (max-width: 1199px) {
+  #header-sticky .header-right .theme-btn.header-bg {
+    display: none !important;
+  }
+  #header-sticky .logo img {
+    max-width: 165px;
+    height: auto;
+  }
+}
+
+/* Inner-page dark hero breadcrumb contrast */
+.breadcrumb-wrapper .breadcrumb-list li,
+.breadcrumb-wrapper .breadcrumb-list li a,
+.breadcrumb-wrapper .breadcrumb-list li:last-child,
+.breadcrumb-wrapper .breadcrumb-list li[aria-current="page"],
+.gba-crumb li[aria-current="page"],
+.gbs-crumb li[aria-current="page"],
+.gbf-crumb li[aria-current="page"] {
+  color: rgba(255, 255, 255, 0.92) !important;
 }
 
 /* Scroll-reveal safety: never hide large sections at opacity 0 */
