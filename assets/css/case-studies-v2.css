@@ -1,0 +1,272 @@
+/* ==========================================================================
+   Geniebag Solutions — Case Studies & Proof Styles (case-studies-v2.css)
+   Uses design tokens from assets/css/geniebag-theme.css.
+   ========================================================================== */
+
+.gb-cs-hero {
+  background: linear-gradient(135deg, var(--gb-navy) 0%, var(--gb-navy-dark) 100%);
+  padding: 132px 0 72px;
+  color: var(--gb-white);
+}
+
+.gb-cs-hero__crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #CBD5E1;
+  margin-bottom: 14px;
+}
+
+.gb-cs-hero__crumb a {
+  color: #E2E8F0;
+  text-decoration: none;
+}
+
+.gb-cs-hero__title {
+  color: var(--gb-white) !important;
+  font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.18;
+  max-width: 780px;
+  margin: 0 0 16px;
+}
+
+.gb-cs-hero__sub {
+  color: #E2E8F0;
+  font-size: 16.5px;
+  line-height: 1.65;
+  max-width: 660px;
+  margin: 0 0 24px;
+}
+
+/* Logo Wall Placeholder */
+.gb-logo-wall {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+}
+
+.gb-logo-wall__item {
+  height: 76px;
+  border: 1.5px dashed var(--gb-border);
+  border-radius: var(--gb-radius-md);
+  background: var(--gb-white);
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gb-muted);
+}
+
+/* Sample Case Study Cards */
+.gb-cs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.gb-cs-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--gb-white);
+  border: 1.5px dashed var(--gb-border);
+  border-radius: var(--gb-radius-lg);
+  padding: 32px 24px 26px;
+  box-shadow: var(--gb-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gb-cs-ribbon {
+  position: absolute;
+  top: 14px;
+  right: -30px;
+  transform: rotate(35deg);
+  background: var(--gb-blue-accent);
+  color: var(--gb-white);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 36px;
+}
+
+.gb-cs-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.gb-cs-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--gb-radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--gb-blue-soft);
+  color: var(--gb-navy);
+}
+
+.gb-cs-pill--size {
+  background: var(--gb-bg-muted);
+  color: var(--gb-text);
+}
+
+.gb-cs-sample-note {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #9A3412;
+  background: #FFEDD5;
+  padding: 4px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.gb-cs-card h3 {
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.gb-cs-card dl {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.gb-cs-card dt {
+  font-weight: 800;
+  color: var(--gb-navy);
+  margin-top: 8px;
+}
+
+.gb-cs-card dd {
+  margin: 0;
+  color: var(--gb-text);
+}
+
+/* Case Study Detail Template */
+.gb-cs-detail {
+  background: var(--gb-white);
+  border: 1.5px dashed var(--gb-border);
+  border-radius: var(--gb-radius-lg);
+  padding: 36px 32px;
+  box-shadow: var(--gb-shadow-sm);
+}
+
+.gb-cs-detail__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.gb-cs-detail__box {
+  background: var(--gb-bg-soft);
+  border: 1px solid var(--gb-border-light);
+  border-radius: var(--gb-radius-md);
+  padding: 18px;
+}
+
+.gb-cs-detail__box h4 {
+  font-size: 13.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gb-blue-accent);
+  margin: 0 0 6px;
+}
+
+.gb-cs-detail__box p {
+  font-size: 14px;
+  color: var(--gb-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Testimonials */
+.gb-cs-testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.gb-cs-testi {
+  background: var(--gb-white);
+  border: 1.5px dashed var(--gb-border);
+  border-radius: var(--gb-radius-lg);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.gb-cs-testi blockquote {
+  font-size: 14.5px;
+  color: var(--gb-text);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.gb-cs-testi__person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gb-cs-testi__avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--gb-bg-muted);
+  border: 1px dashed var(--gb-border);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gb-muted);
+  flex-shrink: 0;
+}
+
+.gb-cs-testi__name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--gb-navy);
+  margin: 0;
+}
+
+.gb-cs-testi__role {
+  font-size: 13px;
+  color: var(--gb-muted);
+  margin: 0;
+}
+
+@media (max-width: 1199.98px) {
+  .gb-logo-wall {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .gb-cs-grid,
+  .gb-cs-detail__grid,
+  .gb-cs-testi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .gb-logo-wall {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gb-cs-detail {
+    padding: 24px 18px;
+  }
+}

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
     <!--<< Header Area >>-->
         <head>
@@ -53,9 +53,15 @@
         <!--<< Nice Select.css >>-->
         <!--<< Main.css >>-->
         <link rel="stylesheet" href="assets/css/main.css">
+        <link rel="stylesheet" href="assets/css/legacy-sections.css">
+        <link rel="stylesheet" href="assets/css/geniebag-theme.css">
                             
+            <meta name="robots" content="noindex">
     </head>
     <body class="body-bg-1">
+<!-- GB:SHARED:SKIP:START -->
+<a href="#smooth-content" class="gb-skip-link">Skip to main content</a>
+<!-- GB:SHARED:SKIP:END -->
 
         <!-- Back To Top Start -->
                 <!-- Geniebag Dual Loaders: Loader 1 (Initial Visit) & Loader 2 (Menu Change) Start -->
@@ -89,9 +95,8 @@
          <!-- Back To Top Start -->
         <button id="back-top" class="back-to-top">
             <i class="fa-regular fa-arrow-up"></i>
-        </button>
-
-        <!-- Offcanvas Area Start -->
+        </button><!-- GB:SHARED:OFFCANVAS:START -->
+<!-- Offcanvas Area Start -->
         <div class="fix-area">
             <div class="offcanvas__info">
                 <div class="offcanvas__wrapper">
@@ -99,69 +104,66 @@
                         <div class="offcanvas__top d-flex justify-content-between align-items-center">
                             <div class="offcanvas__logo">
                                 <a href="/">
-                                    <img src="assets/img/logo/Logo2.png" alt="Geniebag Solutions">
+                                    <img src="assets/img/logo/Logo2.webp" alt="Geniebag Solutions" width="200" height="56">
                                 </a>
                             </div>
                             <div class="offcanvas__close">
-                                <button>
-                                    <i class="fa-thin fa-times"></i>
+                                <button type="button" aria-label="Close navigation menu">
+                                    <i class="fa-thin fa-times" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </div>
                         <p class="text d-none d-xl-block">
-                            Geniebag Solutions provides practical, proportionate, and people-aware HR compliance, audit, and advisory services. Clarity for your people. Confidence for your business.
+                            Geniebag Solutions is an HR compliance and governance partner for SMEs and growing organisations across manufacturing, hospitality, engineering, healthcare, IT, and BFSI.
                         </p>
                         <div class="offcanvas__cta">
-                            <a href="contact#contact-form" class="theme-btn offcanvas__book">Book a scoping call <i class="fa-solid fa-arrow-up-right"></i></a>
+                            <a href="contact#contact-form" class="theme-btn offcanvas__book">Book a Free HR Readiness Call <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
                             <a href="mailto:info@geniebag.com" class="offcanvas__link"><i class="fa-solid fa-envelope" aria-hidden="true"></i> info@geniebag.com</a>
-                            <!-- Phone (audit D3): add once the client confirms the number, e.g.
-                            <a href="tel:+910000000000" class="offcanvas__link"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 00000 00000</a> -->
+                            <!-- CLIENT INPUT NEEDED: phone (tel:) for offcanvas quick link -->
                         </div>
                         <div class="mobile-menu fix"></div>
                         <div class="off-contact-info">
                             <span class="info-title">Contact Info</span>
                             <div class="contact-details">
-                                <span class="sub-info">Email</span>
-                                <p>
-                                    <a href="mailto:info@geniebag.com">info@geniebag.com</a>
-                                </p>
+                                <span class="sub-info">Head Office</span>
+                                <p>304 Aniket Complex, above Metro Showroom, opp. Jain Derasar, Girish Coldrink Cross Road, C.G. Road, Ahmedabad 380009</p>
                             </div>
                             <div class="contact-details">
-                                <span class="sub-info">Consultation</span>
-                                <p>
-                                    By appointment &bull; Scoping calls available
-                                </p>
+                                <span class="sub-info">Email</span>
+                                <p><a href="mailto:info@geniebag.com">info@geniebag.com</a></p>
                             </div>
-                            <!-- CLIENT INPUT NEEDED: phone, registered address, business hours, legal entity name and registration number -->
+                            <div class="contact-details">
+                                <span class="sub-info">Phone</span>
+                                <p>[PLACEHOLDER_PHONE]</p>
+                                <!-- CLIENT INPUT NEEDED: phone, business hours, legal entity name and registration number -->
+                            </div>
                         </div>
                     </div>
                     <div class="social-icon-list">
-                            <span class="follow-title">
-                                Connect:
-                            </span>
-                            <div class="social-icon d-flex align-items-center">
-                                <a href="mailto:info@geniebag.com" aria-label="Email Geniebag Solutions"><i class="fa-solid fa-envelope"></i></a>
-                                <!-- CLIENT INPUT NEEDED: company social profile URLs (LinkedIn, Twitter, Facebook) -->
-                            </div>
+                        <span class="follow-title">Connect:</span>
+                        <div class="social-icon d-flex align-items-center">
+                            <a href="mailto:info@geniebag.com" aria-label="Email Geniebag Solutions"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+                            <!-- CLIENT INPUT NEEDED: company social profile URLs (LinkedIn, Twitter, Facebook) -->
                         </div>
+                    </div>
                 </div>
             </div>
         </div>
         <div class="offcanvas__overlay"></div>
-
-        <!-- Header Section Start -->
+<!-- GB:SHARED:OFFCANVAS:END --><!-- GB:SHARED:HEADER:START -->
+<!-- Header Section Start -->
         <header id="header-sticky" class="header-1">
             <div class="container">
                 <div class="mega-menu-wrapper">
                     <div class="header-main">
                         <a href="/" class="logo">
-                            <img src="assets/img/logo/Logo2.png" alt="Geniebag Solutions">
+                            <img src="assets/img/logo/Logo2.webp" alt="Geniebag Solutions" width="200" height="56">
                         </a>
                         <div class="header-right d-flex justify-content-end align-items-center">
                             <div class="mean__menu-wrapper">
-                            <div class="main-menu">
-                                <nav id="mobile-menu">
-                                    <ul>
+                                <div class="main-menu">
+                                    <nav id="mobile-menu" aria-label="Primary Navigation">
+                                        <ul>
                                         <li class="">
                                             <a href="/">Home</a>
                                         </li>
@@ -169,169 +171,162 @@
                                             <a href="about">About Us</a>
                                         </li>
                                         <li class="">
-                                            <a href="service">Our Services</a>
+                                            <a href="service">Services</a>
+                                        </li>
+                                        <li class="">
+                                            <a href="case-studies">Case Studies</a>
                                         </li>
                                         <li class="">
                                             <a href="faq">FAQ</a>
                                         </li>
                                         <li class="">
-                                            <a href="contact">Contact Us</a>
+                                            <a href="contact">Contact</a>
                                         </li>
-                                    </ul>
-                                </nav>
-                            </div>
-                        </div>
-                            <a href="contact#contact-form" class="theme-btn header-bg">Book a scoping call <i class="fa-solid fa-arrow-up-right"></i></a>
-                            <div class="header__hamburger my-auto">
-                                <div class="sidebar__toggle">
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
+                                        </ul>
+                                    </nav>
                                 </div>
+                            </div>
+                            <a href="contact#contact-form" class="theme-btn header-bg">Book a Free HR Readiness Call <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+                            <div class="header__hamburger my-auto">
+                                <button type="button" class="sidebar__toggle" aria-label="Open navigation menu">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </header>
+<!-- GB:SHARED:HEADER:END -->
         <div id="smooth-wrapper">
             <div id="smooth-content">
-
             <!-- Breadcrumb Section Start -->
-            <section class="breadcrumb-wrapper bg-cover fix" style="background: linear-gradient(135deg, #111B34 0%, #1a294d 100%); padding: 80px 0 60px;">
+            <section class="breadcrumb-wrapper bg-cover fix gb-u-67">
                 <div class="container">
                     <div class="page-heading">
-                        <ul class="breadcrumb-list wow fadeInUp d-flex align-items-center gap-2 mb-3" style="list-style: none; padding: 0; color: #CBD5E1; font-size: 14px;">
-                            <li><i class="fa-solid fa-house" style="color: var(--theme);"></i> <a href="/" style="color: #ffffff; text-decoration: none;">Home</a></li>
-                            <li><i class="fa-solid fa-chevron-right" style="font-size: 11px;"></i></li>
-                            <li style="color: var(--theme);">404 Error</li>
+                        <ul class="breadcrumb-list wow fadeInUp d-flex align-items-center gap-2 mb-3 gb-u-68">
+                            <li><i class="fa-solid fa-house gb-u-30"></i> <a class="gb-u-69" href="/">Home</a></li>
+                            <li><i class="fa-solid fa-chevron-right gb-u-70"></i></li>
+                            <li class="gb-u-71">404 Error</li>
                         </ul>
-                        <h1 class="breadcrumb-title split-title" style="color: #ffffff; font-size: 38px; font-weight: 800;">Page Not Found</h1>
+                        <h1 class="breadcrumb-title split-title gb-u-72">Page Not Found</h1>
                     </div>
                 </div>
             </section>
 
             <!-- Error Section Start -->
-            <section class="error-section section-padding fix" style="padding: 100px 0; background: #ffffff;">
+            <section class="error-section section-padding fix gb-u-73">
                 <div class="container text-center">
-                    <div class="error-content" style="max-width: 600px; margin: 0 auto;">
-                        <div class="error-code" aria-hidden="true" style="font-size: clamp(72px, 18vw, 120px); font-weight: 900; color: var(--theme); line-height: 1; margin-bottom: 20px;">404</div>
-                        <h2 style="font-size: clamp(22px, 5vw, 28px); font-weight: 800; color: var(--header); margin-bottom: 16px;">Oops! Page Not Found</h2>
-                        <p style="color: var(--text); font-size: 16px; line-height: 1.7; margin-bottom: 30px;">
+                    <div class="error-content gb-u-74">
+                        <div class="error-code gb-u-75" aria-hidden="true">404</div>
+                        <h2 class="gb-u-76">Oops! Page Not Found</h2>
+                        <p class="gb-u-77">
                             The page you are looking for might have been moved, renamed, or is temporarily unavailable. Let us guide you back to our HR compliance resources.
                         </p>
                         <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
-                            <a href="/" class="theme-btn" style="background: var(--theme) !important; color: #ffffff !important; padding: 14px 28px; border: none;">
-                                <span class="btn-title" style="color: #ffffff !important; font-weight: 700;">Back to Homepage</span>
+                            <a href="/" class="theme-btn">
+                                <span class="btn-title">Back to Homepage</span>
                             </a>
-                            <a href="contact" class="theme-btn" style="background: var(--header) !important; color: #ffffff !important; padding: 14px 28px; border: none;">
-                                <span class="btn-title" style="color: #ffffff !important; font-weight: 700;">Contact Support</span>
+                            <a href="contact#contact-form" class="theme-btn gb-btn-secondary">
+                                <span class="btn-title">Book a Free HR Readiness Call</span>
                             </a>
                         </div>
                     </div>
                 </div>
-            </section>
-            <!-- Closing Call to Action Banner (Slide 12) - Redesigned -->
-            <section class="gbh-cta">
-                <div class="gbh-wrap">
-                    <div class="gbh-cta__card wow fadeInUp" data-wow-delay=".1s">
-                        <span class="gbh-cta__ring gbh-cta__ring--1" aria-hidden="true"></span>
-                        <span class="gbh-cta__ring gbh-cta__ring--2" aria-hidden="true"></span>
-                        <div class="gbh-cta__copy">
-                            <span class="gbh-cta__kicker">Let's make HR</span>
-                            <h2 class="gbh-cta__title">clearer, stronger, ready.</h2>
-                            <p class="gbh-cta__text">Start with a conversation about your people, processes, and compliance priorities.</p>
-                        </div>
-                        <div class="gbh-cta__actions">
-                            <a href="contact#contact-form" class="gbh-cta__btn gbh-cta__btn--light">Book a scoping call <i class="fa-solid fa-arrow-up-right"></i></a>
-                            <a href="service" class="gbh-cta__btn gbh-cta__btn--ghost">Explore Services</a>
+            </section><!-- GB:SHARED:CTA:START -->
+<!-- Closing Call to Action Banner -->
+                <section class="gbh-cta">
+                    <div class="gbh-wrap">
+                        <div class="gbh-cta__card wow fadeInUp" data-wow-delay=".1s">
+                            <span class="gbh-cta__ring gbh-cta__ring--1" aria-hidden="true"></span>
+                            <span class="gbh-cta__ring gbh-cta__ring--2" aria-hidden="true"></span>
+                            <div class="gbh-cta__copy">
+                                <span class="gbh-cta__kicker">HR Readiness Assessment</span>
+                                <h2 class="gbh-cta__title">Not sure where your HR gaps are?</h2>
+                                <p class="gbh-cta__text">Start with a free 30-minute HR Readiness Call.</p>
+                            </div>
+                            <div class="gbh-cta__actions">
+                                <a href="contact#contact-form" class="gbh-cta__btn gbh-cta__btn--light">Book a Free HR Readiness Call <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+                                <a href="https://wa.me/[PLACEHOLDER_NUMBER]?text=Hi%20Geniebag%2C%20I%27d%20like%20to%20discuss%20an%20HR%20compliance%20review." target="_blank" rel="noopener noreferrer" class="gbh-cta__btn gbh-cta__btn--ghost"><i class="fa-brands fa-whatsapp me-1" aria-hidden="true"></i> WhatsApp Us</a>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </section>
-
-                <!-- Footer Section Start -->
-                <footer class="footer-section fix" style="background: #111B34 !important; color: #ffffff; position: relative; z-index: 5;">
-                    <div class="container py-5" style="position: relative; z-index: 2;">
+                </section>
+<!-- GB:SHARED:CTA:END --><!-- GB:SHARED:FOOTER:START -->
+<!-- Footer Section Start -->
+                <footer class="footer-section gb-footer fix">
+                    <div class="container py-5">
                         <div class="row justify-content-between g-4">
-                            <!-- Column 1: Logo & Info -->
                             <div class="col-xl-4 col-lg-4 col-md-6">
                                 <div class="footer-widget-items">
                                     <div class="widget-head mb-3">
                                         <a href="/">
-                                            <img src="assets/img/logo/Logo2.png" alt="Geniebag Solutions" style="height: 66px; width: auto; max-width: 260px; object-fit: contain;">
+                                            <img src="assets/img/logo/Logo2.webp" alt="Geniebag Solutions" width="240" height="60" loading="lazy" class="gb-footer__logo">
                                         </a>
                                     </div>
-                                    <p style="color: #CBD5E1; font-size: 14.5px; line-height: 1.7; margin-bottom: 20px;">
-                                        <strong style="color: #ffffff;">Geniebag Solutions</strong> — <em style="color: #EF6939;">The Management Basket</em>.<br>
-                                        Practical, proportionate, and people-aware HR compliance, audit, and advisory services. Clarity for your people. Confidence for your business.
+                                    <p class="gb-footer__desc">
+                                        HR compliance and governance partner for SMEs and growing organisations across manufacturing, hospitality, engineering, healthcare, IT, and BFSI.
                                     </p>
-                                    <div class="d-flex align-items-center gap-3" style="font-size: 16px;">
-                                        <a href="mailto:info@geniebag.com" style="color: #ffffff; width: 36px; height: 36px; line-height: 36px; text-align: center; background: rgba(255,255,255,0.08); border-radius: 50%; display: inline-block;" aria-label="Email Geniebag Solutions"><i class="fa-solid fa-envelope"></i></a>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <a href="mailto:info@geniebag.com" class="gb-footer__social" aria-label="Email Geniebag Solutions"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
                                         <!-- CLIENT INPUT NEEDED: company social profile URLs (LinkedIn, Twitter, Facebook) -->
                                     </div>
                                 </div>
                             </div>
-                            <!-- Column 2: Navigation -->
-                            <div class="col-xl-2 col-lg-3 col-md-6">
+                            <div class="col-xl-2 col-lg-2 col-md-6">
                                 <div class="footer-widget-items">
-                                    <div class="widget-head mb-3">
-                                        <h4 style="color: #ffffff; font-size: 18px; font-weight: 700;">Navigation</h4>
-                                    </div>
-                                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; line-height: 2.2;">
-                                        <li><a href="/" style="color: #E2E8F0; text-decoration: none;">Home</a></li>
-                                        <li><a href="about" style="color: #E2E8F0; text-decoration: none;">About Us</a></li>
-                                        <li><a href="service" style="color: #E2E8F0; text-decoration: none;">Our Services</a></li>
-                                        <li><a href="faq" style="color: #E2E8F0; text-decoration: none;">FAQ</a></li>
-                                        <li><a href="contact" style="color: #E2E8F0; text-decoration: none;">Contact Us</a></li>
+                                    <h4 class="gb-footer__heading">Quick Links</h4>
+                                    <ul class="gb-footer__links">
+                                        <li><a href="/">Home</a></li>
+                                        <li><a href="about">About Us</a></li>
+                                        <li><a href="service">Services</a></li>
+                                        <li><a href="case-studies">Case Studies</a></li>
+                                        <li><a href="faq">FAQ</a></li>
+                                        <li><a href="contact">Contact</a></li>
                                     </ul>
                                 </div>
                             </div>
-                            <!-- Column 3: Audit Modules -->
-                            <div class="col-xl-3 col-lg-4 col-md-6">
+                            <div class="col-xl-3 col-lg-3 col-md-6">
                                 <div class="footer-widget-items">
-                                    <div class="widget-head mb-3">
-                                        <h4 style="color: #ffffff; font-size: 18px; font-weight: 700;">Audit Modules</h4>
-                                    </div>
-                                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; line-height: 2.2;">
-                                        <li><a href="service#compliance" style="color: #E2E8F0; text-decoration: none;">HR Compliance Review</a></li>
-                                        <li><a href="service#process" style="color: #E2E8F0; text-decoration: none;">HR Process Audit</a></li>
-                                        <li><a href="service#policy" style="color: #E2E8F0; text-decoration: none;">Policy & Documentation Review</a></li>
-                                        <li><a href="service#records" style="color: #E2E8F0; text-decoration: none;">Employee Records Audit</a></li>
-                                        <li><a href="service#compensation" style="color: #E2E8F0; text-decoration: none;">Compensation & Benefits Review</a></li>
-                                        <li><a href="service#advisory" style="color: #E2E8F0; text-decoration: none;">Action Plan & Advisory</a></li>
+                                    <h4 class="gb-footer__heading">Engagement Packages</h4>
+                                    <ul class="gb-footer__links">
+                                        <li><a href="service#tiers">HR Health Check</a></li>
+                                        <li><a href="service#tiers">Comprehensive HR Audit</a></li>
+                                        <li><a href="service#tiers">HR Governance &amp; Implementation Support</a></li>
+                                        <li><a href="service-details">Audit &amp; Advisory Suite</a></li>
                                     </ul>
                                 </div>
                             </div>
-                            <!-- Column 4: Consultation -->
-                            <div class="col-xl-3 col-lg-4 col-md-6">
+                            <div class="col-xl-3 col-lg-3 col-md-6">
                                 <div class="footer-widget-items">
-                                    <div class="widget-head mb-3">
-                                        <h4 style="color: #ffffff; font-size: 18px; font-weight: 700;">Consultation</h4>
+                                    <h4 class="gb-footer__heading">Office &amp; Consultation</h4>
+                                    <p class="gb-footer__desc" class="gb-footer__desc gb-mb-2">
+                                        304 Aniket Complex, above Metro Showroom, opp. Jain Derasar, Girish Coldrink Cross Road, C.G. Road, Ahmedabad 380009
+                                    </p>
+                                    <p class="gb-footer__contact-row">
+                                        <a href="mailto:info@geniebag.com" class="gb-footer__link"><i class="fa-solid fa-envelope me-2" aria-hidden="true"></i>info@geniebag.com</a>
+                                    </p>
+                                    <p class="gb-footer__contact-row gb-mb-3">
+                                        <i class="fa-solid fa-phone me-2" aria-hidden="true"></i>[PLACEHOLDER_PHONE]
+                                        <!-- CLIENT INPUT NEEDED: phone (tel:), legal entity name and registration number (CIN / LLPIN) -->
+                                    </p>
+                                    <div class="gb-footer__confidential">
+                                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                                        <span>Your information is handled confidentially.</span>
                                     </div>
-                                    <p style="color: #CBD5E1; font-size: 14px; line-height: 1.6; margin-bottom: 10px;">
-                                        Have questions about statutory registers, employee files, or policy reviews?
-                                    </p>
-                                    <p style="color: #CBD5E1; font-size: 14px; line-height: 1.6; margin-bottom: 16px;">
-                                        <a href="mailto:info@geniebag.com" style="color: #EF6939; text-decoration: none; font-weight: 500;"><i class="fa-solid fa-envelope" style="margin-right: 6px;"></i>info@geniebag.com</a>
-                                    </p>
-                                    <!-- CLIENT INPUT NEEDED: phone (tel:), registered office address, business hours -->
-                                    <a href="contact#contact-form" class="theme-btn" style="width: 100%; justify-content: center; text-align: center; background: #EF6939; color: #ffffff; border-radius: 50px; font-weight: 600; white-space: nowrap; padding-inline: 24px;">
-                                        <span class="btn-title" style="color: #ffffff;">Book a scoping call</span>
-                                    </a>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="footer-bottom" style="border-top: 1px solid rgba(255,255,255,0.1); padding: 22px 0; text-align: center; background: rgba(0,0,0,0.15); position: relative; z-index: 2;">
-                        <div class="container">
-                            <p style="margin: 0; font-size: 14px; color: #94A3B8;">
-                                © 2026 <strong style="color: #ffffff;">Geniebag Solutions</strong> (The Management Basket). All Rights Reserved.
-                                <!-- CLIENT INPUT NEEDED: legal entity name and corporate registration number (CIN / LLPIN) -->
-                            </p>
+                        <div class="gb-footer__bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <p class="gb-m-0">&copy; 2026 <strong class="gb-text-white">Geniebag Solutions</strong>. All Rights Reserved.</p>
+                            <!-- CLIENT INPUT NEEDED: legal entity name and corporate registration number (CIN / LLPIN) -->
+                            <p class="gb-m-0"><a href="contact#contact-form" class="gb-footer__link">Book a Free HR Readiness Call &rarr;</a></p>
                         </div>
                     </div>
                 </footer>
+<!-- GB:SHARED:FOOTER:END -->
 <!--<< All JS Plugins >>-->
         <script src="assets/js/jquery-3.7.1.min.js" defer></script>
         <!--<< Viewport Js >>-->
@@ -357,6 +352,9 @@
         <!--<< Magnific Popup Js >>-->
         <!--<< Wow Animation Js >>-->
         <!--<< Main.js >>-->
-        <script src="assets/js/main.js" defer></script>
-    </body>
+        <script src="assets/js/main.js" defer></script><!-- GB:SHARED:WHATSAPP:START -->
+<!-- Floating WhatsApp Enquiry Button -->
+    <a href="https://wa.me/[PLACEHOLDER_NUMBER]?text=Hi%20Geniebag%2C%20I%27d%20like%20to%20discuss%20an%20HR%20compliance%20review." target="_blank" rel="noopener noreferrer" class="gb-whatsapp-float" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+<!-- GB:SHARED:WHATSAPP:END -->
+</body>
 </html>

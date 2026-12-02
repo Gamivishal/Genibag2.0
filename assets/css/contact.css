@@ -6,7 +6,7 @@
    ========================================================================== */
 
 .gbc-page {
-    --gbc-orange: #F26A3F;
+    --gbc-orange: var(--gb-blue-accent, #1D4ED8);
     --gbc-orange-deep: #E0552B;
     --gbc-orange-ink: #C2461C;      /* orange for small text on light (AA 4.7:1+) */
     --gbc-teal: #2A9D8F;
@@ -18,8 +18,8 @@
     --gbc-line: #E3E8F0;
     --gbc-bg: #F6F8FC;
     --gbc-error: #C8321F;
-    --gbc-grad: linear-gradient(135deg, #F26A3F 0%, #E0552B 45%, #2A9D8F 130%);
-    --gbc-grad-line: linear-gradient(90deg, #F26A3F, #2A9D8F);
+    --gbc-grad: linear-gradient(135deg, #0B2A5B 0%, #1D4ED8 100%);
+    --gbc-grad-line: linear-gradient(90deg, #0B2A5B, #1D4ED8);
     --gbc-ease: cubic-bezier(.22, 1, .36, 1);
     --gbc-radius: 20px;
 }
@@ -633,7 +633,7 @@
     .gbc-next__steps li { position: relative; }
     .gbc-next__steps li:not(:last-child)::before {
         content: ""; position: absolute; left: 23px; top: 56px; bottom: -24px; width: 2px;
-        background: linear-gradient(180deg, #F26A3F, #2A9D8F);
+        background: linear-gradient(180deg, #0B2A5B, #1D4ED8);
         -webkit-mask: repeating-linear-gradient(180deg, #000 0 6px, transparent 6px 11px);
         mask: repeating-linear-gradient(180deg, #000 0 6px, transparent 6px 11px);
         transform-origin: 50% 0;

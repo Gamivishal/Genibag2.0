@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
     <!--<< Header Area >>-->
         <head>
@@ -17,6 +17,7 @@
         <meta name="description" content="In-depth breakdown of Geniebag's 6-stage HR audit methodology, risk-ranked findings register, and statutory compliance deliverables.">
         <!-- ======== Page title ============ -->
         <title>Audit Modules & Methodology – Geniebag Solutions</title>
+        <link rel="canonical" href="https://genibag2-0.vercel.app/service-details">
         <!-- Open Graph / Facebook -->
         <meta property="og:type" content="website">
         <meta property="og:url" content="https://genibag2-0.vercel.app/service-details">
@@ -53,27 +54,15 @@
         <!--<< Nice Select.css >>-->
         <!--<< Main.css >>-->
         <link rel="stylesheet" href="assets/css/main.css">
-        <style>
-            .module-card {
-                scroll-margin-top: 120px;
-                transition: all 0.35s ease;
-            }
-            .module-card:target {
-                border-color: var(--theme) !important;
-                box-shadow: 0 10px 32px rgba(242, 103, 58, 0.18) !important;
-                background: #FFFFFF !important;
-            }
-            @media (max-width: 575px) {
-                .module-card {
-                    padding: 20px 16px !important;
-                }
-                .service-details-section {
-                    padding: 60px 0 !important;
-                }
-            }
-        </style>
+        <link rel="stylesheet" href="assets/css/legacy-sections.css">
+        <link rel="stylesheet" href="assets/css/geniebag-theme.css">
+        <link rel="stylesheet" href="assets/css/services-v2.css">
+        
     </head>
     <body class="body-bg-1">
+<!-- GB:SHARED:SKIP:START -->
+<a href="#smooth-content" class="gb-skip-link">Skip to main content</a>
+<!-- GB:SHARED:SKIP:END -->
 
         <!-- Back To Top Start -->
                 <!-- Geniebag Dual Loaders: Loader 1 (Initial Visit) & Loader 2 (Menu Change) Start -->
@@ -107,9 +96,8 @@
          <!-- Back To Top Start -->
         <button id="back-top" class="back-to-top">
             <i class="fa-regular fa-arrow-up"></i>
-        </button>
-
-        <!-- Offcanvas Area Start -->
+        </button><!-- GB:SHARED:OFFCANVAS:START -->
+<!-- Offcanvas Area Start -->
         <div class="fix-area">
             <div class="offcanvas__info">
                 <div class="offcanvas__wrapper">
@@ -117,69 +105,66 @@
                         <div class="offcanvas__top d-flex justify-content-between align-items-center">
                             <div class="offcanvas__logo">
                                 <a href="/">
-                                    <img src="assets/img/logo/Logo2.png" alt="Geniebag Solutions">
+                                    <img src="assets/img/logo/Logo2.webp" alt="Geniebag Solutions" width="200" height="56">
                                 </a>
                             </div>
                             <div class="offcanvas__close">
-                                <button>
-                                    <i class="fa-thin fa-times"></i>
+                                <button type="button" aria-label="Close navigation menu">
+                                    <i class="fa-thin fa-times" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </div>
                         <p class="text d-none d-xl-block">
-                            Geniebag Solutions provides practical, proportionate, and people-aware HR compliance, audit, and advisory services. Clarity for your people. Confidence for your business.
+                            Geniebag Solutions is an HR compliance and governance partner for SMEs and growing organisations across manufacturing, hospitality, engineering, healthcare, IT, and BFSI.
                         </p>
                         <div class="offcanvas__cta">
-                            <a href="contact#contact-form" class="theme-btn offcanvas__book">Book a scoping call <i class="fa-solid fa-arrow-up-right"></i></a>
+                            <a href="contact#contact-form" class="theme-btn offcanvas__book">Book a Free HR Readiness Call <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
                             <a href="mailto:info@geniebag.com" class="offcanvas__link"><i class="fa-solid fa-envelope" aria-hidden="true"></i> info@geniebag.com</a>
-                            <!-- Phone (audit D3): add once the client confirms the number, e.g.
-                            <a href="tel:+910000000000" class="offcanvas__link"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 00000 00000</a> -->
+                            <!-- CLIENT INPUT NEEDED: phone (tel:) for offcanvas quick link -->
                         </div>
                         <div class="mobile-menu fix"></div>
                         <div class="off-contact-info">
                             <span class="info-title">Contact Info</span>
                             <div class="contact-details">
-                                <span class="sub-info">Email</span>
-                                <p>
-                                    <a href="mailto:info@geniebag.com">info@geniebag.com</a>
-                                </p>
+                                <span class="sub-info">Head Office</span>
+                                <p>304 Aniket Complex, above Metro Showroom, opp. Jain Derasar, Girish Coldrink Cross Road, C.G. Road, Ahmedabad 380009</p>
                             </div>
                             <div class="contact-details">
-                                <span class="sub-info">Consultation</span>
-                                <p>
-                                    By appointment &bull; Scoping calls available
-                                </p>
+                                <span class="sub-info">Email</span>
+                                <p><a href="mailto:info@geniebag.com">info@geniebag.com</a></p>
                             </div>
-                            <!-- CLIENT INPUT NEEDED: phone, registered address, business hours, legal entity name and registration number -->
+                            <div class="contact-details">
+                                <span class="sub-info">Phone</span>
+                                <p>[PLACEHOLDER_PHONE]</p>
+                                <!-- CLIENT INPUT NEEDED: phone, business hours, legal entity name and registration number -->
+                            </div>
                         </div>
                     </div>
                     <div class="social-icon-list">
-                            <span class="follow-title">
-                                Connect:
-                            </span>
-                            <div class="social-icon d-flex align-items-center">
-                                <a href="mailto:info@geniebag.com" aria-label="Email Geniebag Solutions"><i class="fa-solid fa-envelope"></i></a>
-                                <!-- CLIENT INPUT NEEDED: company social profile URLs (LinkedIn, Twitter, Facebook) -->
-                            </div>
+                        <span class="follow-title">Connect:</span>
+                        <div class="social-icon d-flex align-items-center">
+                            <a href="mailto:info@geniebag.com" aria-label="Email Geniebag Solutions"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+                            <!-- CLIENT INPUT NEEDED: company social profile URLs (LinkedIn, Twitter, Facebook) -->
                         </div>
+                    </div>
                 </div>
             </div>
         </div>
         <div class="offcanvas__overlay"></div>
-
-        <!-- Header Section Start -->
+<!-- GB:SHARED:OFFCANVAS:END --><!-- GB:SHARED:HEADER:START -->
+<!-- Header Section Start -->
         <header id="header-sticky" class="header-1">
             <div class="container">
                 <div class="mega-menu-wrapper">
                     <div class="header-main">
                         <a href="/" class="logo">
-                            <img src="assets/img/logo/Logo2.png" alt="Geniebag Solutions">
+                            <img src="assets/img/logo/Logo2.webp" alt="Geniebag Solutions" width="200" height="56">
                         </a>
                         <div class="header-right d-flex justify-content-end align-items-center">
                             <div class="mean__menu-wrapper">
-                            <div class="main-menu">
-                                <nav id="mobile-menu">
-                                    <ul>
+                                <div class="main-menu">
+                                    <nav id="mobile-menu" aria-label="Primary Navigation">
+                                        <ul>
                                         <li class="">
                                             <a href="/">Home</a>
                                         </li>
@@ -187,532 +172,349 @@
                                             <a href="about">About Us</a>
                                         </li>
                                         <li class="active">
-                                            <a href="service">Our Services</a>
+                                            <a href="service">Services</a>
+                                        </li>
+                                        <li class="">
+                                            <a href="case-studies">Case Studies</a>
                                         </li>
                                         <li class="">
                                             <a href="faq">FAQ</a>
                                         </li>
                                         <li class="">
-                                            <a href="contact">Contact Us</a>
+                                            <a href="contact">Contact</a>
                                         </li>
-                                    </ul>
-                                </nav>
-                            </div>
-                        </div>
-                            <a href="contact#contact-form" class="theme-btn header-bg">Book a scoping call <i class="fa-solid fa-arrow-up-right"></i></a>
-                            <div class="header__hamburger my-auto">
-                                <div class="sidebar__toggle">
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
+                                        </ul>
+                                    </nav>
                                 </div>
+                            </div>
+                            <a href="contact#contact-form" class="theme-btn header-bg">Book a Free HR Readiness Call <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+                            <div class="header__hamburger my-auto">
+                                <button type="button" class="sidebar__toggle" aria-label="Open navigation menu">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </header>
+<!-- GB:SHARED:HEADER:END -->
         <div id="smooth-wrapper">
             <div id="smooth-content">
 
-            <!-- Breadcrumb / Hero Section Start -->
-            <!-- CLIENT INPUT NEEDED: real team or office photography to replace stock imagery -->
-            <section class="breadcrumb-wrapper bg-cover fix" style="background: linear-gradient(rgba(17, 27, 52, 0.72), rgba(17, 27, 52, 0.82)), url('assets/img/inner/breadcroumb-img.jpg') center center / cover no-repeat;">
-                <div class="container">
-                    <div class="page-heading">
-                        <ul class="breadcrumb-list wow fadeInUp" style="list-style: none;">
-                            <li><i class="fa-solid fa-house"></i><a href="/">Home</a></li>
-                            <li><i class="fa-solid fa-chevron-right"></i></li>
-                            <li><a href="service">Services</a></li>
-                            <li><i class="fa-solid fa-chevron-right"></i></li>
-                            <li>Details</li>
-                        </ul>
-                        <h1 class="breadcrumb-title split-title">HR Compliance Audit & Advisory Suite</h1>
+                <!-- 1. Hero -->
+                <section class="gb-srv-hero">
+                    <div class="container">
+                        <div class="gb-srv-hero__crumb">
+                            <a href="/">Home</a>
+                            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                            <a href="service">Services</a>
+                            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                            <span>Module Details</span>
+                        </div>
+                        <h1 class="gb-srv-hero__title">Detailed HR Audit &amp; Governance Modules</h1>
+                        <p class="gb-srv-hero__sub">
+                            Deep-dive scope, deliverables, and expected business outcomes for each of our six modular HR solutions.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="contact#contact-form" class="theme-btn">
+                                <span class="btn-title">Book a Free HR Readiness Call</span>
+                                <span class="btn-arrow-right"><i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></span>
+                            </a>
+                            <a href="service#tiers" class="theme-btn gb-btn-secondary gb-u-3">
+                                <span class="btn-title">Compare Engagement Packages</span>
+                            </a>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <!-- Service Details Content Section -->
-            <section class="service-details-section section-padding fix" style="padding: 90px 0; background: #ffffff;">
-                <div class="container">
-                    <div class="row g-5">
-                        <!-- Main Content Column -->
-                        <div class="col-xl-8 col-lg-8">
-                            <div class="service-details-content">
-                                
-                                <div class="service-details-thumb mb-4" style="border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
-                                    <img loading="lazy" decoding="async" src="assets/img/inner/service-details-01.jpg" alt="HR Compliance Audit Checklist & Analysis" style="width: 100%; height: auto; max-height: 420px; object-fit: cover;">
-                                </div>
-
-                                <div class="mb-5 pb-4 border-bottom">
-                                    <div class="mb-3">
-                                        <a href="service" class="d-inline-flex align-items-center gap-2" style="color: var(--theme); font-weight: 700; font-size: 14px; text-decoration: none;">
-                                            <i class="fa-solid fa-arrow-left"></i> Back to All Modular Services
-                                        </a>
+                <!-- 2. Six Detailed Modules -->
+                <section class="gb-sec">
+                    <div class="container">
+                        <div class="mb-4">
+                            <a href="service" class="gb-link-btn"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Packages &amp; Service Overview</a>
+                        </div>
+                        
+                            <article id="compliance" class="gb-detail-card">
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                                    <div>
+                                        <span class="gb-pkg-card__tag">Module 01</span>
+                                        <h2 class="gb-u-33">HR Compliance Review</h2>
                                     </div>
-                                    <span class="sub-title" style="color: var(--theme); font-weight: 700; text-transform: uppercase; font-size: 13.5px; letter-spacing: 1px;">Modular HR Governance</span>
-                                    <h2 style="font-size: 30px; font-weight: 800; color: var(--header); margin-top: 8px; margin-bottom: 16px;">
-                                        Comprehensive, Evidence-Based Audit Architecture
-                                    </h2>
-                                    <p style="color: var(--text); font-size: 15.5px; line-height: 1.8;">
-                                        At <strong>Geniebag Solutions</strong> (<em>The Management Basket</em>), our audit is not a punitive exercise or an impractical legal lecture. It is a proactive health check designed to protect your organization from statutory penalties, streamline HR operations, and build employee trust.
-                                    </p>
-                                    <div class="row g-3 mt-3">
-                                        <div class="col-md-4">
-                                            <div style="background: var(--bg-warm); padding: 18px; border-radius: 12px; border-left: 4px solid var(--theme);">
-                                                <h5 style="font-size: 16px; font-weight: 700; color: var(--header); margin-bottom: 6px;">Protect Business</h5>
-                                                <p style="font-size: 13.5px; color: var(--text); margin: 0; line-height: 1.5;">Mitigate regulatory fines, disputes, and audit penalties.</p>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div style="background: #E8F5F3; padding: 18px; border-radius: 12px; border-left: 4px solid var(--accent-teal);">
-                                                <h5 style="font-size: 16px; font-weight: 700; color: var(--header); margin-bottom: 6px;">Support People</h5>
-                                                <p style="font-size: 13.5px; color: var(--text); margin: 0; line-height: 1.5;">Clear contracts, fair wages, transparent policies, and POSH safety.</p>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-4">
-                                            <div style="background: #EEF2F6; padding: 18px; border-radius: 12px; border-left: 4px solid var(--header);">
-                                                <h5 style="font-size: 16px; font-weight: 700; color: var(--header); margin-bottom: 6px;">Better Decisions</h5>
-                                                <p style="font-size: 13.5px; color: var(--text); margin: 0; line-height: 1.5;">Clean data, standardized SOPs, and board-ready reporting.</p>
-                                            </div>
-                                        </div>
+                                    <a href="contact?service=HR%20Compliance%20Review#contact-form" class="gb-link-btn">Discuss this service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                </div>
+                                <div class="gb-detail-grid">
+                                    <div class="gb-detail-box">
+                                        <h5>The business problem</h5>
+                                        <p>Undetected gaps in statutory registers, renewals, or contractor records expose the business to labour inspection notices, fines, and legal disputes.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>What we review (scope)</h5>
+                                        <p>Shops & Establishments registrations, statutory muster/overtime/wage registers, PF/ESIC/PT/LWF filings, mandatory display notices, and vendor/contractor compliance.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>What you receive (deliverables)</h5>
+                                        <p>Module Compliance Checklist, Risk-Rated Findings Register, and Statutory Remediation Matrix.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>Outcome you can expect</h5>
+                                        <p>Inspection-ready statutory records and clear visibility of every compliance obligation across locations.</p>
                                     </div>
                                 </div>
+                            </article>
 
-                                <!-- The 6 Audit Modules -->
-                                <h3 style="font-size: 24px; font-weight: 800; color: var(--header); margin-bottom: 25px;">
-                                    The 6 Core Audit Modules (Selectable & Modular)
-                                </h3>
-
-                                <!-- Module 1 -->
-                                <div id="compliance" class="module-card mb-4" style="background: #F8FAFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px;">
-                                    <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3 mb-3">
-                                        <span style="background: var(--theme); color: #fff; font-weight: 800; font-size: 14px; padding: 4px 12px; border-radius: 20px;">MODULE 01</span>
-                                        <h4 style="font-size: 20px; font-weight: 800; color: var(--header); margin: 0;">HR Compliance Review</h4>
+                            <article id="process" class="gb-detail-card">
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                                    <div>
+                                        <span class="gb-pkg-card__tag">Module 02</span>
+                                        <h2 class="gb-u-33">HR Process Audit</h2>
                                     </div>
-                                    <p style="color: var(--text); font-size: 14.5px; line-height: 1.7; margin-bottom: 16px;">
-                                        Comprehensive review of your adherence to applicable central, state, and local labor legislation. We verify mandatory registers, filings, licenses, and statutory notices to eliminate vulnerability to labour inspections and financial penalties.
-                                    </p>
-                                    <div class="row g-3">
-                                        <div class="col-md-6">
-                                            <h6 style="font-size: 14px; font-weight: 700; color: var(--header); margin-bottom: 8px;">Key Review Items:</h6>
-                                            <ul style="list-style: none; padding: 0; margin: 0; font-size: 13.5px; color: var(--text); line-height: 1.9;">
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Shops & Establishments Registration & Renewals</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Statutory Registers (Muster Roll, Overtime, Fines, Deductions)</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Minimum Wages, Payment of Wages, & Bonus compliances</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Mandatory notices display & annual returns filing proof</li>
-                                            </ul>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div style="background: #ffffff; padding: 16px; border-radius: 12px; border: 1px dashed #CBD5E1;">
-                                                <h6 style="font-size: 13.5px; font-weight: 700; color: var(--theme); margin-bottom: 6px;">Deliverables Included:</h6>
-                                                <p style="font-size: 13px; color: var(--text); margin: 0; line-height: 1.6;">
-                                                    Statutory Compliance Gap Matrix, missing register inventory, penalty risk evaluation, and template register formats for instant regularization.
-                                                </p>
-                                            </div>
-                                        </div>
+                                    <a href="contact?service=HR%20Process%20Audit#contact-form" class="gb-link-btn">Discuss this service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                </div>
+                                <div class="gb-detail-grid">
+                                    <div class="gb-detail-box">
+                                        <h5>The business problem</h5>
+                                        <p>Informal or inconsistent hiring, attendance, leave, and exit practices cause payroll errors, employee friction, and weak audit trails.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>What we review (scope)</h5>
+                                        <p>End-to-end employee lifecycle workflows: recruitment, offer-to-joining, probation confirmation, attendance & shift tracking, leave approvals, and full-and-final exit clearance.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>What you receive (deliverables)</h5>
+                                        <p>Process Gap Map, Workflow Standardisation Checklist, and Role-Responsibility Recommendations.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>Outcome you can expect</h5>
+                                        <p>Clear, documented, repeatable HR workflows that scale cleanly as headcount grows.</p>
                                     </div>
                                 </div>
+                            </article>
 
-                                <!-- Module 2 -->
-                                <div id="process" class="module-card mb-4" style="background: #F8FAFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px;">
-                                    <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3 mb-3">
-                                        <span style="background: var(--header); color: #fff; font-weight: 800; font-size: 14px; padding: 4px 12px; border-radius: 20px;">MODULE 02</span>
-                                        <h4 style="font-size: 20px; font-weight: 800; color: var(--header); margin: 0;">HR Process Audit</h4>
+                            <article id="policy" class="gb-detail-card">
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                                    <div>
+                                        <span class="gb-pkg-card__tag">Module 03</span>
+                                        <h2 class="gb-u-33">Policy & Documentation Review</h2>
                                     </div>
-                                    <p style="color: var(--text); font-size: 14.5px; line-height: 1.7; margin-bottom: 16px;">
-                                        Diagnostic evaluation of the employee lifecycle from recruitment and onboarding to performance, promotion, grievances, and exit separation. Identifies operational bottlenecks, inconsistencies, and administrative vulnerabilities.
-                                    </p>
-                                    <div class="row g-3">
-                                        <div class="col-md-6">
-                                            <h6 style="font-size: 14px; font-weight: 700; color: var(--header); margin-bottom: 8px;">Key Review Items:</h6>
-                                            <ul style="list-style: none; padding: 0; margin: 0; font-size: 13.5px; color: var(--text); line-height: 1.9;">
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Onboarding workflow, verification, & induction standards</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Probation evaluation, confirmation, & extension workflows</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Attendance, biometric/remote leave tracking & approval loops</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Offboarding: resignation, notice periods, handovers, clearance & F&F</li>
-                                            </ul>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div style="background: #ffffff; padding: 16px; border-radius: 12px; border: 1px dashed #CBD5E1;">
-                                                <h6 style="font-size: 13.5px; font-weight: 700; color: var(--theme); margin-bottom: 6px;">Deliverables Included:</h6>
-                                                <p style="font-size: 13px; color: var(--text); margin: 0; line-height: 1.6;">
-                                                    HR Process Map & Bottleneck Analysis, standard operating checklist (SOP) gaps, turnaround-time (TAT) benchmarks, and handover protocol templates.
-                                                </p>
-                                            </div>
-                                        </div>
+                                    <a href="contact?service=Policy%20%26%20Documentation%20Review#contact-form" class="gb-link-btn">Discuss this service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                </div>
+                                <div class="gb-detail-grid">
+                                    <div class="gb-detail-box">
+                                        <h5>The business problem</h5>
+                                        <p>Outdated offer letters, missing employee handbooks, or incomplete POSH documentation leave leadership unprotected during disputes.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>What we review (scope)</h5>
+                                        <p>Appointment/offer templates, Employee Handbook, leave & disciplinary rules, POSH policy, Internal Committee (IC) constitution, and statutory acknowledgements.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>What you receive (deliverables)</h5>
+                                        <p>Policy Gap Report, Redline Recommendations, and Updated Template Priorities.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>Outcome you can expect</h5>
+                                        <p>Defensible, plain-language HR policies and consistent employment contracts across the organisation.</p>
                                     </div>
                                 </div>
+                            </article>
 
-                                <!-- Module 3 -->
-                                <div id="policy" class="module-card mb-4" style="background: #F8FAFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px;">
-                                    <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3 mb-3">
-                                        <span style="background: var(--accent-teal); color: #fff; font-weight: 800; font-size: 14px; padding: 4px 12px; border-radius: 20px;">MODULE 03</span>
-                                        <h4 style="font-size: 20px; font-weight: 800; color: var(--header); margin: 0;">Policy & Documentation Review</h4>
+                            <article id="records" class="gb-detail-card">
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                                    <div>
+                                        <span class="gb-pkg-card__tag">Module 04</span>
+                                        <h2 class="gb-u-33">Employee Records Audit</h2>
                                     </div>
-                                    <p style="color: var(--text); font-size: 14.5px; line-height: 1.7; margin-bottom: 16px;">
-                                        Comprehensive review of company policies, employee handbook, and sexual harassment prevention framework. Ensures all documents are up-to-date, legally robust, culturally aligned, and clearly understood by the workforce.
-                                    </p>
-                                    <div class="row g-3">
-                                        <div class="col-md-6">
-                                            <h6 style="font-size: 14px; font-weight: 700; color: var(--header); margin-bottom: 8px;">Key Review Items:</h6>
-                                            <ul style="list-style: none; padding: 0; margin: 0; font-size: 13.5px; color: var(--text); line-height: 1.9;">
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> POSH Internal Committee (IC) constitution & annual report filing</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Code of Conduct, anti-harassment, & whistleblower mechanisms</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Leave policy (earned, sick, casual, maternity, paternity) statutory alignment</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> IT usage, data protection, confidentiality & remote working rules</li>
-                                            </ul>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div style="background: #ffffff; padding: 16px; border-radius: 12px; border: 1px dashed #CBD5E1;">
-                                                <h6 style="font-size: 13.5px; font-weight: 700; color: var(--theme); margin-bottom: 6px;">Deliverables Included:</h6>
-                                                <p style="font-size: 13px; color: var(--text); margin: 0; line-height: 1.6;">
-                                                    Policy Gap & Redline Analysis, Employee Handbook amendment recommendations, and POSH readiness assessment including mandatory workshop schedules.
-                                                </p>
-                                            </div>
-                                        </div>
+                                    <a href="contact?service=Employee%20Records%20Audit#contact-form" class="gb-link-btn">Discuss this service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                </div>
+                                <div class="gb-detail-grid">
+                                    <div class="gb-detail-box">
+                                        <h5>The business problem</h5>
+                                        <p>Incomplete KYC, missing statutory nominations, or scattered exit records create risk during statutory audits and due diligence.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>What we review (scope)</h5>
+                                        <p>Representative sampling of active and exited employee dossiers: ID/KYC, signed contracts, PF/ESIC/gratuity nominations, appraisal records, and F&F settlements.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>What you receive (deliverables)</h5>
+                                        <p>Personnel File Completeness Scorecard, Missing-Document Tracker, and Record-Retention Guidelines.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>Outcome you can expect</h5>
+                                        <p>Clean, audit-ready employee dossiers with clear retention and privacy controls.</p>
                                     </div>
                                 </div>
+                            </article>
 
-                                <!-- Module 4 -->
-                                <div id="records" class="module-card mb-4" style="background: #F8FAFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px;">
-                                    <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3 mb-3">
-                                        <span style="background: #6366F1; color: #fff; font-weight: 800; font-size: 14px; padding: 4px 12px; border-radius: 20px;">MODULE 04</span>
-                                        <h4 style="font-size: 20px; font-weight: 800; color: var(--header); margin: 0;">Employee Records Audit</h4>
+                            <article id="compensation" class="gb-detail-card">
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                                    <div>
+                                        <span class="gb-pkg-card__tag">Module 05</span>
+                                        <h2 class="gb-u-33">Compensation & Benefits Review</h2>
                                     </div>
-                                    <p style="color: var(--text); font-size: 14.5px; line-height: 1.7; margin-bottom: 16px;">
-                                        In-depth sampling of physical and digital personnel files, employment contracts, offer letters, NDAs, and confidentiality agreements to identify gaps in legal enforceability and privacy protection.
-                                    </p>
-                                    <div class="row g-3">
-                                        <div class="col-md-6">
-                                            <h6 style="font-size: 14px; font-weight: 700; color: var(--header); margin-bottom: 8px;">Key Review Items:</h6>
-                                            <ul style="list-style: none; padding: 0; margin: 0; font-size: 13.5px; color: var(--text); line-height: 1.9;">
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Enforceability of employment agreements, probation & termination clauses</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Non-disclosure, non-compete, IP assignment & confidentiality covenants</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> KYC compliance, educational verification records & background checks</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Secure personnel documentation storage & digital access controls</li>
-                                            </ul>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div style="background: #ffffff; padding: 16px; border-radius: 12px; border: 1px dashed #CBD5E1;">
-                                                <h6 style="font-size: 13.5px; font-weight: 700; color: var(--theme); margin-bottom: 6px;">Deliverables Included:</h6>
-                                                <p style="font-size: 13px; color: var(--text); margin: 0; line-height: 1.6;">
-                                                    Personnel File Sampling Audit Report, contract risk exposure register, revised compliance-aligned offer letter/agreement templates, and KYC checklist.
-                                                </p>
-                                            </div>
-                                        </div>
+                                    <a href="contact?service=Compensation%20%26%20Benefits%20Review#contact-form" class="gb-link-btn">Discuss this service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                </div>
+                                <div class="gb-detail-grid">
+                                    <div class="gb-detail-box">
+                                        <h5>The business problem</h5>
+                                        <p>Misaligned wage components, overtime miscalculations, or PF/ESIC/TDS input mismatches create recurring statutory liability.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>What we review (scope)</h5>
+                                        <p>Salary structure alignment with minimum wages, overtime & bonus calculations, gratuity/leave-encashment rules, and payroll-to-challan reconciliation.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>What you receive (deliverables)</h5>
+                                        <p>Payroll & Statutory Input Variance Report and Wage-Structure Risk Summary.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>Outcome you can expect</h5>
+                                        <p>Accurate, defensible payroll inputs and reduced exposure to wage or statutory claims.</p>
                                     </div>
                                 </div>
+                            </article>
 
-                                <!-- Module 5 -->
-                                <div id="compensation" class="module-card mb-4" style="background: #F8FAFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px;">
-                                    <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3 mb-3">
-                                        <span style="background: #F59E0B; color: #fff; font-weight: 800; font-size: 14px; padding: 4px 12px; border-radius: 20px;">MODULE 05</span>
-                                        <h4 style="font-size: 20px; font-weight: 800; color: var(--header); margin: 0;">Compensation & Benefits Review</h4>
+                            <article id="advisory" class="gb-detail-card">
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                                    <div>
+                                        <span class="gb-pkg-card__tag">Module 06</span>
+                                        <h2 class="gb-u-33">Action Plan & Advisory</h2>
                                     </div>
-                                    <p style="color: var(--text); font-size: 14.5px; line-height: 1.7; margin-bottom: 16px;">
-                                        Comprehensive reconciliation of payroll registers, wage structures, minimum wage adherence, statutory benefits (PF, ESIC, Gratuity, Professional Tax), overtime payments, and leave encashment calculations.
-                                    </p>
-                                    <div class="row g-3">
-                                        <div class="col-md-6">
-                                            <h6 style="font-size: 14px; font-weight: 700; color: var(--header); margin-bottom: 8px;">Key Review Items:</h6>
-                                            <ul style="list-style: none; padding: 0; margin: 0; font-size: 13.5px; color: var(--text); line-height: 1.9;">
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Minimum wage rate compliance across categories (unskilled, skilled, managerial)</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> PF & ESI wage ceiling deductions, calculation method & timely deposits</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Overtime calculation formulae and statutory limits observance</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Gratuity liability provisioning, actuarial requirements & payout accuracy</li>
-                                            </ul>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div style="background: #ffffff; padding: 16px; border-radius: 12px; border: 1px dashed #CBD5E1;">
-                                                <h6 style="font-size: 13.5px; font-weight: 700; color: var(--theme); margin-bottom: 6px;">Deliverables Included:</h6>
-                                                <p style="font-size: 13px; color: var(--text); margin: 0; line-height: 1.6;">
-                                                    Payroll Reconciliation Audit Sheet, statutory exposure financial estimate, wage restructuring blueprint, and compliant payslip template.
-                                                </p>
-                                            </div>
-                                        </div>
+                                    <a href="contact?service=Action%20Plan%20%26%20Advisory#contact-form" class="gb-link-btn">Discuss this service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                </div>
+                                <div class="gb-detail-grid">
+                                    <div class="gb-detail-box">
+                                        <h5>The business problem</h5>
+                                        <p>Many audits end with a thick report that sits in a folder because teams lack a practical sequence for fixing gaps.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>What we review (scope)</h5>
+                                        <p>Risk prioritisation (High/Medium/Low), owner assignment, timeline planning, leadership readout, and hands-on closure check-ins.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>What you receive (deliverables)</h5>
+                                        <p>90-Day Corrective Action Tracker, Executive Leadership Briefing, and Implementation Advisory.</p>
+                                    </div>
+                                    <div class="gb-detail-box">
+                                        <h5>Outcome you can expect</h5>
+                                        <p>Measurable closure of compliance gaps and stronger internal HR governance.</p>
                                     </div>
                                 </div>
+                            </article>
+                    </div>
+                </section>
 
-                                <!-- Module 6 -->
-                                <div id="advisory" class="module-card mb-5" style="background: #F8FAFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px;">
-                                    <span id="remediation" style="position: absolute; top: -80px; visibility: hidden;"></span>
-                                    <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3 mb-3">
-                                        <span style="background: var(--theme-hover); color: #fff; font-weight: 800; font-size: 14px; padding: 4px 12px; border-radius: 20px;">MODULE 06</span>
-                                        <h4 style="font-size: 20px; font-weight: 800; color: var(--header); margin: 0;">Action Plan & Advisory</h4>
-                                    </div>
-                                    <p style="color: var(--text); font-size: 14.5px; line-height: 1.7; margin-bottom: 16px;">
-                                        An audit is only as valuable as the transformation it drives. We provide an execution-ready remediation roadmap with prioritised milestones, accountable owners, drafting support, and post-audit advisory check-ins.
-                                    </p>
-                                    <div class="row g-3">
-                                        <div class="col-md-6">
-                                            <h6 style="font-size: 14px; font-weight: 700; color: var(--header); margin-bottom: 8px;">Key Review Items:</h6>
-                                            <ul style="list-style: none; padding: 0; margin: 0; font-size: 13.5px; color: var(--text); line-height: 1.9;">
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> 30-60-90 day remediation roadmap sorted by risk severity</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Turnkey document drafting (letters, circulars, registers, policies)</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> Leadership debrief presentation & management summary</li>
-                                                <li><i class="fa-solid fa-circle-check" style="color: var(--accent-teal); margin-right: 8px;"></i> 60-day post-audit compliance validation check-in</li>
-                                            </ul>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div style="background: #ffffff; padding: 16px; border-radius: 12px; border: 1px dashed #CBD5E1;">
-                                                <h6 style="font-size: 13.5px; font-weight: 700; color: var(--theme); margin-bottom: 6px;">Deliverables Included:</h6>
-                                                <p style="font-size: 13px; color: var(--text); margin: 0; line-height: 1.6;">
-                                                    Master Remediation Action Register (Excel + PDF), leadership slide deck, standard templates kit, and ongoing quarterly advisory support.
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                <!-- 3. Process & Confidentiality -->
+                <section class="gb-sec gb-sec--soft">
+                    <div class="container">
+                        <div class="gb-conf-box">
+                            <div>
+                                <h4><i class="fa-solid fa-lock me-2" aria-hidden="true"></i>Confidentiality &amp; NDA-Governed Review</h4>
+                                <p>Every module is delivered with strict employee-data confidentiality. Not sure which package fits? Book a free HR Readiness Call.</p>
+                            </div>
+                            <a href="contact#contact-form" class="theme-btn">
+                                <span class="btn-title">Book a Free HR Readiness Call</span>
+                                <span class="btn-arrow-right"><i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
 
-                                <!-- 6-Stage Audit Methodology -->
-                                <div class="mt-5 pt-4 border-top">
-                                    <span class="sub-title" style="color: var(--theme); font-weight: 700; text-transform: uppercase; font-size: 13.5px; letter-spacing: 1px;">Structured Execution</span>
-                                    <h3 style="font-size: 26px; font-weight: 800; color: var(--header); margin-top: 8px; margin-bottom: 20px;">
-                                        Our Proven 6-Stage Audit Methodology
-                                    </h3>
-                                    <div class="row g-4">
-                                        <div class="col-md-6">
-                                            <div style="background: #ffffff; border: 1px solid #E2E8F0; padding: 20px; border-radius: 12px; position: relative;">
-                                                <span style="font-size: 12px; font-weight: 800; color: var(--theme); background: var(--bg-warm); padding: 2px 8px; border-radius: 10px;">STAGE 01</span>
-                                                <h5 style="font-size: 16px; font-weight: 700; color: var(--header); margin-top: 8px; margin-bottom: 6px;">Discovery & Scoping Call</h5>
-                                                <p style="font-size: 13.5px; color: var(--text); margin: 0; line-height: 1.6;">Align on company headcount, entity structure, multiple locations, specific pain points, and target scope.</p>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div style="background: #ffffff; border: 1px solid #E2E8F0; padding: 20px; border-radius: 12px; position: relative;">
-                                                <span style="font-size: 12px; font-weight: 800; color: var(--theme); background: var(--bg-warm); padding: 2px 8px; border-radius: 10px;">STAGE 02</span>
-                                                <h5 style="font-size: 16px; font-weight: 700; color: var(--header); margin-top: 8px; margin-bottom: 6px;">Secure Information Request</h5>
-                                                <p style="font-size: 13.5px; color: var(--text); margin: 0; line-height: 1.6;">Issuance of a tailored Information Request Checklist and secure folder setup with strict NDA protections.</p>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div style="background: #ffffff; border: 1px solid #E2E8F0; padding: 20px; border-radius: 12px; position: relative;">
-                                                <span style="font-size: 12px; font-weight: 800; color: var(--theme); background: var(--bg-warm); padding: 2px 8px; border-radius: 10px;">STAGE 03</span>
-                                                <h5 style="font-size: 16px; font-weight: 700; color: var(--header); margin-top: 8px; margin-bottom: 6px;">Field Review & Sampling</h5>
-                                                <p style="font-size: 13.5px; color: var(--text); margin: 0; line-height: 1.6;">Rigorous verification across sampled personnel files, payroll sheets, challans, registers, and POSH records.</p>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div style="background: #ffffff; border: 1px solid #E2E8F0; padding: 20px; border-radius: 12px; position: relative;">
-                                                <span style="font-size: 12px; font-weight: 800; color: var(--theme); background: var(--bg-warm); padding: 2px 8px; border-radius: 10px;">STAGE 04</span>
-                                                <h5 style="font-size: 16px; font-weight: 700; color: var(--header); margin-top: 8px; margin-bottom: 6px;">Gap Analysis & Risk Scoring</h5>
-                                                <p style="font-size: 13.5px; color: var(--text); margin: 0; line-height: 1.6;">Classification of observations into High, Medium, and Low risk tiers based on regulatory exposure.</p>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div style="background: #ffffff; border: 1px solid #E2E8F0; padding: 20px; border-radius: 12px; position: relative;">
-                                                <span style="font-size: 12px; font-weight: 800; color: var(--theme); background: var(--bg-warm); padding: 2px 8px; border-radius: 10px;">STAGE 05</span>
-                                                <h5 style="font-size: 16px; font-weight: 700; color: var(--header); margin-top: 8px; margin-bottom: 6px;">Report & Executive Debrief</h5>
-                                                <p style="font-size: 13.5px; color: var(--text); margin: 0; line-height: 1.6;">Comprehensive Audit Report delivery and interactive leadership debrief session with actionable insights.</p>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div style="background: #ffffff; border: 1px solid #E2E8F0; padding: 20px; border-radius: 12px; position: relative;">
-                                                <span style="font-size: 12px; font-weight: 800; color: var(--theme); background: var(--bg-warm); padding: 2px 8px; border-radius: 10px;">STAGE 06</span>
-                                                <h5 style="font-size: 16px; font-weight: 700; color: var(--header); margin-top: 8px; margin-bottom: 6px;">Remediation Support & Follow-Up</h5>
-                                                <p style="font-size: 13.5px; color: var(--text); margin: 0; line-height: 1.6;">Assistance in redrafting, setting up missing registers, closing compliance gaps, and quarterly check-ins.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Statutory Disclaimer -->
-                                <div class="mt-5 p-4" style="background: #FFF8F5; border-left: 4px solid var(--theme); border-radius: 8px;">
-                                    <h6 style="color: var(--header); font-weight: 800; margin-bottom: 6px; font-size: 14px;">
-                                        <i class="fa-solid fa-scale-balanced" style="color: var(--theme); margin-right: 8px;"></i> Statutory Disclaimer
-                                    </h6>
-                                    <p style="font-size: 13px; color: var(--text); margin: 0; line-height: 1.6;">
-                                        This consultancy review supports compliance readiness; it is not a guarantee of legal compliance or a substitute for advice from a qualified legal or statutory professional where required. Geniebag Solutions provides advisory observations and actionable guidance based on sampled data provided by the client organization.
-                                    </p>
-                                </div>
-
+<!-- GB:SHARED:CTA:START -->
+<!-- Closing Call to Action Banner -->
+                <section class="gbh-cta">
+                    <div class="gbh-wrap">
+                        <div class="gbh-cta__card wow fadeInUp" data-wow-delay=".1s">
+                            <span class="gbh-cta__ring gbh-cta__ring--1" aria-hidden="true"></span>
+                            <span class="gbh-cta__ring gbh-cta__ring--2" aria-hidden="true"></span>
+                            <div class="gbh-cta__copy">
+                                <span class="gbh-cta__kicker">HR Readiness Assessment</span>
+                                <h2 class="gbh-cta__title">Not sure where your HR gaps are?</h2>
+                                <p class="gbh-cta__text">Start with a free 30-minute HR Readiness Call.</p>
+                            </div>
+                            <div class="gbh-cta__actions">
+                                <a href="contact#contact-form" class="gbh-cta__btn gbh-cta__btn--light">Book a Free HR Readiness Call <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+                                <a href="https://wa.me/[PLACEHOLDER_NUMBER]?text=Hi%20Geniebag%2C%20I%27d%20like%20to%20discuss%20an%20HR%20compliance%20review." target="_blank" rel="noopener noreferrer" class="gbh-cta__btn gbh-cta__btn--ghost"><i class="fa-brands fa-whatsapp me-1" aria-hidden="true"></i> WhatsApp Us</a>
                             </div>
                         </div>
-
-                        <!-- Sidebar Column -->
-                        <div class="col-xl-4 col-lg-4">
-                            <div class="service-sidebar" style="position: sticky; top: 110px;">
-                                
-                                <!-- Modules Navigation Widget -->
-                                <div class="sidebar-widget mb-4" style="background: #F8FAFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px;">
-                                    <h4 style="font-size: 18px; font-weight: 800; color: var(--header); margin-bottom: 18px; padding-bottom: 12px; border-bottom: 2px solid #E2E8F0;">
-                                        Audit Modules
-                                    </h4>
-                                    <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;">
-                                        <li>
-                                            <a href="#compliance" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #ffffff; border: 1px solid #E2E8F0; border-radius: 10px; color: var(--header); font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.3s;">
-                                                <span><i class="fa-solid fa-shield-check" style="color: var(--theme); margin-right: 8px;"></i> HR Compliance Review</span>
-                                                <i class="fa-solid fa-chevron-right" style="font-size: 11px; color: #94A3B8;"></i>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="#process" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #ffffff; border: 1px solid #E2E8F0; border-radius: 10px; color: var(--header); font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.3s;">
-                                                <span><i class="fa-solid fa-gears" style="color: var(--theme); margin-right: 8px;"></i> HR Process Audit</span>
-                                                <i class="fa-solid fa-chevron-right" style="font-size: 11px; color: #94A3B8;"></i>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="#policy" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #ffffff; border: 1px solid #E2E8F0; border-radius: 10px; color: var(--header); font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.3s;">
-                                                <span><i class="fa-solid fa-book-bookmark" style="color: var(--theme); margin-right: 8px;"></i> Policy & Documentation Review</span>
-                                                <i class="fa-solid fa-chevron-right" style="font-size: 11px; color: #94A3B8;"></i>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="#records" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #ffffff; border: 1px solid #E2E8F0; border-radius: 10px; color: var(--header); font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.3s;">
-                                                <span><i class="fa-solid fa-folder-open" style="color: var(--theme); margin-right: 8px;"></i> Employee Records Audit</span>
-                                                <i class="fa-solid fa-chevron-right" style="font-size: 11px; color: #94A3B8;"></i>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="#compensation" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #ffffff; border: 1px solid #E2E8F0; border-radius: 10px; color: var(--header); font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.3s;">
-                                                <span><i class="fa-solid fa-file-invoice-dollar" style="color: var(--theme); margin-right: 8px;"></i> Compensation & Benefits Review</span>
-                                                <i class="fa-solid fa-chevron-right" style="font-size: 11px; color: #94A3B8;"></i>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="#remediation" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #ffffff; border: 1px solid #E2E8F0; border-radius: 10px; color: var(--header); font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.3s;">
-                                                <span><i class="fa-solid fa-list-check" style="color: var(--theme); margin-right: 8px;"></i> Action Plan & Advisory</span>
-                                                <i class="fa-solid fa-chevron-right" style="font-size: 11px; color: #94A3B8;"></i>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-
-                                <!-- Quick Consultation CTA Card -->
-                                <div class="sidebar-widget mb-4" style="background: linear-gradient(135deg, #111B34 0%, #1a2a4f 100%); border-radius: 16px; padding: 32px 24px; color: #ffffff; text-align: center;">
-                                    <div style="width: 58px; height: 58px; background: rgba(239, 105, 57, 0.2); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px;">
-                                        <i class="fa-solid fa-clipboard-check" style="color: var(--theme); font-size: 24px;"></i>
-                                    </div>
-                                    <h4 style="color: #ffffff; font-size: 20px; font-weight: 800; margin-bottom: 10px;">Need a Compliance Health Check?</h4>
-                                    <p style="color: #CBD5E1; font-size: 14px; line-height: 1.6; margin-bottom: 22px;">
-                                        Schedule an initial scoping conversation with our HR governance specialists. We assess your readiness and scope within 48 hours.
-                                    </p>
-                                    <a href="contact#contact-form" class="theme-btn" style="background: var(--theme) !important; color: #ffffff !important; border: none; width: 100%; justify-content: center; padding: 14px 20px;">
-                                        <span class="btn-title" style="color: #ffffff !important; font-weight: 700;">Book a scoping call</span>
-                                    </a>
-                                </div>
-
-                                <!-- Client Commitment Box -->
-                                <div class="sidebar-widget" style="background: #F8FAFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 24px;">
-                                    <h5 style="font-size: 15px; font-weight: 800; color: var(--header); margin-bottom: 12px;">
-                                        <i class="fa-solid fa-lock" style="color: var(--accent-teal); margin-right: 8px;"></i> Client Commitment
-                                    </h5>
-                                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px; color: var(--text); line-height: 1.8;">
-                                        <li>Ã¢Å““ Strict mutual non-disclosure (NDA)</li>
-                                        <li>Ã¢Å““ Discreet & professional handling</li>
-                                        <li>Ã¢Å““ Proportionate, non-judgmental guidance</li>
-                                        <li>Ã¢Å““ Clear evidence and zero legal jargon</li>
-                                    </ul>
-                                </div>
-
-                            </div>
-                        </div>
-
                     </div>
-                </div>
-            </section>
-            <!-- Closing Call to Action Banner (Slide 12) - Redesigned -->
-            <section class="gbh-cta">
-                <div class="gbh-wrap">
-                    <div class="gbh-cta__card wow fadeInUp" data-wow-delay=".1s">
-                        <span class="gbh-cta__ring gbh-cta__ring--1" aria-hidden="true"></span>
-                        <span class="gbh-cta__ring gbh-cta__ring--2" aria-hidden="true"></span>
-                        <div class="gbh-cta__copy">
-                            <span class="gbh-cta__kicker">Let's make HR</span>
-                            <h2 class="gbh-cta__title">clearer, stronger, ready.</h2>
-                            <p class="gbh-cta__text">Start with a conversation about your people, processes, and compliance priorities.</p>
-                        </div>
-                        <div class="gbh-cta__actions">
-                            <a href="contact#contact-form" class="gbh-cta__btn gbh-cta__btn--light">Book a scoping call <i class="fa-solid fa-arrow-up-right"></i></a>
-                            <a href="service" class="gbh-cta__btn gbh-cta__btn--ghost">Explore Services</a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-                <!-- Footer Section Start -->
-                <footer class="footer-section fix" style="background: #111B34 !important; color: #ffffff; position: relative; z-index: 5;">
-                    <div class="container py-5" style="position: relative; z-index: 2;">
+                </section>
+<!-- GB:SHARED:CTA:END --><!-- GB:SHARED:FOOTER:START -->
+<!-- Footer Section Start -->
+                <footer class="footer-section gb-footer fix">
+                    <div class="container py-5">
                         <div class="row justify-content-between g-4">
-                            <!-- Column 1: Logo & Info -->
                             <div class="col-xl-4 col-lg-4 col-md-6">
                                 <div class="footer-widget-items">
                                     <div class="widget-head mb-3">
                                         <a href="/">
-                                            <img src="assets/img/logo/Logo2.png" alt="Geniebag Solutions" style="height: 66px; width: auto; max-width: 260px; object-fit: contain;">
+                                            <img src="assets/img/logo/Logo2.webp" alt="Geniebag Solutions" width="240" height="60" loading="lazy" class="gb-footer__logo">
                                         </a>
                                     </div>
-                                    <p style="color: #CBD5E1; font-size: 14.5px; line-height: 1.7; margin-bottom: 20px;">
-                                        <strong style="color: #ffffff;">Geniebag Solutions</strong> — <em style="color: #EF6939;">The Management Basket</em>.<br>
-                                        Practical, proportionate, and people-aware HR compliance, audit, and advisory services. Clarity for your people. Confidence for your business.
+                                    <p class="gb-footer__desc">
+                                        HR compliance and governance partner for SMEs and growing organisations across manufacturing, hospitality, engineering, healthcare, IT, and BFSI.
                                     </p>
-                                    <div class="d-flex align-items-center gap-3" style="font-size: 16px;">
-                                        <a href="mailto:info@geniebag.com" style="color: #ffffff; width: 36px; height: 36px; line-height: 36px; text-align: center; background: rgba(255,255,255,0.08); border-radius: 50%; display: inline-block;" aria-label="Email Geniebag Solutions"><i class="fa-solid fa-envelope"></i></a>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <a href="mailto:info@geniebag.com" class="gb-footer__social" aria-label="Email Geniebag Solutions"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
                                         <!-- CLIENT INPUT NEEDED: company social profile URLs (LinkedIn, Twitter, Facebook) -->
                                     </div>
                                 </div>
                             </div>
-                            <!-- Column 2: Navigation -->
-                            <div class="col-xl-2 col-lg-3 col-md-6">
+                            <div class="col-xl-2 col-lg-2 col-md-6">
                                 <div class="footer-widget-items">
-                                    <div class="widget-head mb-3">
-                                        <h4 style="color: #ffffff; font-size: 18px; font-weight: 700;">Navigation</h4>
-                                    </div>
-                                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; line-height: 2.2;">
-                                        <li><a href="/" style="color: #E2E8F0; text-decoration: none;">Home</a></li>
-                                        <li><a href="about" style="color: #E2E8F0; text-decoration: none;">About Us</a></li>
-                                        <li><a href="service" style="color: #E2E8F0; text-decoration: none;">Our Services</a></li>
-                                        <li><a href="faq" style="color: #E2E8F0; text-decoration: none;">FAQ</a></li>
-                                        <li><a href="contact" style="color: #E2E8F0; text-decoration: none;">Contact Us</a></li>
+                                    <h4 class="gb-footer__heading">Quick Links</h4>
+                                    <ul class="gb-footer__links">
+                                        <li><a href="/">Home</a></li>
+                                        <li><a href="about">About Us</a></li>
+                                        <li><a href="service">Services</a></li>
+                                        <li><a href="case-studies">Case Studies</a></li>
+                                        <li><a href="faq">FAQ</a></li>
+                                        <li><a href="contact">Contact</a></li>
                                     </ul>
                                 </div>
                             </div>
-                            <!-- Column 3: Audit Modules -->
-                            <div class="col-xl-3 col-lg-4 col-md-6">
+                            <div class="col-xl-3 col-lg-3 col-md-6">
                                 <div class="footer-widget-items">
-                                    <div class="widget-head mb-3">
-                                        <h4 style="color: #ffffff; font-size: 18px; font-weight: 700;">Audit Modules</h4>
-                                    </div>
-                                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; line-height: 2.2;">
-                                        <li><a href="service#compliance" style="color: #E2E8F0; text-decoration: none;">HR Compliance Review</a></li>
-                                        <li><a href="service#process" style="color: #E2E8F0; text-decoration: none;">HR Process Audit</a></li>
-                                        <li><a href="service#policy" style="color: #E2E8F0; text-decoration: none;">Policy & Documentation Review</a></li>
-                                        <li><a href="service#records" style="color: #E2E8F0; text-decoration: none;">Employee Records Audit</a></li>
-                                        <li><a href="service#compensation" style="color: #E2E8F0; text-decoration: none;">Compensation & Benefits Review</a></li>
-                                        <li><a href="service#advisory" style="color: #E2E8F0; text-decoration: none;">Action Plan & Advisory</a></li>
+                                    <h4 class="gb-footer__heading">Engagement Packages</h4>
+                                    <ul class="gb-footer__links">
+                                        <li><a href="service#tiers">HR Health Check</a></li>
+                                        <li><a href="service#tiers">Comprehensive HR Audit</a></li>
+                                        <li><a href="service#tiers">HR Governance &amp; Implementation Support</a></li>
+                                        <li><a href="service-details">Audit &amp; Advisory Suite</a></li>
                                     </ul>
                                 </div>
                             </div>
-                            <!-- Column 4: Consultation -->
-                            <div class="col-xl-3 col-lg-4 col-md-6">
+                            <div class="col-xl-3 col-lg-3 col-md-6">
                                 <div class="footer-widget-items">
-                                    <div class="widget-head mb-3">
-                                        <h4 style="color: #ffffff; font-size: 18px; font-weight: 700;">Consultation</h4>
+                                    <h4 class="gb-footer__heading">Office &amp; Consultation</h4>
+                                    <p class="gb-footer__desc" class="gb-footer__desc gb-mb-2">
+                                        304 Aniket Complex, above Metro Showroom, opp. Jain Derasar, Girish Coldrink Cross Road, C.G. Road, Ahmedabad 380009
+                                    </p>
+                                    <p class="gb-footer__contact-row">
+                                        <a href="mailto:info@geniebag.com" class="gb-footer__link"><i class="fa-solid fa-envelope me-2" aria-hidden="true"></i>info@geniebag.com</a>
+                                    </p>
+                                    <p class="gb-footer__contact-row gb-mb-3">
+                                        <i class="fa-solid fa-phone me-2" aria-hidden="true"></i>[PLACEHOLDER_PHONE]
+                                        <!-- CLIENT INPUT NEEDED: phone (tel:), legal entity name and registration number (CIN / LLPIN) -->
+                                    </p>
+                                    <div class="gb-footer__confidential">
+                                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                                        <span>Your information is handled confidentially.</span>
                                     </div>
-                                    <p style="color: #CBD5E1; font-size: 14px; line-height: 1.6; margin-bottom: 10px;">
-                                        Have questions about statutory registers, employee files, or policy reviews?
-                                    </p>
-                                    <p style="color: #CBD5E1; font-size: 14px; line-height: 1.6; margin-bottom: 16px;">
-                                        <a href="mailto:info@geniebag.com" style="color: #EF6939; text-decoration: none; font-weight: 500;"><i class="fa-solid fa-envelope" style="margin-right: 6px;"></i>info@geniebag.com</a>
-                                    </p>
-                                    <!-- CLIENT INPUT NEEDED: phone (tel:), registered office address, business hours -->
-                                    <a href="contact#contact-form" class="theme-btn" style="width: 100%; justify-content: center; text-align: center; background: #EF6939; color: #ffffff; border-radius: 50px; font-weight: 600; white-space: nowrap; padding-inline: 24px;">
-                                        <span class="btn-title" style="color: #ffffff;">Book a scoping call</span>
-                                    </a>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="footer-bottom" style="border-top: 1px solid rgba(255,255,255,0.1); padding: 22px 0; text-align: center; background: rgba(0,0,0,0.15); position: relative; z-index: 2;">
-                        <div class="container">
-                            <p style="margin: 0; font-size: 14px; color: #94A3B8;">
-                                © 2026 <strong style="color: #ffffff;">Geniebag Solutions</strong> (The Management Basket). All Rights Reserved.
-                                <!-- CLIENT INPUT NEEDED: legal entity name and corporate registration number (CIN / LLPIN) -->
-                            </p>
+                        <div class="gb-footer__bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <p class="gb-m-0">&copy; 2026 <strong class="gb-text-white">Geniebag Solutions</strong>. All Rights Reserved.</p>
+                            <!-- CLIENT INPUT NEEDED: legal entity name and corporate registration number (CIN / LLPIN) -->
+                            <p class="gb-m-0"><a href="contact#contact-form" class="gb-footer__link">Book a Free HR Readiness Call &rarr;</a></p>
                         </div>
                     </div>
                 </footer>
+<!-- GB:SHARED:FOOTER:END -->
 <!--<< All JS Plugins >>-->
         <script src="assets/js/jquery-3.7.1.min.js" defer></script>
         <!--<< Viewport Js >>-->
@@ -738,6 +540,9 @@
         <!--<< Magnific Popup Js >>-->
         <!--<< Wow Animation Js >>-->
         <!--<< Main.js >>-->
-        <script src="assets/js/main.js" defer></script>
-    </body>
+        <script src="assets/js/main.js" defer></script><!-- GB:SHARED:WHATSAPP:START -->
+<!-- Floating WhatsApp Enquiry Button -->
+    <a href="https://wa.me/[PLACEHOLDER_NUMBER]?text=Hi%20Geniebag%2C%20I%27d%20like%20to%20discuss%20an%20HR%20compliance%20review." target="_blank" rel="noopener noreferrer" class="gb-whatsapp-float" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+<!-- GB:SHARED:WHATSAPP:END -->
+</body>
 </html>

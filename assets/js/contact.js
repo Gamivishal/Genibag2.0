@@ -181,6 +181,20 @@
             });
         });
 
+        // Preselect package or service chip from ?package=... or ?service=... query params
+        try {
+            var params = new URLSearchParams(window.location.search);
+            var target = (params.get("package") || params.get("service") || "").trim().toLowerCase();
+            if (target) {
+                chips.forEach(function (chip) {
+                    var label = chip.textContent.trim().toLowerCase();
+                    if (label === target || label.indexOf(target) !== -1 || target.indexOf(label) !== -1) {
+                        chip.setAttribute("aria-pressed", "true");
+                    }
+                });
+            }
+        } catch (e) {}
+
         function setLoading(on) {
             busy = on;
             if (!submitBtn) return;

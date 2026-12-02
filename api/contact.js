@@ -1,27 +1,35 @@
 /*
  * Contact form endpoint (Vercel serverless function): POST /api/contact
  *
- * Sends each enquiry by email through Resend (https://resend.com).
- * Environment variables (Vercel → Project → Settings → Environment Variables):
- *   RESEND_API_KEY  required. Without it every submission fails with an error (never a fake success).
- *   CONTACT_TO      optional, default "info@geniebag.com". Comma-separate for several recipients.
- *   CONTACT_FROM    optional, default "Geniebag Website <onboarding@resend.dev>".
- *                   The resend.dev sender only delivers to the Resend account owner's own address,
- *                   so for production verify geniebag.com in Resend and set e.g.
- *                   "Geniebag Website <website@geniebag.com>".
+ * Sends internal notification + visitor acknowledgement via Resend (https://resend.com)
+ * and optionally logs each lead (status: "New") to LEADS_WEBHOOK_URL (e.g. Google Sheets webhook).
  *
- * Replies as JSON when the request sends "Accept: application/json" (the contact.js fetch).
- * A plain HTML form post (JavaScript disabled) gets a small HTML confirmation or error page instead.
+ * Environment variables (see .env.example):
+ *   RESEND_API_KEY     required.
+ *   CONTACT_TO         optional, default "[PLACEHOLDER_EMAIL]" (set info@geniebag.com in Vercel).
+ *   CONTACT_FROM       optional, default "Geniebag Website <onboarding@resend.dev>".
+ *   LEADS_WEBHOOK_URL  optional, Google Sheets / Apps Script webhook URL for durable lead logging.
  */
 
-const DEFAULT_TO = "info@geniebag.com";
+const DEFAULT_TO = "[PLACEHOLDER_EMAIL]";
 const DEFAULT_FROM = "Geniebag Website <onboarding@resend.dev>";
 const FALLBACK_EMAIL = "info@geniebag.com";
 
-const LIMITS = { name: 100, email: 200, phone: 40, subject: 150, services: 300, message: 5000 };
+const LIMITS = {
+    name: 100,
+    email: 200,
+    phone: 40,
+    subject: 150,
+    industry: 100,
+    employee_strength: 60,
+    locations: 200,
+    preferred_date: 30,
+    preferred_time: 60,
+    services: 300,
+    message: 5000,
+};
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Light per-instance throttle. Serverless instances are short-lived, so this only slows bursts.
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 5;
 const hits = new Map();
@@ -44,14 +52,13 @@ function oneLine(value) {
 }
 
 function wantsJson(req) {
-    return String(req.headers.accept || "").includes("application/json");
+    return String((req.headers && req.headers.accept) || "").includes("application/json");
 }
 
 function parseBody(req) {
     const body = req.body;
     if (!body) return {};
     if (typeof body === "object") return body;
-    // Fallback if the runtime left the body as a string.
     try {
         return JSON.parse(body);
     } catch (_) {
@@ -65,10 +72,10 @@ function htmlPage(title, text, ok) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>${title} – Geniebag Solutions</title>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F8FAFF;font-family:"DM Sans",system-ui,sans-serif;color:#111B34;padding:16px;box-sizing:border-box}
-main{max-width:480px;background:#fff;border:1px solid #E1E9F5;border-top:4px solid ${colour};border-radius:16px;padding:32px;box-shadow:0 10px 30px rgba(17,27,52,.08)}
-h1{font-size:24px;margin:0 0 12px}p{color:#526075;line-height:1.6;margin:0 0 24px}
-a{display:inline-block;background:#EF6939;color:#fff;text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:600}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F8FAFC;font-family:"DM Sans",system-ui,sans-serif;color:#0B2A5B;padding:16px;box-sizing:border-box}
+main{max-width:480px;background:#fff;border:1px solid #E2E8F0;border-top:4px solid ${colour};border-radius:16px;padding:32px;box-shadow:0 10px 30px rgba(11,42,91,.08)}
+h1{font-size:24px;margin:0 0 12px}p{color:#334155;line-height:1.6;margin:0 0 24px}
+a{display:inline-block;background:#E8772E;color:#fff;text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:700}
 </style></head>
 <body><main><h1>${title}</h1><p>${text}</p><a href="/contact">Back to Geniebag Solutions</a></main></body></html>`;
 }
@@ -96,12 +103,12 @@ module.exports = async function handler(req, res) {
 
     const data = parseBody(req);
 
-    // Honeypot: real visitors never see or fill this field. Pretend success so bots learn nothing.
+    // Honeypot: bots that fill company_website receive silent 200.
     if (clean(data.company_website, 200) !== "") {
         return reply(req, res, 200, true);
     }
 
-    const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
+    const ip = String((req.headers && req.headers["x-forwarded-for"]) || "").split(",")[0].trim() || "unknown";
     if (rateLimited(ip)) {
         return reply(req, res, 429, false,
             `Too many enquiries from your connection. Please try again later or email ${FALLBACK_EMAIL}.`);
@@ -111,17 +118,43 @@ module.exports = async function handler(req, res) {
     const email = oneLine(clean(data.email, LIMITS.email));
     const phone = oneLine(clean(data.phone, LIMITS.phone));
     const subject = oneLine(clean(data.subject, LIMITS.subject));
+    const industry = oneLine(clean(data.industry, LIMITS.industry));
+    const employeeStrength = oneLine(clean(data.employee_strength, LIMITS.employee_strength));
+    const locations = oneLine(clean(data.locations, LIMITS.locations));
+    const preferredDate = oneLine(clean(data.preferred_date, LIMITS.preferred_date));
+    const preferredTime = oneLine(clean(data.preferred_time, LIMITS.preferred_time));
     const services = oneLine(clean(data.services, LIMITS.services));
     const message = clean(data.message, LIMITS.message);
     const consent = clean(data.consent, 10) === "yes";
 
     const problems = [];
-    if (!name) problems.push("your name");
-    if (!EMAIL_RE.test(email)) problems.push("a valid email address");
+    if (!name) problems.push("your full name");
+    if (!EMAIL_RE.test(email)) problems.push("a valid work email address");
+    if (!phone) problems.push("your phone or WhatsApp number");
+    if (!subject) problems.push("your company name");
+    if (!industry) problems.push("your industry");
+    if (!employeeStrength) problems.push("your employee strength");
     if (!consent) problems.push("your consent to be contacted");
     if (problems.length) {
         return reply(req, res, 400, false, `Please provide ${problems.join(", ")} and try again.`);
     }
+
+    const submittedAt = new Date().toISOString();
+    const leadRecord = {
+        timestamp: submittedAt,
+        status: "New",
+        name,
+        email,
+        phone,
+        company: subject,
+        industry,
+        employeeStrength,
+        locations: locations || "-",
+        preferredDate: preferredDate || "-",
+        preferredTime: preferredTime || "-",
+        services: services || "-",
+        message: message || "-",
+    };
 
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
@@ -133,21 +166,26 @@ module.exports = async function handler(req, res) {
     const to = (process.env.CONTACT_TO || DEFAULT_TO).split(",").map((s) => s.trim()).filter(Boolean);
     const from = process.env.CONTACT_FROM || DEFAULT_FROM;
 
-    // Plain text only: no HTML is built from visitor input.
     const text = [
-        "New scoping-call enquiry from the website",
+        "New Free HR Readiness Call Lead",
         "",
-        `Name:         ${name}`,
-        `Email:        ${email}`,
-        `Phone:        ${phone || "-"}`,
-        `Organisation: ${subject || "-"}`,
-        `Services:     ${services || "-"}`,
+        `Status:            ${leadRecord.status}`,
+        `Timestamp:         ${leadRecord.timestamp}`,
+        `Full Name:         ${leadRecord.name}`,
+        `Work Email:        ${leadRecord.email}`,
+        `Phone / WhatsApp:  ${leadRecord.phone}`,
+        `Company Name:      ${leadRecord.company}`,
+        `Industry:          ${leadRecord.industry}`,
+        `Employee Strength: ${leadRecord.employeeStrength}`,
+        `Location(s):       ${leadRecord.locations}`,
+        `Preferred Date:    ${leadRecord.preferredDate}`,
+        `Preferred Time:    ${leadRecord.preferredTime}`,
+        `Service Interest:  ${leadRecord.services}`,
         "",
         "Message:",
-        message || "-",
+        leadRecord.message,
         "",
         "Consent to be contacted: yes",
-        `Submitted: ${new Date().toISOString()}`,
     ].join("\n");
 
     try {
@@ -158,7 +196,7 @@ module.exports = async function handler(req, res) {
                 from,
                 to,
                 reply_to: email,
-                subject: `Scoping call enquiry: ${name}${subject ? ` (${subject})` : ""}`,
+                subject: `[New Lead] HR Readiness Call: ${name} (${subject})`,
                 text,
             }),
         });
@@ -166,6 +204,52 @@ module.exports = async function handler(req, res) {
             console.error("contact: Resend responded", response.status, await response.text());
             return reply(req, res, 502, false,
                 `We could not send your enquiry just now. Please try again or email ${FALLBACK_EMAIL}.`);
+        }
+
+        // Instant acknowledgement email to the enquirer (best-effort)
+        try {
+            await fetch("https://api.resend.com/emails", {
+                method: "POST",
+                headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    from,
+                    to: [email],
+                    reply_to: to[0] || FALLBACK_EMAIL,
+                    subject: "We received your HR Readiness Call request – Geniebag Solutions",
+                    text: [
+                        `Hi ${name},`,
+                        "",
+                        "Thank you for contacting Geniebag Solutions. We have received your enquiry and will respond within one business day.",
+                        "",
+                        `Company: ${subject}`,
+                        `Service Interest: ${leadRecord.services}`,
+                        preferredDate ? `Requested Date: ${preferredDate} ${preferredTime || ""}` : "",
+                        "",
+                        "Your information is kept confidential.",
+                        "",
+                        "Warm regards,",
+                        "Geniebag Solutions",
+                        "304 Aniket Complex, C.G. Road, Ahmedabad 380009",
+                    ].filter(Boolean).join("\n"),
+                }),
+            });
+        } catch (ackErr) {
+            console.warn("contact: acknowledgement email skipped", ackErr);
+        }
+
+        // Durable Lead Log: optional Google Sheets / webhook + structured Vercel log
+        console.info("LEAD_LOG", JSON.stringify(leadRecord));
+        const webhookUrl = process.env.LEADS_WEBHOOK_URL;
+        if (webhookUrl) {
+            try {
+                await fetch(webhookUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(leadRecord),
+                });
+            } catch (hookErr) {
+                console.warn("contact: LEADS_WEBHOOK_URL failed", hookErr);
+            }
         }
     } catch (err) {
         console.error("contact: send failed", err);

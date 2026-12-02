@@ -30,20 +30,30 @@
 
         // Open offcanvas
         $(".sidebar__toggle").on("click", function () {
-        $(".offcanvas__info").addClass("info-open");
-        $(".offcanvas__overlay").addClass("overlay-open");
-
-        // Hide sticky item
-        $(".sidebar-sticky-item").fadeOut().removeClass("active");
+            $(".offcanvas__info").addClass("info-open");
+            $(".offcanvas__overlay").addClass("overlay-open");
+            $(".sidebar-sticky-item").fadeOut().removeClass("active");
+            setTimeout(function () {
+                $(".offcanvas__close button").trigger("focus");
+            }, 50);
         });
 
-        // Close offcanvas
-        $(".offcanvas__close, .offcanvas__overlay").on("click", function () {
-        $(".offcanvas__info").removeClass("info-open");
-        $(".offcanvas__overlay").removeClass("overlay-open");
+        function closeOffcanvasMenu() {
+            if (!$(".offcanvas__info").hasClass("info-open")) return;
+            $(".offcanvas__info").removeClass("info-open");
+            $(".offcanvas__overlay").removeClass("overlay-open");
+            $(".sidebar-sticky-item").fadeIn().addClass("active");
+            $(".sidebar__toggle").trigger("focus");
+        }
 
-        // Show sticky item
-        $(".sidebar-sticky-item").fadeIn().addClass("active");
+        // Close offcanvas
+        $(".offcanvas__close, .offcanvas__overlay").on("click", closeOffcanvasMenu);
+
+        // Close offcanvas on Escape key
+        $(document).on("keydown", function (e) {
+            if (e.key === "Escape") {
+                closeOffcanvasMenu();
+            }
         });
 
         /* ================================
@@ -944,10 +954,10 @@
         let smoother = ScrollSmoother.create({
             wrapper: "#smooth-wrapper",
             content: "#smooth-content",
-            // 1.2s catch-up feels smooth but still responsive (2 felt floaty/laggy)
+            // 1.2s catch-up feels smooth on desktop; disable touch smoothing on mobile so sticky/floating UI stays native
             smooth: prefersReducedMotion ? 0 : 1.2,
             effects: !prefersReducedMotion,
-            smoothTouch: prefersReducedMotion ? 0 : 0.1,
+            smoothTouch: 0,
             normalizeScroll: false,
             ignoreMobileResize: true,
         });

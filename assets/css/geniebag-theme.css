@@ -1,0 +1,464 @@
+/* ==========================================================================
+   Geniebag Solutions — Global Design System (geniebag-theme.css)
+   Loaded AFTER assets/css/main.css on every page.
+   Do NOT edit main.css; extend and normalise tokens/components here.
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --gb-navy: #0B2A5B;
+  --gb-navy-dark: #071D42;
+  --gb-blue-accent: #1D4ED8;
+  --gb-blue-soft: #EFF6FF;
+  --gb-orange: #E8772E;       /* Used ONLY for primary CTAs */
+  --gb-orange-hover: #CF621E;
+
+  /* Neutral Greys */
+  --gb-white: #FFFFFF;
+  --gb-bg-soft: #F8FAFC;
+  --gb-bg-muted: #F1F5F9;
+  --gb-border: #CBD5E1;
+  --gb-border-light: #E2E8F0;
+  --gb-muted: #475569;        /* WCAG AA on white (>= 7:1) */
+  --gb-text: #334155;
+  --gb-ink: #0F172A;
+
+  /* Map existing template tokens to Geniebag Design System */
+  --theme: var(--gb-orange);
+  --header: var(--gb-navy);
+
+  /* Typography */
+  --gb-font-heading: "Mona Sans", system-ui, -apple-system, sans-serif;
+  --gb-font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --gb-text-xs: 0.75rem;      /* 12px */
+  --gb-text-sm: 0.875rem;     /* 14px */
+  --gb-text-base: 1rem;       /* 16px */
+  --gb-text-lg: 1.125rem;     /* 18px */
+  --gb-text-xl: 1.25rem;      /* 20px */
+  --gb-text-2xl: 1.625rem;    /* 26px */
+  --gb-text-3xl: 2.25rem;     /* 36px */
+  --gb-text-4xl: 3rem;        /* 48px */
+
+  /* Spacing Scale */
+  --gb-space-1: 4px;
+  --gb-space-2: 8px;
+  --gb-space-3: 12px;
+  --gb-space-4: 16px;
+  --gb-space-5: 24px;
+  --gb-space-6: 32px;
+  --gb-space-7: 48px;
+  --gb-space-8: 72px;
+
+  /* Radii & Shadows */
+  --gb-radius-sm: 8px;
+  --gb-radius-md: 12px;
+  --gb-radius-lg: 18px;
+  --gb-radius-pill: 999px;
+  --gb-shadow-sm: 0 4px 14px rgba(11, 42, 91, 0.06);
+  --gb-shadow-md: 0 12px 32px rgba(11, 42, 91, 0.10);
+  --gb-shadow-lg: 0 22px 48px rgba(11, 42, 91, 0.16);
+}
+
+/* ---------- Typography Consistency ---------- */
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--gb-font-body);
+  color: var(--gb-text);
+  background-color: var(--gb-white);
+}
+
+/* Minimum 44px tap targets for mobile accessibility */
+.theme-btn,
+.gb-btn-primary,
+.gb-btn-secondary,
+.gb-faq-tab,
+.gb-faq-trigger,
+.gbc-chip,
+.gbc-copy,
+.sidebar__toggle,
+.gb-footer__social {
+  min-height: 44px;
+}
+
+.sidebar__toggle,
+.gbc-copy {
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+h1, h2, h3, h4, h5, h6,
+.hero-slide-heading,
+.gbh-title,
+.gb-wwd__title,
+.gb-tiers__title {
+  font-family: var(--gb-font-heading);
+  color: var(--gb-navy);
+}
+
+/* Skip to main content link (visible on focus only) */
+.gb-skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 100000;
+  background: var(--gb-navy);
+  color: var(--gb-white);
+  padding: 12px 18px;
+  border-radius: var(--gb-radius-pill);
+  font-family: var(--gb-font-body);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--gb-shadow-md);
+  transition: top 0.15s ease;
+}
+
+.gb-skip-link:focus {
+  top: 16px;
+  outline: 2px solid var(--gb-blue-accent);
+  outline-offset: 2px;
+}
+
+.gb-sr-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Visible keyboard focus states (WCAG AA) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gb-blue-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Three Standardised Button Styles ---------- */
+/* 1. Primary CTA: Warm Orange (#E8772E), filled */
+.theme-btn,
+.gb-btn-primary,
+.gbh-cta__btn--light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--gb-orange) !important;
+  color: var(--gb-white) !important;
+  border: 1.5px solid var(--gb-orange) !important;
+  border-radius: var(--gb-radius-pill) !important;
+  padding: 13px 24px !important;
+  font-family: var(--gb-font-body);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.theme-btn .btn-title,
+.gb-btn-primary .btn-title,
+.gbh-cta__btn--light {
+  color: var(--gb-white) !important;
+}
+
+.theme-btn:hover,
+.theme-btn:focus-visible,
+.gb-btn-primary:hover,
+.gb-btn-primary:focus-visible,
+.gbh-cta__btn--light:hover,
+.gbh-cta__btn--light:focus-visible {
+  background-color: var(--gb-orange-hover) !important;
+  border-color: var(--gb-orange-hover) !important;
+  color: var(--gb-white) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(232, 119, 46, 0.28);
+}
+
+/* 2. Secondary Button: Deep Navy (#0B2A5B) outline */
+.gb-btn-secondary,
+.theme-btn.gb-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: transparent !important;
+  color: var(--gb-navy) !important;
+  border: 1.5px solid var(--gb-navy) !important;
+  border-radius: var(--gb-radius-pill) !important;
+  padding: 13px 24px !important;
+  font-family: var(--gb-font-body);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.gb-btn-secondary .btn-title,
+.theme-btn.gb-btn-secondary .btn-title {
+  color: var(--gb-navy) !important;
+}
+
+.gb-btn-secondary:hover,
+.gb-btn-secondary:focus-visible,
+.theme-btn.gb-btn-secondary:hover,
+.theme-btn.gb-btn-secondary:focus-visible {
+  background-color: var(--gb-navy) !important;
+  border-color: var(--gb-navy) !important;
+  color: var(--gb-white) !important;
+  transform: translateY(-1px);
+}
+
+.gb-btn-secondary:hover .btn-title,
+.theme-btn.gb-btn-secondary:hover .btn-title {
+  color: var(--gb-white) !important;
+}
+
+/* 3. Text Link */
+.gb-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gb-blue-accent);
+  font-family: var(--gb-font-body);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.gb-link-btn:hover,
+.gb-link-btn:focus-visible {
+  color: var(--gb-navy);
+  gap: 10px;
+}
+
+/* ---------- Standardised Cards & Section Headings ---------- */
+.gb-card {
+  background: var(--gb-white);
+  border: 1px solid var(--gb-border-light);
+  border-radius: var(--gb-radius-lg);
+  padding: var(--gb-space-6);
+  box-shadow: var(--gb-shadow-sm);
+}
+
+.gb-section-head {
+  max-width: 740px;
+  margin: 0 auto var(--gb-space-7);
+  text-align: center;
+}
+
+.gb-section-head__eyebrow {
+  display: inline-block;
+  font-size: var(--gb-text-xs);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gb-blue-accent);
+  margin-bottom: var(--gb-space-2);
+}
+
+/* ---------- Shared Form Field Styling (incl. Select) ---------- */
+.gbc-field input,
+.gbc-field select,
+.gbc-field textarea {
+  width: 100%;
+  font-family: var(--gb-font-body);
+  font-size: 15px;
+  color: var(--gb-ink);
+  background-color: var(--gb-white);
+  border: 1.5px solid var(--gb-border);
+  border-radius: var(--gb-radius-md);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gbc-field select {
+  height: 54px;
+  padding: 0 40px 0 16px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230B2A5B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  cursor: pointer;
+}
+
+.gbc-field input:focus,
+.gbc-field select:focus,
+.gbc-field textarea:focus {
+  border-color: var(--gb-blue-accent);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+  outline: none;
+}
+
+/* ---------- Header & Navigation ---------- */
+#header-sticky.header-1 {
+  background-color: var(--gb-white);
+  border-bottom: 1px solid var(--gb-border-light);
+}
+
+#header-sticky .main-menu ul li a {
+  font-family: var(--gb-font-body);
+  font-weight: 600;
+  color: var(--gb-navy);
+}
+
+#header-sticky .main-menu ul li.active > a,
+#header-sticky .main-menu ul li a:hover {
+  color: var(--gb-blue-accent);
+}
+
+/* ---------- Shared Footer ---------- */
+.gb-footer {
+  background: var(--gb-navy) !important;
+  color: var(--gb-white);
+  position: relative;
+  z-index: 5;
+}
+
+.gb-footer__logo {
+  height: 60px;
+  width: auto;
+  max-width: 240px;
+  object-fit: contain;
+}
+
+.gb-footer__desc {
+  color: #E2E8F0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.gb-footer__heading {
+  color: var(--gb-white);
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.gb-footer__links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 2.15;
+}
+
+.gb-footer__links a,
+.gb-footer__link {
+  color: #E2E8F0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.gb-footer__links a:hover,
+.gb-footer__link:hover {
+  color: var(--gb-white);
+  text-decoration: underline;
+}
+
+.gb-footer__social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--gb-white);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.gb-footer__social:hover {
+  background: var(--gb-blue-accent);
+  color: var(--gb-white);
+}
+
+.gb-footer__confidential {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: var(--gb-radius-sm);
+  background: rgba(255, 255, 255, 0.08);
+  color: #E2E8F0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.gb-footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 20px 0;
+  margin-top: 28px;
+  font-size: 13.5px;
+  color: #CBD5E1;
+}
+
+.gb-footer__contact-row {
+  margin-bottom: 6px;
+  font-size: 14.5px;
+  color: #E2E8F0;
+}
+
+.gb-mb-2 { margin-bottom: 10px !important; }
+.gb-mb-3 { margin-bottom: 12px !important; }
+.gb-m-0 { margin: 0 !important; }
+.gb-text-white { color: #ffffff !important; }
+
+/* ---------- Floating WhatsApp & Back-to-Top (Zero Overlap) ---------- */
+.back-to-top {
+  right: 24px !important;
+  bottom: 24px !important;
+  z-index: 998 !important;
+}
+
+.gb-whatsapp-float {
+  position: fixed;
+  right: 24px;
+  bottom: 88px; /* 24px + 50px back-to-top + 14px gap */
+  z-index: 999;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: #128C7E; /* High-contrast WhatsApp green for WCAG AA with white icon */
+  color: #FFFFFF !important;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(11, 42, 91, 0.24);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.gb-whatsapp-float:hover,
+.gb-whatsapp-float:focus-visible {
+  background-color: #075E54;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 575.98px) {
+  .back-to-top {
+    right: 16px !important;
+    bottom: 16px !important;
+  }
+  .gb-whatsapp-float {
+    right: 16px;
+    bottom: 78px;
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+}

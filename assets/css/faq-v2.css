@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Geniebag Solutions — Accessible FAQ & Category Tabs (faq-v2.css)
+   Uses design tokens from assets/css/geniebag-theme.css.
+   ========================================================================== */
+
+.gb-faq-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.gb-faq-tab {
+  appearance: none;
+  border: 1.5px solid var(--gb-border);
+  background: var(--gb-white);
+  color: var(--gb-navy);
+  font-family: var(--gb-font-body);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: var(--gb-radius-pill);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.gb-faq-tab:hover {
+  border-color: var(--gb-blue-accent);
+  color: var(--gb-blue-accent);
+}
+
+.gb-faq-tab[aria-selected="true"] {
+  background: var(--gb-navy);
+  border-color: var(--gb-navy);
+  color: var(--gb-white);
+}
+
+.gb-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gb-faq-item {
+  background: var(--gb-white);
+  border: 1px solid var(--gb-border-light);
+  border-radius: var(--gb-radius-md);
+  box-shadow: var(--gb-shadow-sm);
+  overflow: hidden;
+}
+
+.gb-faq-item[hidden] {
+  display: none;
+}
+
+.gb-faq-item h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.gb-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 18px 22px;
+  font-family: var(--gb-font-heading);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--gb-navy);
+  cursor: pointer;
+}
+
+.gb-faq-trigger:hover {
+  background: var(--gb-bg-soft);
+}
+
+.gb-faq-trigger__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--gb-blue-soft);
+  color: var(--gb-blue-accent);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.gb-faq-trigger[aria-expanded="true"] .gb-faq-trigger__icon {
+  background: var(--gb-navy);
+  color: var(--gb-white);
+  transform: rotate(45deg);
+}
+
+.gb-faq-panel {
+  padding: 0 22px 20px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--gb-text);
+  border-top: 1px solid var(--gb-border-light);
+  padding-top: 14px;
+}
+
+.gb-faq-cat-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gb-blue-accent);
+  margin-bottom: 6px;
+}
+
+.gb-faq-still {
+  margin-top: 32px;
+  background: var(--gb-navy);
+  color: var(--gb-white);
+  border-radius: var(--gb-radius-lg);
+  padding: 28px 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.gb-faq-still h3 {
+  color: var(--gb-white);
+  font-size: 22px;
+  margin: 0 0 4px;
+}
+
+.gb-faq-still p {
+  color: #E2E8F0;
+  font-size: 14.5px;
+  margin: 0;
+}
