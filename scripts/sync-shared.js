@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const config = require("./site-config");
+const modeContent = require("./mode-content");
 
 const ROOT = path.resolve(__dirname, "..");
 const IS_LAUNCH = config.MODE === "launch";
@@ -10,7 +11,7 @@ const PAGES = [
   { file: "about.html", active: "about", ctaTitle: "Talk to the people behind your HR compliance." },
   { file: "service.html", active: "service" },
   { file: "service-details.html", active: "service" },
-  { file: "case-studies.html", active: "case-studies" },
+  { file: "case-studies.html", active: "case-studies", ctaTitle: "Want results like these? Start with a free HR Readiness Call." },
   { file: "faq.html", active: "faq" },
   { file: "contact.html", active: "contact" },
   { file: "404.html", active: "" },
@@ -247,20 +248,25 @@ function replaceOrInsertMarker(content, name, replacementHtml, fallbackRegex) {
   const start = `<!-- GB:SHARED:${name}:START -->`;
   const end = `<!-- GB:SHARED:${name}:END -->`;
   const wrapped = wrapMarker(name, replacementHtml);
-
   const markerRe = new RegExp(
-    start.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
-      "[\\s\\S]*?" +
-      end.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+    start.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[\\s\\S]*?" + end.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
     "m"
   );
+  if (markerRe.test(content)) return content.replace(markerRe, wrapped);
+  if (fallbackRegex && fallbackRegex.test(content)) return content.replace(fallbackRegex, wrapped);
+  return content;
+}
 
-  if (markerRe.test(content)) {
-    return content.replace(markerRe, wrapped);
-  }
-  if (fallbackRegex && fallbackRegex.test(content)) {
-    return content.replace(fallbackRegex, wrapped);
-  }
+function replaceModeBlock(content, name, innerHtml, fallbackRegex) {
+  const start = `<!-- GB:MODE:${name}:START -->`;
+  const end = `<!-- GB:MODE:${name}:END -->`;
+  const wrapped = `${start}\n${innerHtml}\n${end}`;
+  const markerRe = new RegExp(
+    start.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[\\s\\S]*?" + end.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+    "m"
+  );
+  if (markerRe.test(content)) return content.replace(markerRe, wrapped);
+  if (fallbackRegex && fallbackRegex.test(content)) return content.replace(fallbackRegex, wrapped);
   return content;
 }
 
@@ -272,15 +278,10 @@ function ensureThemeCss(content) {
   );
 }
 
-// Mode-specific placeholder handling on individual pages (non-destructive via GB:MODE markers or clean omission)
 function applyModeToPage(file, html) {
-  // Always remove empty placeholder values for phone / whatsapp / booking / hours / linkedin in BOTH modes
+  // Always clean empty config fields in both modes
   if (!config.phone && !config.whatsappNumber) {
     html = html.replace(/<li[^>]*>\s*<div class="gbc-card">[\s\S]*?WhatsApp &amp; Click to Call[\s\S]*?<\/li>/gi, "");
-  } else if (!config.whatsappNumber && config.phone) {
-    html = html.replace(/<a href="https:\/\/wa\.me\/\[PLACEHOLDER_NUMBER\][^>]*>WhatsApp Us<\/a>\s*&bull;\s*/gi, "");
-  } else if (!config.phone && config.whatsappNumber) {
-    html = html.replace(/\s*&bull;\s*<a href="tel:\[PLACEHOLDER_PHONE\]">\[PLACEHOLDER_PHONE\]<\/a>/gi, "");
   }
   if (!config.businessHours) {
     html = html.replace(/<p[^>]*>Hours: \[PLACEHOLDER: Business hours\]<\/p>/gi, "");
@@ -298,40 +299,70 @@ function applyModeToPage(file, html) {
     html = html.replace(/<a href="https:\/\/wa\.me\/\[PLACEHOLDER_NUMBER\][^>]*>[\s\S]*?<\/a>/gi, "");
   }
 
-  if (IS_LAUNCH) {
-    // Remove [CONFIRM SLA]
-    html = html.replace(/\s*<span[^>]*>\[CONFIRM SLA\]<\/span>/gi, "");
+  // Reversible mode blocks
+  if (file === "index.html") {
+    html = replaceModeBlock(
+      html,
+      "HOME_PROOF",
+      IS_LAUNCH ? "" : modeContent.homeProofReview,
+      /<!-- 7\. Proof[\s\S]*?<section class="gb-sec gb-sec--soft" id="proof">[\s\S]*?<\/section>/i
+    );
+  }
 
-    if (file === "index.html") {
-      html = html.replace(/<!-- 7\. Proof[\s\S]*?<section class="gb-sec gb-sec--soft" id="proof">[\s\S]*?<\/section>/i, "");
-    }
-    if (file === "about.html") {
-      html = html.replace(/\s*\[PLACEHOLDER:[^\]]*\]/gi, "");
-      html = html.replace(/<div class="gba-why-started[\s\S]*?<\/div>/gi, "");
-      html = html.replace(/<!-- 6\. Confidentiality and Data Handling -->[\s\S]*?<section[^>]*id="confidentiality">[\s\S]*?<\/section>/i, "");
-    }
-    if (file === "case-studies.html" && !config.hasRealCaseStudies) {
+  if (file === "about.html") {
+    html = replaceModeBlock(
+      html,
+      "ABOUT_FOUNDER",
+      IS_LAUNCH ? modeContent.aboutFounderLaunch : modeContent.aboutFounderReview,
+      /<div class="gba-founder-meta[\s\S]*?<\/div>/i
+    );
+    html = replaceModeBlock(
+      html,
+      "ABOUT_WHY",
+      IS_LAUNCH ? "" : modeContent.aboutWhyReview,
+      /<div class="gba-why-started[\s\S]*?<\/div>/i
+    );
+    html = replaceModeBlock(
+      html,
+      "ABOUT_CONF",
+      IS_LAUNCH ? modeContent.aboutConfLaunch : modeContent.aboutConfReview,
+      /<!-- 6\. Confidentiality and Data Handling -->[\s\S]*?<section[^>]*id="confidentiality">[\s\S]*?<\/section>/i
+    );
+  }
+
+  if (file === "case-studies.html") {
+    // Remove any duplicate inline CTA band above GB:SHARED:CTA
+    html = html.replace(/<!-- 6\. Final CTA Band -->[\s\S]*?(?=<!-- Closing Call to Action Banner -->|<!-- GB:SHARED:CTA:START -->)/i, "");
+    if (IS_LAUNCH && !config.hasRealCaseStudies) {
       if (!/name="robots"/i.test(html)) {
         html = html.replace("</head>", '        <meta name="robots" content="noindex">\n    </head>');
       }
-      html = html.replace(/<!-- 2\. Client Logos -->[\s\S]*?<!-- 6\. Final CTA Band -->/i,
-        `<section class="gb-sec gb-sec--soft"><div class="container"><p class="gb-sec__sub">Case studies and client proof are being prepared for publication.</p></div></section>\n\n                <!-- 6. Final CTA Band -->`
-      );
+    } else {
+      html = html.replace(/\s*<meta\s+name="robots"\s+content="noindex">\s*/gi, "\n");
     }
-    if (file === "faq.html") {
-      // Remove [CONFIRM WITH GENIEBAG] items from DOM and JSON-LD in launch mode
-      html = html.replace(/<article class="gb-faq-item"[^>]*>[\s\S]*?\[CONFIRM WITH GENIEBAG\][\s\S]*?<\/article>/gi, "");
-      html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i, (_, raw) => {
-        try {
-          const data = JSON.parse(raw);
-          if (Array.isArray(data.mainEntity)) {
-            data.mainEntity = data.mainEntity.filter((q) => !/\[CONFIRM WITH GENIEBAG\]/i.test(q.acceptedAnswer.text));
-          }
-          return `<script type="application/ld+json">\n${JSON.stringify(data, null, 2)}\n        </script>`;
-        } catch {
-          return _;
-        }
-      });
+    html = replaceModeBlock(
+      html,
+      "CASE_STUDIES_BODY",
+      IS_LAUNCH && !config.hasRealCaseStudies ? modeContent.caseStudiesLaunchBody : modeContent.caseStudiesReviewBody,
+      /<!-- 2\. Client Logos -->[\s\S]*?(?=<!-- Closing Call to Action Banner -->|<!-- GB:SHARED:CTA:START -->)/i
+    );
+  }
+
+  if (file === "faq.html") {
+    for (const rw of modeContent.faqRewrites) {
+      const from = IS_LAUNCH ? rw.review : rw.launch;
+      const to = IS_LAUNCH ? rw.launch : rw.review;
+      html = html.split(from).join(to);
+    }
+  }
+
+  if (file === "contact.html") {
+    const slaReview = "We&rsquo;ll respond within one business day. <span>[CONFIRM SLA]</span>";
+    const slaLaunch = "We&rsquo;ll get back to you promptly.";
+    if (IS_LAUNCH) {
+      html = html.replace(/We&rsquo;ll respond within one business day\.\s*(?:<span[^>]*>\[CONFIRM SLA\]<\/span>)?/i, slaLaunch);
+    } else {
+      html = html.replace(slaLaunch, slaReview);
     }
   }
 
@@ -384,3 +415,29 @@ for (const page of PAGES) {
   fs.writeFileSync(filePath, html, "utf8");
   console.log(`Synced (${config.MODE}): ${page.file}`);
 }
+
+// Update sitemap.xml dynamically based on MODE
+const sitemapUrls = [
+  { loc: "https://genibag2-0.vercel.app/", prio: "1.0" },
+  { loc: "https://genibag2-0.vercel.app/about", prio: "0.8" },
+  { loc: "https://genibag2-0.vercel.app/service", prio: "0.9" },
+  { loc: "https://genibag2-0.vercel.app/service-details", prio: "0.8" },
+  ...(!IS_LAUNCH || config.hasRealCaseStudies ? [{ loc: "https://genibag2-0.vercel.app/case-studies", prio: "0.8" }] : []),
+  { loc: "https://genibag2-0.vercel.app/faq", prio: "0.7" },
+  { loc: "https://genibag2-0.vercel.app/contact", prio: "0.9" },
+];
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls
+  .map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <priority>${u.prio}</priority>\n  </url>`)
+  .join("\n")}\n</urlset>\n`;
+fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemapXml, "utf8");
+
+// Update vercel.json 302 redirect for /case-studies in launch mode
+const vercelPath = path.join(ROOT, "vercel.json");
+const vercelCfg = JSON.parse(fs.readFileSync(vercelPath, "utf8"));
+if (IS_LAUNCH && !config.hasRealCaseStudies) {
+  vercelCfg.redirects = [{ source: "/case-studies", destination: "/about", permanent: false }];
+} else {
+  delete vercelCfg.redirects;
+}
+fs.writeFileSync(vercelPath, JSON.stringify(vercelCfg, null, 2) + "\n", "utf8");
+console.log(`Updated sitemap.xml & vercel.json for MODE=${config.MODE}`);

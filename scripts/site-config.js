@@ -5,7 +5,7 @@
  * then run: npm run sync && npm run build:assets
  */
 module.exports = {
-  MODE: "review", // "review" | "launch"
+  MODE: "launch", // "review" | "launch"
   logo: "assets/img/logo/Logo2.webp",
   logoLight: "assets/img/logo/Logo2.webp", // Swap to light-on-dark logo file when provided
   email: "info@geniebag.com",

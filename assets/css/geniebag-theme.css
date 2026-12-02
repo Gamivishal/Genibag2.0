@@ -500,17 +500,21 @@ textarea:focus-visible {
   background-color: var(--gb-white) !important;
 }
 
-/* Light-on-dark logo slot */
-.gb-logo--light {
-  display: none;
+/* Light-on-dark logo slot (strictly one logo visible at a time) */
+#header-sticky .logo .gb-logo--dark {
+  display: inline-block !important;
 }
 
-#header-sticky.sticky .gb-logo--dark {
-  display: none;
+#header-sticky .logo .gb-logo--light {
+  display: none !important;
 }
 
-#header-sticky.sticky .gb-logo--light {
-  display: inline-block;
+#header-sticky.sticky .logo .gb-logo--dark {
+  display: none !important;
+}
+
+#header-sticky.sticky .logo .gb-logo--light {
+  display: inline-block !important;
   filter: brightness(0) invert(1);
 }
 
