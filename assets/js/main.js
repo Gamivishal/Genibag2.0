@@ -1728,6 +1728,51 @@
     })();
 
     /* ==========================================================================
+       "Our Method" mobile timeline — scroll-linked rail fill + active stages
+       Below 768px the stages render as a vertical timeline (see theme CSS).
+       A focus line at 60% of the viewport fills the rail and lights each node
+       as it passes. Desktop grid is untouched.
+       ========================================================================== */
+    (function initMethodTimeline() {
+        const grid = document.querySelector('.gb-method__grid');
+        if (!grid) return;
+        const cards = Array.from(grid.querySelectorAll('.gb-method-card'));
+        const mq = window.matchMedia('(max-width: 767px)');
+        let ticking = false;
+
+        function update() {
+            ticking = false;
+            if (!mq.matches) {
+                grid.style.removeProperty('--gbm-progress');
+                cards.forEach(c => c.classList.remove('is-active'));
+                return;
+            }
+            const focus = window.innerHeight * 0.6;
+            const r = grid.getBoundingClientRect();
+            const railTop = r.top + 22;
+            const railLen = Math.max(1, r.height - 44);
+            const p = Math.min(1, Math.max(0, (focus - railTop) / railLen));
+            grid.style.setProperty('--gbm-progress', p.toFixed(3));
+            cards.forEach(c => {
+                // node sits ~36px below the card's top edge
+                c.classList.toggle('is-active', c.getBoundingClientRect().top + 36 <= focus);
+            });
+        }
+
+        function onScroll() {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+            }
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        (mq.addEventListener ? mq.addEventListener('change', update) : mq.addListener(update));
+        update();
+    })();
+
+    /* ==========================================================================
        Client Logo Showcase Filter Tabs
        ========================================================================== */
     (function initClientLogoTabs() {
