@@ -29,21 +29,37 @@
         ================================ */
 
         // Open offcanvas
-        $(".sidebar__toggle").on("click", function () {
+        // Move focus for keyboard/screen-reader users, but only *show* the focus
+        // ring when the menu was operated from the keyboard (e.detail === 0).
+        // A tap/click otherwise leaves a square outline on the close button.
+        function focusQuietly(el, showRing) {
+            if (!el) return;
+            try {
+                el.focus({ preventScroll: true, focusVisible: !!showRing });
+            } catch (err) {
+                el.focus();
+            }
+        }
+
+        $(".sidebar__toggle").on("click", function (e) {
+            const fromKeyboard = e.detail === 0;
             $(".offcanvas__info").addClass("info-open");
             $(".offcanvas__overlay").addClass("overlay-open");
+            $("body").addClass("gb-menu-open");
             $(".sidebar-sticky-item").fadeOut().removeClass("active");
             setTimeout(function () {
-                $(".offcanvas__close button").trigger("focus");
+                focusQuietly(document.querySelector(".offcanvas__close button"), fromKeyboard);
             }, 50);
         });
 
-        function closeOffcanvasMenu() {
+        function closeOffcanvasMenu(e) {
             if (!$(".offcanvas__info").hasClass("info-open")) return;
+            const fromKeyboard = !e || e.type === "keydown" || e.detail === 0;
             $(".offcanvas__info").removeClass("info-open");
             $(".offcanvas__overlay").removeClass("overlay-open");
+            $("body").removeClass("gb-menu-open");
             $(".sidebar-sticky-item").fadeIn().addClass("active");
-            $(".sidebar__toggle").trigger("focus");
+            focusQuietly(document.querySelector(".sidebar__toggle"), fromKeyboard);
         }
 
         // Close offcanvas
@@ -1001,7 +1017,7 @@
                 // Close offcanvas mobile drawer if open
                 $(".offcanvas__info").removeClass("info-open");
                 $(".offcanvas__overlay").removeClass("overlay-open");
-                $("body").removeClass("locked");
+                $("body").removeClass("locked gb-menu-open");
 
                 // Immediately reveal all target content so anchor jump never lands on hidden text
                 $target.find(".wow").addBack(".wow").each(function () {
@@ -1034,7 +1050,7 @@
         $(document).on("click", ".mean-nav a:not(.mean-expand)", function () {
             $(".offcanvas__info").removeClass("info-open");
             $(".offcanvas__overlay").removeClass("overlay-open");
-            $("body").removeClass("locked");
+            $("body").removeClass("locked gb-menu-open");
         });
 
         // Smooth scroll to anchor on initial page load if hash exists

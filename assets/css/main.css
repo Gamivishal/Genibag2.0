@@ -18013,7 +18013,7 @@ html.genie-is-menu-transition #genie-menu-loader {
   .hero-1 .hero-height {
     /* bottom must clear the absolutely-positioned service marquee
        (bottom: 40px, ~50px tall) or it overlaps the hero buttons */
-    padding: 84px 0 124px !important;
+    padding: 104px 0 124px !important; /* clears the 81px header + 60px logo */
   }
   .hero-1 .hero-content {
     padding: 0 !important;

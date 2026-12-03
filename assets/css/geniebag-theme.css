@@ -620,10 +620,18 @@ body.gbc-page #header-sticky.header-1:not(.sticky) {
   #header-sticky .header-right .theme-btn.header-bg {
     display: none !important;
   }
-  #header-sticky .logo img {
-    max-width: 165px;
-    height: auto;
-  }
+}
+
+/* One header-logo size everywhere: the top-of-page logo now matches the
+   scrolled (sticky) logo — 60px tall (~202px wide) on every screen size.
+   Overrides the older 72px / 52px / 38px / 36px breakpoints in main.css. */
+#header-sticky .logo img,
+#header-sticky.sticky .logo img {
+  height: 60px !important;
+  min-height: 0 !important;
+  max-height: 60px !important;
+  width: auto !important;
+  max-width: 240px !important;
 }
 
 /* Inner-page dark hero breadcrumb contrast */
@@ -1469,13 +1477,77 @@ body.gbc-page #header-sticky.header-1:not(.sticky) {
   top: 0.35em;
 }
 
-/* Offcanvas menu: 44px tap targets for close / email / phone */
+/* Offcanvas menu: round 44px close button (was a bare icon that showed a
+   square focus outline when the menu opened) */
 .offcanvas__close button {
   width: 44px;
   height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-size: 20px;
+  line-height: 1;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.3s ease;
+}
+.offcanvas__close button i {
+  font-size: 20px !important;
+  color: #FFFFFF !important;
+}
+.offcanvas__close button:hover,
+.offcanvas__close button:active {
+  background: #E8772E;
+  border-color: #E8772E;
+}
+.offcanvas__wrapper .offcanvas__close:hover {
+  transform: none;
+}
+.offcanvas__close button:focus {
+  outline: none;
+}
+.offcanvas__close button:focus-visible {
+  outline: 2px solid #E8772E;
+  outline-offset: 3px;
+}
+
+/* Overlay behind the menu was blur-only, so the page header/logo showed
+   through. Darken it. */
+.offcanvas__overlay {
+  background: rgba(6, 14, 32, 0.72);
+}
+
+/* Phones: menu becomes a full-screen panel — no page edge or second logo
+   peeking out beside it */
+@media (max-width: 767px) {
+  .offcanvas__info {
+    top: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: translateX(100%) !important;
+  }
+  .offcanvas__info.info-open {
+    transform: translateX(0) !important;
+  }
+  .offcanvas__wrapper {
+    padding: 16px 20px 28px !important;
+  }
+  .offcanvas__wrapper .offcanvas__top {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  /* stop the page scrolling underneath while the menu is open */
+  body.gb-menu-open {
+    overflow: hidden;
+  }
 }
 .offcanvas__link {
   display: inline-flex !important;
