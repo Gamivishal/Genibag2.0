@@ -1773,6 +1773,82 @@
     })();
 
     /* ==========================================================================
+       "Flexible Engagement" packages — mobile segmented switcher
+       Below 768px one package card shows at a time, chosen by a segmented
+       control (defaults to the featured "Most Popular" card) or by swiping
+       the card. Desktop CSS ignores the switcher and shows all three cards.
+       ========================================================================== */
+    (function initTierSwitcher() {
+        const grid = document.querySelector('.gb-tiers__teaser-grid');
+        if (!grid) return;
+        const cards = Array.from(grid.querySelectorAll('.gb-tier-teaser'));
+        if (cards.length < 2) return;
+
+        const bar = document.createElement('div');
+        bar.className = 'gb-tier-switch';
+        bar.setAttribute('role', 'tablist');
+        bar.setAttribute('aria-label', 'Engagement packages');
+
+        const tabs = cards.map((card, i) => {
+            const id = 'gb-tier-panel-' + (i + 1);
+            card.id = card.id || id;
+            card.setAttribute('role', 'tabpanel');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'gb-tier-switch__btn';
+            btn.id = 'gb-tier-tab-' + (i + 1);
+            btn.setAttribute('role', 'tab');
+            btn.setAttribute('aria-controls', card.id);
+            const short = card.getAttribute('data-short') || ('Package ' + (i + 1));
+            const star = card.classList.contains('gb-tier-teaser--featured')
+                ? '<i class="fa-solid fa-star" aria-hidden="true"></i>' : '';
+            btn.innerHTML = '<small>Package ' + (i + 1) + star + '</small><span>' + short + '</span>';
+            card.setAttribute('aria-labelledby', btn.id);
+            btn.addEventListener('click', () => select(i, false));
+            bar.appendChild(btn);
+            return btn;
+        });
+        grid.parentNode.insertBefore(bar, grid);
+
+        let current = Math.max(0, cards.findIndex(c => c.classList.contains('gb-tier-teaser--featured')));
+
+        function select(i, focus) {
+            current = (i + cards.length) % cards.length;
+            tabs.forEach((t, k) => {
+                const on = k === current;
+                t.setAttribute('aria-selected', on ? 'true' : 'false');
+                t.tabIndex = on ? 0 : -1;
+                cards[k].classList.toggle('is-current', on);
+            });
+            bar.style.setProperty('--gb-tier-i', current);
+            if (focus) tabs[current].focus({ preventScroll: true });
+        }
+
+        // Arrow-key navigation between tabs
+        bar.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') { e.preventDefault(); select(current + 1, true); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); select(current - 1, true); }
+        });
+
+        // Horizontal swipe on the card switches package (mobile only)
+        const mq = window.matchMedia('(max-width: 767px)');
+        let sx = 0, sy = 0, tracking = false;
+        grid.addEventListener('touchstart', (e) => {
+            if (!mq.matches) return;
+            sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+        }, { passive: true });
+        grid.addEventListener('touchend', (e) => {
+            if (!tracking) return;
+            tracking = false;
+            const dx = e.changedTouches[0].clientX - sx;
+            const dy = e.changedTouches[0].clientY - sy;
+            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) select(current + (dx < 0 ? 1 : -1), false);
+        }, { passive: true });
+
+        select(current, false);
+    })();
+
+    /* ==========================================================================
        Client Logo Showcase Filter Tabs
        ========================================================================== */
     (function initClientLogoTabs() {
