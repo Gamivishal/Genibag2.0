@@ -17581,8 +17581,8 @@ html.genie-is-menu-transition #genie-menu-loader {
 /* 12. Back to top button sizing & footer padding on mobile */
 @media (max-width: 767px) {
   .back-to-top {
-    width: 40px !important;
-    height: 40px !important;
+    width: 44px !important;
+    height: 44px !important;
     right: 16px !important;
     bottom: 16px !important;
     font-size: 13px !important;
