@@ -1410,3 +1410,204 @@ body.gbc-page #header-sticky.header-1:not(.sticky) {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Shared section wrapper (was only in home-v2.css, so Services /
+   Service Details sections rendered with zero padding and no title style)
+   ========================================================================== */
+.gb-sec {
+  padding: 72px 0;
+  background: var(--gb-white);
+}
+
+.gb-sec--soft {
+  background: var(--gb-bg-soft);
+  border-top: 1px solid var(--gb-border-light);
+  border-bottom: 1px solid var(--gb-border-light);
+}
+
+.gb-sec__title {
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+  font-weight: 800;
+  color: var(--gb-navy);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.gb-sec__sub {
+  font-size: 16px;
+  color: var(--gb-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Mobile-first fixes (audited at 360 / 375 / 390 / 768px)
+   ========================================================================== */
+
+/* Package teaser rows: <li> was a flex row, so "Deliverable:" and its text
+   became separate columns and the text wrapped into a narrow centred strip. */
+.gb-tier-teaser__chips li {
+  display: block !important;
+  position: relative;
+  padding-left: 22px;
+  line-height: 1.5;
+}
+.gb-tier-teaser__chips li i {
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+}
+
+/* Offcanvas menu: 44px tap targets for close / email / phone */
+.offcanvas__close button {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.offcanvas__link {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+/* Client logo wall: "show all" toggle (rendered by main.js) */
+.gb-logo-more {
+  display: none;
+}
+
+/* Micro labels below 12px are hard to read on phones */
+body .gb-method-card__pill,
+body .gb-tier-teaser__badge,
+body .gb-tier-teaser__pop-badge,
+body .gba-corp-card__tag,
+body .gb-pkg-card__tag,
+body .gb-pkg-card__pop,
+body .gb-faq-cat-pill,
+body .gb-u-51 {
+  font-size: 12px !important;
+}
+
+@media (max-width: 767px) {
+  .gb-sec {
+    padding: 56px 0;
+  }
+
+  /* Trust note under package teaser: icon floated beside centred text */
+  .gb-tiers__trust {
+    display: block !important;
+    text-align: center;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .gb-tiers__trust i {
+    margin-right: 6px;
+    vertical-align: -1px;
+  }
+
+  /* Client logos: 3-up compact grid, first 12 shown until "Show all" */
+  .gb-logo-showcase {
+    padding: 18px 14px;
+  }
+  .gb-logo-wall-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .gb-logo-tile {
+    height: 64px !important;
+    padding: 8px !important;
+  }
+  .gb-logo-tile img {
+    max-height: 40px !important;
+  }
+  .gb-logo-tabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -14px;
+    padding: 0 14px 4px;
+    width: calc(100% + 28px);
+  }
+  .gb-logo-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .gb-logo-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .gb-logo-showcase.is-collapsed .gb-logo-tile.is-extra {
+    display: none !important;
+  }
+  .gb-logo-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 14px;
+    border-radius: var(--gb-radius-pill);
+    border: 1.5px solid var(--gb-border);
+    background: var(--gb-bg-soft);
+    color: var(--gb-navy);
+    font-family: var(--gb-font-body);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .gb-logo-more[hidden] {
+    display: none !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .gb-sec {
+    padding: 48px 0;
+  }
+
+  /* "How We Work" 4-up grid was 2 cramped columns of ~140px */
+  .gbh-how__grid {
+    grid-template-columns: 1fr !important;
+  }
+  .gbh-how__item {
+    padding: 14px 16px !important;
+  }
+  .gbh-how__item h4 {
+    font-size: 14.5px !important;
+    padding-right: 36px;
+  }
+
+  /* Service Details: card-in-card ate ~60px of text width */
+  body .gb-detail-card {
+    padding: 20px 16px !important;
+  }
+  body .gb-detail-box {
+    padding: 14px !important;
+  }
+}
+
+/* Remaining sub-44px tap targets (offcanvas contact block, logo, CS crumb) */
+.off-contact-info .contact-details a,
+.offcanvas__logo a,
+.gb-cs-hero__crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Package badges wrap to 2 lines on phones; inherited line-height made them very tall */
+.gb-tier-teaser__badge,
+.gb-pkg-card__tag {
+  line-height: 1.45 !important;
+}
+
+/* "What We Do" mobile auto-scroll (main.js adds .is-autoscroll below 768px).
+   Snap is disabled so the sub-pixel continuous scroll isn't pulled back to a card edge. */
+@media (max-width: 767px) {
+  .gb-wwd__grid.is-autoscroll {
+    scroll-snap-type: none !important;
+    scroll-behavior: auto !important;
+  }
+}

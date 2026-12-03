@@ -142,3 +142,38 @@
   font-size: 14.5px;
   margin: 0;
 }
+
+/* "Speak to an HR Auditor" card: the template's orange
+   `.faq-left-content .faq-bottom-area` outranked the intended white card,
+   leaving grey/navy text on orange. Restore the white card at every width. */
+.faq-left-content .faq-bottom-area.gb-u-53 {
+  background: var(--gb-white);
+  border: 1px solid var(--gb-border-light);
+  padding: 18px 20px;
+  gap: 14px;
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 767px) {
+  /* Category filter: one swipeable row instead of 5 stacked rows of pills */
+  .gb-faq-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-left: -12px;
+    margin-right: -12px;
+    padding: 0 12px 4px;
+  }
+  .gb-faq-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .gb-faq-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 44px;
+  }
+  .gb-faq-still {
+    padding: 24px 20px;
+  }
+}

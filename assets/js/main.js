@@ -1600,6 +1600,134 @@
     })();
 
     /* ==========================================================================
+       "What We Do" cards — mobile continuous auto-scroll (infinite loop)
+       Below 768px the grid is a horizontal scroller. We clone the card set once
+       and wrap scrollLeft by one set width, so it scrolls forever with no jump.
+       Pauses while the user touches/drags, when off-screen, or the tab is hidden.
+       ========================================================================== */
+    (function initWwdAutoScroll() {
+        const grid = document.querySelector('.gb-wwd__grid');
+        if (!grid) return;
+        const mq = window.matchMedia('(max-width: 767px)');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const SPEED = 0.45;          // px per frame (~27px/s at 60fps)
+        const RESUME_DELAY = 2500;   // ms after the user lets go
+
+        let clones = [];
+        let setWidth = 0;
+        let pos = 0;
+        let rafId = null;
+        let userActive = false;
+        let resumeTimer = null;
+        let inView = false;
+
+        function measure() {
+            const first = grid.children[0];
+            const firstClone = clones[0];
+            setWidth = (first && firstClone) ? firstClone.offsetLeft - first.offsetLeft : 0;
+        }
+
+        function wrap() {
+            if (setWidth <= 0) return;
+            if (grid.scrollLeft >= setWidth) {
+                grid.scrollLeft -= setWidth;
+                pos = grid.scrollLeft;
+            } else if (grid.scrollLeft <= 0 && userActive) {
+                grid.scrollLeft += setWidth;
+                pos = grid.scrollLeft;
+            }
+        }
+
+        function tick() {
+            rafId = null;
+            if (!clones.length) return;
+            if (!userActive && inView && !document.hidden) {
+                pos += SPEED;
+                if (pos >= setWidth) pos -= setWidth;
+                grid.scrollLeft = pos;
+            }
+            rafId = requestAnimationFrame(tick);
+        }
+
+        function pause() {
+            userActive = true;
+            clearTimeout(resumeTimer);
+        }
+        function resumeLater() {
+            clearTimeout(resumeTimer);
+            resumeTimer = setTimeout(() => {
+                userActive = false;
+                pos = grid.scrollLeft;
+            }, RESUME_DELAY);
+        }
+        function onScroll() {
+            if (userActive) wrap();
+        }
+
+        function enable() {
+            if (clones.length) return;
+            const originals = Array.from(grid.children);
+            originals.forEach(node => {
+                const c = node.cloneNode(true);
+                // Clones are decorative duplicates: keep them out of the a11y tree & tab order,
+                // and drop WOW.js animation state so they're visible immediately.
+                c.setAttribute('aria-hidden', 'true');
+                c.classList.remove('wow', 'animated', 'fadeInLeft', 'fadeInUp', 'fadeInRight');
+                c.removeAttribute('style');
+                c.querySelectorAll('a, button').forEach(el => el.setAttribute('tabindex', '-1'));
+                grid.appendChild(c);
+                clones.push(c);
+            });
+            // Originals may still be hidden by WOW until they animate — make sure the loop never shows a gap.
+            originals.forEach(n => { n.style.visibility = 'visible'; });
+            grid.classList.add('is-autoscroll');
+            measure();
+            pos = grid.scrollLeft;
+            grid.addEventListener('touchstart', pause, { passive: true });
+            grid.addEventListener('pointerdown', pause);
+            grid.addEventListener('touchend', resumeLater, { passive: true });
+            grid.addEventListener('pointerup', resumeLater);
+            grid.addEventListener('pointercancel', resumeLater);
+            grid.addEventListener('scroll', onScroll, { passive: true });
+            if (!rafId) rafId = requestAnimationFrame(tick);
+        }
+
+        function disable() {
+            if (!clones.length) return;
+            clones.forEach(c => c.remove());
+            clones = [];
+            grid.classList.remove('is-autoscroll');
+            grid.scrollLeft = 0;
+            grid.removeEventListener('touchstart', pause);
+            grid.removeEventListener('pointerdown', pause);
+            grid.removeEventListener('touchend', resumeLater);
+            grid.removeEventListener('pointerup', resumeLater);
+            grid.removeEventListener('pointercancel', resumeLater);
+            grid.removeEventListener('scroll', onScroll);
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+
+        function sync() {
+            if (mq.matches && !reduceMotion.matches) enable();
+            else disable();
+        }
+
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(entries => {
+                inView = entries[0].isIntersecting;
+            }, { threshold: 0.1 }).observe(grid);
+        } else {
+            inView = true;
+        }
+
+        window.addEventListener('resize', () => { if (clones.length) measure(); });
+        (mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync));
+        (reduceMotion.addEventListener ? reduceMotion.addEventListener('change', sync) : reduceMotion.addListener(sync));
+        sync();
+    })();
+
+    /* ==========================================================================
        Client Logo Showcase Filter Tabs
        ========================================================================== */
     (function initClientLogoTabs() {
@@ -1607,6 +1735,36 @@
         if (!showcase) return;
         const tabs = showcase.querySelectorAll('.gb-logo-tab');
         const tiles = showcase.querySelectorAll('.gb-logo-tile');
+        const grid = showcase.querySelector('.gb-logo-wall-grid');
+
+        // Mobile: show the first N visible logos, rest behind a "Show all" button.
+        // CSS only hides .is-extra tiles below 768px, so desktop is unaffected.
+        const MOBILE_LIMIT = 12;
+        const moreBtn = document.createElement('button');
+        moreBtn.type = 'button';
+        moreBtn.className = 'gb-logo-more';
+        if (grid) grid.insertAdjacentElement('afterend', moreBtn);
+
+        function markExtras() {
+            let n = 0;
+            tiles.forEach(tile => {
+                const visible = !tile.hasAttribute('hidden');
+                tile.classList.toggle('is-extra', visible && ++n > MOBILE_LIMIT);
+            });
+            const collapsed = showcase.classList.contains('is-collapsed');
+            moreBtn.hidden = n <= MOBILE_LIMIT;
+            moreBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            moreBtn.innerHTML = collapsed
+                ? 'Show all ' + n + ' clients <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>'
+                : 'Show fewer <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>';
+        }
+
+        moreBtn.addEventListener('click', () => {
+            const nowCollapsed = showcase.classList.toggle('is-collapsed');
+            markExtras();
+            if (nowCollapsed) showcase.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        });
+
         tabs.forEach(tab => {
             tab.addEventListener('click', () => {
                 const cat = tab.getAttribute('data-cat');
@@ -1616,8 +1774,13 @@
                     if (match) tile.removeAttribute('hidden');
                     else tile.setAttribute('hidden', '');
                 });
+                showcase.classList.add('is-collapsed');
+                markExtras();
             });
         });
+
+        showcase.classList.add('is-collapsed');
+        markExtras();
     })();
 
 })(jQuery); // End jQuery

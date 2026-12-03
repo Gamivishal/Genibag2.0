@@ -278,6 +278,7 @@
   gap: 18px;
 }
 
+.gb-conf-box h3,
 .gb-conf-box h4 {
   color: var(--gb-white);
   font-size: 17px;

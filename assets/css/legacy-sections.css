@@ -2380,9 +2380,9 @@
                         .gba-cta__actions { flex-direction: row; flex-wrap: wrap; }
                     }
                     @media (max-width: 767px) {
-                        .gba-section { padding: 72px 0; }
-                        .gba-head-center { margin-bottom: 44px; }
-                        .gba-hero { padding-top: 160px; }
+                        .gba-section { padding: 52px 0; }
+                        .gba-head-center { margin-bottom: 32px; }
+                        .gba-hero { padding-top: 124px; }
                         .gba-hero__sub { font-size: 17px; }
                         .gba-lead { font-size: 17px; }
                         .gba-intro__media { padding-bottom: 0; }

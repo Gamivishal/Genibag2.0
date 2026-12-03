@@ -47,32 +47,8 @@
   font-weight: 700;
 }
 
-/* Shared Section Wrapper for New Home Sections */
-.gb-sec {
-  padding: 72px 0;
-  background: var(--gb-white);
-}
-
-.gb-sec--soft {
-  background: var(--gb-bg-soft);
-  border-top: 1px solid var(--gb-border-light);
-  border-bottom: 1px solid var(--gb-border-light);
-}
-
-.gb-sec__title {
-  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
-  font-weight: 800;
-  color: var(--gb-navy);
-  margin-bottom: 12px;
-  line-height: 1.2;
-}
-
-.gb-sec__sub {
-  font-size: 16px;
-  color: var(--gb-muted);
-  line-height: 1.65;
-  margin: 0;
-}
+/* .gb-sec / .gb-sec--soft / .gb-sec__title / .gb-sec__sub moved to
+   geniebag-theme.css so Services & Service Details get section spacing too. */
 
 /* 5-Card Who We Help Grid */
 .gb-who-grid {
@@ -305,9 +281,6 @@
 }
 
 @media (max-width: 575.98px) {
-  .gb-sec {
-    padding: 52px 0;
-  }
   .gb-who-grid,
   .gb-why-grid,
   .gb-logo-placeholders {
