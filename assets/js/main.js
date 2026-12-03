@@ -1626,7 +1626,7 @@
         if (!grid) return;
         const mq = window.matchMedia('(max-width: 767px)');
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const SPEED = 0.45;          // px per frame (~27px/s at 60fps)
+        const SPEED = 0.9;           // px per frame (~54px/s at 60fps)
         const RESUME_DELAY = 2500;   // ms after the user lets go
 
         let clones = [];
