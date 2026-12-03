@@ -642,6 +642,60 @@
                 if (c) c.textContent = n;
             });
 
+            /* ≤991px: topics become a dropdown. A "Topic ▾" button in the sticky
+               bar shows the current topic + count and opens the vertical list. */
+            var topicsBox = document.querySelector(".gbf-topics");
+            var topicList = document.querySelector(".gbf-topics__list");
+            var topicToggle = null;
+            if (topicsBox && topicList) {
+                topicList.id = topicList.id || "gbf-topic-list";
+                topicToggle = document.createElement("button");
+                topicToggle.type = "button";
+                topicToggle.className = "gbf-topic-toggle";
+                topicToggle.setAttribute("aria-expanded", "false");
+                topicToggle.setAttribute("aria-controls", topicList.id);
+                topicToggle.innerHTML =
+                    '<span class="gbf-topic-toggle__icon" aria-hidden="true"><i></i></span>' +
+                    '<span class="gbf-topic-toggle__text"><small>Topic</small><b></b></span>' +
+                    '<em class="gbf-count"></em>' +
+                    '<i class="fa-solid fa-chevron-down gbf-topic-toggle__chev" aria-hidden="true"></i>';
+                topicsBox.insertBefore(topicToggle, topicList);
+
+                topicToggle.addEventListener("click", function (e) {
+                    var open = !topicsBox.classList.contains("is-open");
+                    setTopicMenu(open);
+                    if (open && e.detail === 0) { // opened from keyboard: move into the list
+                        var sel = topicList.querySelector('[aria-selected="true"]');
+                        if (sel) sel.focus();
+                    }
+                });
+                // Close on outside tap / Escape
+                document.addEventListener("pointerdown", function (e) {
+                    if (topicsBox.classList.contains("is-open") && !topicsBox.contains(e.target)) setTopicMenu(false);
+                });
+                topicsBox.addEventListener("keydown", function (e) {
+                    if (e.key === "Escape" && topicsBox.classList.contains("is-open")) {
+                        e.stopPropagation();
+                        setTopicMenu(false);
+                        topicToggle.focus();
+                    }
+                });
+            }
+            function setTopicMenu(open) {
+                if (!topicToggle) return;
+                topicsBox.classList.toggle("is-open", !!open);
+                topicToggle.setAttribute("aria-expanded", open ? "true" : "false");
+            }
+            function syncTopicToggle() {
+                if (!topicToggle) return;
+                var sel = tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0] || tabs[0];
+                var icon = sel.querySelector("i");
+                topicToggle.querySelector(".gbf-topic-toggle__icon i").className = icon ? icon.className : "fa-solid fa-layer-group";
+                topicToggle.querySelector("b").textContent = (sel.querySelector("span") || sel).textContent;
+                topicToggle.querySelector(".gbf-count").textContent = (sel.querySelector(".gbf-count") || {}).textContent || "";
+                topicToggle.setAttribute("aria-label", "Topic: " + topicToggle.querySelector("b").textContent + ". Change topic");
+            }
+
             function setOpen(item, open) {
                 var btn = item.querySelector(".gb-faq-trigger");
                 var panel = document.getElementById(btn.getAttribute("aria-controls"));
@@ -656,11 +710,16 @@
                (≤991px) with ScrollTrigger instead, ending exactly at the bottom of
                the FAQ layout so it never slides over the next section. */
             var pins = [];
+            var activePin = null; // the one ScrollTrigger pinning the sidebar / topic bar
             var refreshTimer;
+            // Recalculate ONLY our pin's end point after the list height changes.
+            // A global ScrollTrigger.refresh() made ScrollSmoother reset and
+            // re-glide the page, which looked like a full page refresh.
             function refreshPins() {
-                if (!window.ScrollTrigger) return;
                 clearTimeout(refreshTimer);
-                refreshTimer = setTimeout(function () { window.ScrollTrigger.refresh(); }, 60);
+                refreshTimer = setTimeout(function () {
+                    if (activePin && activePin.refresh) activePin.refresh();
+                }, 60);
             }
             function headerOffset() {
                 var h = document.getElementById("header-sticky");
@@ -681,7 +740,8 @@
                         end: function () { return "+=" + Math.max(0, layout.offsetHeight - side.offsetHeight); },
                         invalidateOnRefresh: true
                     });
-                    return function () { st.kill(); };
+                    activePin = st;
+                    return function () { st.kill(); if (activePin === st) activePin = null; };
                 });
                 mm.add("(max-width: 991.98px)", function () {
                     var bar = document.querySelector(".gbf-side");
@@ -694,9 +754,27 @@
                         invalidateOnRefresh: true,
                         toggleClass: { targets: bar, className: "is-pinned" }
                     });
-                    return function () { st.kill(); };
+                    activePin = st;
+                    return function () { st.kill(); if (activePin === st) activePin = null; };
                 });
                 pins.push(mm);
+            }
+
+            // After a topic change only the list updates. If the reader had scrolled
+            // past the top of the results, glide back to it so they see the new
+            // results instead of empty space; otherwise don't move the page at all.
+            function keepResultsInView() {
+                var head = document.querySelector(".gbf-main__head");
+                if (!head) return;
+                var bar = document.querySelector(".gbf-side");
+                var narrow = window.matchMedia("(max-width: 991.98px)").matches;
+                var offset = headerOffset() + (narrow && bar ? bar.offsetHeight : 0) + 8;
+                if (head.getBoundingClientRect().top >= offset - 2) return;
+                if (window.smoother && window.smoother.scrollTo) {
+                    window.smoother.scrollTo(head, true, "top " + offset + "px");
+                } else {
+                    window.scrollTo({ top: head.getBoundingClientRect().top + window.pageYOffset - offset, behavior: "smooth" });
+                }
             }
 
             function scrollToItem(item) {
@@ -777,12 +855,21 @@
 
             tabs.forEach(function (tab) {
                 tab.addEventListener("click", function () {
+                    setTopicMenu(false);
+                    if (activeCat === tab.getAttribute("data-cat")) return; // already showing
                     activeCat = tab.getAttribute("data-cat");
                     tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
-                    if (tab.scrollIntoView && window.matchMedia("(max-width: 991px)").matches) {
-                        tab.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+                    // Mobile topic bar: centre the chosen pill by scrolling the bar
+                    // sideways only (scrollIntoView could also move the page).
+                    var bar = tab.parentElement;
+                    if (bar && bar.scrollWidth > bar.clientWidth) {
+                        var left = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
+                        try { bar.scrollTo({ left: Math.max(0, left), behavior: "smooth" }); }
+                        catch (err) { bar.scrollLeft = Math.max(0, left); }
                     }
+                    syncTopicToggle();
                     apply();
+                    keepResultsInView();
                 });
             });
 
@@ -814,6 +901,7 @@
                 query = "";
                 activeCat = "All";
                 tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-cat") === "All" ? "true" : "false"); });
+                syncTopicToggle();
                 apply();
             }
             if (clearBtn) clearBtn.addEventListener("click", function () { resetAll(); input.focus(); });
@@ -832,6 +920,7 @@
             }
             window.addEventListener("hashchange", openFromHash);
 
+            syncTopicToggle();
             apply();
             // GSAP + ScrollSmoother are created by core.min.js on document-ready;
             // wait for full load before pinning and handling a #faq-q-N deep link.
