@@ -1913,8 +1913,8 @@
                         .gbh-note p { font-size: 12.5px; }
                     }
 
-                    /* ---------- Closing CTA (overlaps into footer) ---------- */
-                    .gbh-cta { position: relative; z-index: 10; background: linear-gradient(180deg, #F0F4FA 0%, #F0F4FA 50%, #111B34 50%, #111B34 100%); padding: 0; }
+                    /* ---------- Closing CTA (overlaps seamlessly into footer) ---------- */
+                    .gbh-cta { position: relative; z-index: 10; background: linear-gradient(180deg, transparent 0%, transparent 50%, #0B2A5B 50%, #0B2A5B 100%); padding: 16px 0 0; }
                     .gbh-cta__card {
                         position: relative; overflow: hidden; border-radius: 28px; padding: 52px 56px;
                         background: linear-gradient(120deg, #1D4ED8 0%, #1D4ED8 55%, #1D4ED8 120%);

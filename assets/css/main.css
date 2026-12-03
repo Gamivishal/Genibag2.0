@@ -17460,7 +17460,7 @@ html.genie-is-menu-transition #genie-menu-loader {
 
 /* 20. Global .gbh-cta styles */
 .gbh-wrap { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
-.gbh-cta { position: relative; z-index: 10; background: linear-gradient(180deg, #F0F4FA 0%, #F0F4FA 50%, #111B34 50%, #111B34 100%); padding: 0; }
+.gbh-cta { position: relative; z-index: 10; background: linear-gradient(180deg, transparent 0%, transparent 50%, #0B2A5B 50%, #0B2A5B 100%); padding: 16px 0 0; }
 .gbh-cta__card {
   position: relative; overflow: hidden; border-radius: 28px; padding: 52px 56px;
   background: linear-gradient(120deg, #CC4A22 0%, #F26A3F 55%, #F5A540 120%);
