@@ -645,12 +645,60 @@ body.gbc-page #header-sticky.header-1:not(.sticky) {
   color: rgba(255, 255, 255, 0.92) !important;
 }
 
-/* Scroll-reveal safety: never hide large sections at opacity 0 */
-.wow,
+/* ==========================================================================
+   Premium scroll reveal (driven by the IntersectionObserver in main.js)
+   - opacity + transform only → GPU-composited, no layout/paint cost
+   - short travel (30px desktop / 20px phones) + soft ease-out = smooth
+   - visibility is handled by JS (hidden until revealed). Without JS, or with
+     reduced motion, everything is visible immediately.
+   ========================================================================== */
 [data-reveal] {
   opacity: 1 !important;
   visibility: visible !important;
-  transition-duration: 0.35s !important;
+}
+:root {
+  --gb-rv-dist: 30px;
+  --gb-rv-ease: cubic-bezier(0.16, 1, 0.3, 1); /* ease-out-expo: fast start, silky stop */
+  --gb-rv-dur: 0.9s;
+}
+@media (max-width: 767px) {
+  :root {
+    --gb-rv-dist: 20px;
+    --gb-rv-dur: 0.75s;
+  }
+}
+.wow.gb-rv-play {
+  animation-duration: var(--gb-rv-dur) !important;
+  animation-timing-function: var(--gb-rv-ease) !important;
+  animation-fill-mode: both !important;
+  backface-visibility: hidden;
+}
+@keyframes gbRevealUp {
+  from { opacity: 0; transform: translate3d(0, var(--gb-rv-dist), 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes gbRevealDown {
+  from { opacity: 0; transform: translate3d(0, calc(var(--gb-rv-dist) * -1), 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes gbRevealLeft {
+  from { opacity: 0; transform: translate3d(calc(var(--gb-rv-dist) * -1.4), 0, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes gbRevealRight {
+  from { opacity: 0; transform: translate3d(calc(var(--gb-rv-dist) * 1.4), 0, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes gbRevealZoom {
+  from { opacity: 0; transform: scale(0.96) translate3d(0, calc(var(--gb-rv-dist) * 0.5), 0); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wow {
+    visibility: visible !important;
+    animation: none !important;
+    opacity: 1 !important;
+  }
 }
 
 /* ---------- Closing CTA & Shared Footer ---------- */
@@ -2437,4 +2485,34 @@ body .gb-u-51 {
   .gba-values-grid > :nth-child(4):nth-last-child(2) {
     grid-column: 2 / span 2;
   }
+}
+
+/* ==========================================================================
+   Homepage hero entrance — pure CSS on page load (no JS dependency, so no
+   blank/blink while the deferred bundle loads). Delays start as the
+   preloader fades (~0.35s). opacity + transform only.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-1 .hero-content > .sub-title,
+  .hero-1 .hero-content > h1,
+  .hero-1 .hero-content > .hero-text,
+  .hero-1 .hero-button,
+  .hero-section-1 .marquee-section-2,
+  .gb-hero-trust__item,
+  .gb-hero-trust__badge {
+    animation: gbRevealUp var(--gb-rv-dur) var(--gb-rv-ease) both;
+  }
+  .hero-1 .hero-content > .sub-title { animation-delay: 0.35s; }
+  .hero-1 .hero-content > h1         { animation-delay: 0.47s; }
+  .hero-1 .hero-content > .hero-text { animation-delay: 0.59s; }
+  .hero-1 .hero-button               { animation-delay: 0.71s; }
+  .hero-section-1 .marquee-section-2 { animation-name: gbRevealFade; animation-delay: 0.85s; }
+  .gb-hero-trust__item:nth-child(1)  { animation-delay: 0.8s; }
+  .gb-hero-trust__item:nth-child(2)  { animation-delay: 0.88s; }
+  .gb-hero-trust__item:nth-child(3)  { animation-delay: 0.96s; }
+  .gb-hero-trust__badge              { animation-delay: 1.04s; }
+}
+@keyframes gbRevealFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }

@@ -135,92 +135,233 @@
     ================================ */
 
       // Scroll reveal for .wow elements (replaces WOW.js).
-      // Plays every time an element scrolls into view.
-      // Once played, elements stay visible so fast scrolling leaves no blank sections.
-      // With reduced-motion active, reveals are skipped entirely and elements remain visible.
+      // - IntersectionObserver: the browser reports when an element enters the
+      //   viewport, so there is no per-frame measuring while scrolling (the old
+      //   loop called getComputedStyle on every hidden element every frame).
+      // - Motion is opacity + transform only (GPU-composited) with a short travel
+      //   distance and an ease-out curve — see "Premium scroll reveal" in
+      //   geniebag-theme.css for the keyframes.
+      // - Each element plays once and then stays visible.
+      // - With reduced-motion active, reveals are skipped and everything is visible.
       (function () {
-        var els = Array.prototype.slice.call(document.querySelectorAll(".wow"));
-        if (!els.length) return;
-
-        var prefersReducedMotion = window.matchMedia &&
+        var REDUCED = window.matchMedia &&
             window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        if (prefersReducedMotion) {
-            els.forEach(function (el) {
-                el.style.visibility = "visible";
-                el.classList.add("animated");
+        /* ---- Homepage choreography: direction + stagger per section ----
+           [selector, direction, stagger step (s), base delay (s)]
+           Directions: Up | Down | Left | Right | Zoom.  Elements already inside
+           another .wow element are skipped so nothing animates twice. */
+        if (document.querySelector(".hero-1") && document.getElementById("who-we-help")) {
+          // (Hero + trust strip animate with pure CSS on page load — see
+          //  "Homepage hero entrance" in geniebag-theme.css — so they never wait
+          //  for this deferred script and never blink.)
+          var PLAN = [
+            ["#who-we-help .gb-section-head, #what-you-gain .gb-section-head, #how-it-works .gb-section-head, #why-geniebag-grid .gb-section-head, #client-footprint .gb-section-head", "Down", 0, 0],
+            ["#who-we-help .gb-who-card", "Up", 0.08, 0.05],
+            ["#what-you-gain .gb-gain-card", "Zoom", 0.1, 0.05],
+            ["#about .gbh-about__media", "Left", 0, 0],
+            ["#about .gbh-about__content .wow", "Right", 0.08, 0.05],
+            ["#about .gbh-about__pillars > div", "Up", 0.1, 0],
+            ["#services .gb-wwd__head", "Down", 0, 0],
+            ["#services .gb-wwd__stat", "Up", 0.07, 0],
+            ["#scope .gbh-lens__list > li", "Left", 0.07, 0],
+            ["#scope .gbh-lens__card", "Right", 0, 0.1],
+            ["#methodology .gb-method__head", "Down", 0, 0],
+            ["#methodology .gb-method-card", "Up", 0.07, 0],
+            ["#methodology .gb-method__cta", "Zoom", 0, 0.1],
+            ["#deliverables .gbh-exam__grid > div", "Up", 0.06, 0],
+            ["#deliverables .gbh-deliv", "Zoom", 0, 0],
+            ["#why-us .gbh-why__grid > div:first-child > .wow", "Left", 0.08, 0],
+            ["#why-us .gbh-why__grid > div:last-child", "Right", 0, 0.15],
+            ["#how-it-works .gb-step-card", "Up", 0.08, 0],
+            ["#why-geniebag-grid .gb-why-item", "Up", 0.07, 0],
+            ["#client-footprint .gb-footprint-stat", "Up", 0.07, 0],
+            ["#client-footprint .gb-logo-showcase", "Up", 0, 0],
+            ["#client-footprint .gb-footprint-card", "Up", 0.06, 0],
+            ["#client-footprint .gb-global-banner", "Zoom", 0, 0],
+            ["#tiers .gb-tiers__head", "Down", 0, 0],
+            ["#tiers .gb-tier-teaser", "Up", 0.1, 0],
+            ["#tiers .gb-tiers__teaser-foot", "Up", 0, 0.15],
+            ["#faq .gbh-faq__grid > div:first-child > .wow", "Left", 0.08, 0],
+            ["#faq .gbh-faq__list", "Right", 0, 0.1],
+            [".gbh-cta__card", "Zoom", 0, 0]
+          ];
+          PLAN.forEach(function (row) {
+            var list = Array.prototype.slice.call(document.querySelectorAll(row[0]));
+            var n = 0;
+            list.forEach(function (el) {
+              var parentWow = el.parentElement && el.parentElement.closest(".wow");
+              if (parentWow) return; // an ancestor already animates
+              el.className = el.className.replace(/\b(fadeIn\w*|zoomIn)\b/g, "").trim();
+              el.classList.add("wow", "gb-rv-" + row[1].toLowerCase());
+              if (row[2] || row[3]) el.setAttribute("data-wow-delay", (row[3] + n * row[2]).toFixed(2) + "s");
+              n++;
             });
-            window.wowController = function () {};
-            return;
+          });
+        }
+
+        var els = Array.prototype.slice.call(document.querySelectorAll(".wow")).filter(function (el) {
+          // Cards inside the mobile auto-scrolling "What We Do" strip are always
+          // visible — revealing them one by one as they drift in looks like popping.
+          if (el.closest(".gb-wwd__grid.is-autoscroll")) {
+            el.style.visibility = "visible";
+            el.style.animation = "none";
+            el.classList.add("animated", "gb-rv-done");
+            return false;
+          }
+          return true;
+        });
+        if (!els.length) { window.wowController = function () {}; return; }
+
+        if (REDUCED || !("IntersectionObserver" in window)) {
+          els.forEach(function (el) {
+            el.style.visibility = "visible";
+            el.classList.add("animated", "gb-rv-done");
+          });
+          window.wowController = function () {};
+          return;
         }
 
         els.forEach(function (el) { el.style.visibility = "hidden"; });
 
-        function layoutRect(el) {
-          var r = el.getBoundingClientRect();
-          var ty = 0, t = getComputedStyle(el).transform;
-          if (t && t !== "none") {
-            var m = t.match(/matrix(3d)?\(([^)]+)\)/);
-            if (m) { var v = m[2].split(","); ty = parseFloat(m[1] ? v[13] : v[5]) || 0; }
-          }
-          return { top: r.top - ty, bottom: r.bottom - ty };
+        function directionOf(el) {
+          var m = el.className.match(/\bgb-rv-(up|down|left|right|zoom)\b/);
+          if (m) return m[1];
+          if (/\bfadeInLeft\b/.test(el.className)) return "left";
+          if (/\bfadeInRight\b/.test(el.className)) return "right";
+          if (/\bfadeInDown\b/.test(el.className)) return "down";
+          if (/\bzoomIn\b/.test(el.className)) return "zoom";
+          return "up";
         }
 
-        function play(el, fromTop) {
+        // Elements that are hidden until revealed, and the "done" handler per element
+        var doneHandlers = new WeakMap();
+
+        function play(el, fromAbove) {
+          var dir = directionOf(el);
+          // Scrolling up into an element: rising elements drop in from above instead
+          if (fromAbove && dir === "up") dir = "down";
+          var prevDone = doneHandlers.get(el);
+          if (prevDone) el.removeEventListener("animationend", prevDone);
           var delay = el.getAttribute("data-wow-delay");
           var duration = el.getAttribute("data-wow-duration");
+          el.style.animation = "";                 // clear the "none" from the last run
           el.style.animationDelay = delay || "";
           if (duration) el.style.animationDuration = duration;
-          el.style.animationName = (fromTop && el.classList.contains("fadeInUp")) ? "fadeInDown" : "";
-          void el.offsetWidth; // restart the CSS animation
+          el.style.animationName = "gbReveal" + dir.charAt(0).toUpperCase() + dir.slice(1);
           el.style.visibility = "visible";
-          el.classList.add("animated");
+          el.classList.remove("gb-rv-done");
+          el.classList.add("animated", "gb-rv-play");
+          // Drop the animation hooks once finished so hover transforms work normally
+          var done = function (e) {
+            if (e.target !== el) return;
+            el.removeEventListener("animationend", done);
+            doneHandlers.delete(el);
+            el.classList.remove("gb-rv-play");
+            el.classList.add("gb-rv-done");
+            // "none" (not "") — clearing it would let animate.css's own
+            // .fadeInUp class restart its 100%-travel animation.
+            el.style.animation = "none";
+          };
+          doneHandlers.set(el, done);
+          el.addEventListener("animationend", done);
 
           // Interactive hooks for What We Do stats & Method journey
           if (el.classList.contains("gb-wwd__stat") || el.closest(".gb-wwd__stats")) {
-            if (typeof window.triggerGenieStatCounters === "function") {
-              window.triggerGenieStatCounters();
-            }
+            if (typeof window.triggerGenieStatCounters === "function") window.triggerGenieStatCounters();
           }
           if (el.closest("#methodology")) {
-            if (typeof window.triggerGenieMethodReveal === "function") {
-              window.triggerGenieMethodReveal();
-            }
+            if (typeof window.triggerGenieMethodReveal === "function") window.triggerGenieMethodReveal();
           }
         }
 
-        // Skip the (getComputedStyle-heavy) pass while the page isn't moving.
-        // A full pass is still forced every ~0.5s to catch layout changes.
-        var lastY = null, lastVh = null, idleFrames = 0;
-        function currentY() {
-          return (window.smoother && typeof window.smoother.scrollTop === "function")
-            ? window.smoother.scrollTop()
-            : (window.pageYOffset || document.documentElement.scrollTop || 0);
+        // Element has fully left the screen → quietly reset it so it can replay.
+        // (Only when completely out of view, so nothing visibly disappears.)
+        function reset(el) {
+          var prevDone = doneHandlers.get(el);
+          if (prevDone) { el.removeEventListener("animationend", prevDone); doneHandlers.delete(el); }
+          el.classList.remove("animated", "gb-rv-play", "gb-rv-done");
+          el.style.animation = "none";
+          el.style.visibility = "hidden";
+          el.__gbShown = false;
         }
 
-        function check() {
-          var vh = window.innerHeight, y = currentY();
-          if (y === lastY && vh === lastVh && ++idleFrames < 30) return;
-          lastY = y; lastVh = vh; idleFrames = 0;
-          for (var i = 0; i < els.length; i++) {
-            var el = els[i], on = el.classList.contains("animated");
-            if (!on) {
-              var r = layoutRect(el);
-              if (r.top < vh * 0.95 && r.bottom > 0) {
-                play(el, r.top < vh / 2);
+        // Homepage hero + trust strip: first entrance is pure CSS (see theme);
+        // after that they replay like everything else when scrolled back to.
+        var heroEls = Array.prototype.slice.call(document.querySelectorAll(
+          ".hero-1 .hero-content > .sub-title, .hero-1 .hero-content > h1, .hero-1 .hero-content > .hero-text, .hero-1 .hero-button, .hero-section-1 .marquee-section-2, .gb-hero-trust__item, .gb-hero-trust__badge"
+        ));
+        heroEls.forEach(function (el, i) {
+          el.classList.add("gb-rv-up");
+          el.setAttribute("data-wow-delay", (Math.min(i, 6) * 0.08).toFixed(2) + "s");
+          el.__gbShown = true; // already shown by the CSS entrance
+        });
+
+        var io = null;
+        function start() {
+          if (io) return;
+          io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              var el = entry.target;
+              if (!entry.isIntersecting) {
+                if (el.__gbShown) reset(el);
+                return;
               }
-            }
+              if (el.__gbShown) return;
+              // Enter once a meaningful slice is on screen (works for tall blocks too)
+              var visiblePx = entry.intersectionRect.height;
+              var needPx = Math.min(60, entry.boundingClientRect.height * 0.15);
+              if (visiblePx < needPx) return;
+              el.__gbShown = true;
+              play(el, entry.boundingClientRect.top < 0);
+            });
+          }, { rootMargin: "0px", threshold: [0, 0.05, 0.1, 0.2, 0.35] });
+          els.concat(heroEls).forEach(function (el) { io.observe(el); });
+
+          // Safety sweep when scrolling pauses: with ScrollSmoother's lagged
+          // transform, an IntersectionObserver notification can very rarely be
+          // missed. One cheap pass (position reads only) per pause catches it.
+          var sweepTimer = null;
+          function sweep() {
+            var vh = window.innerHeight;
+            els.concat(heroEls).forEach(function (el) {
+              if (el.__gbShown) return;
+              var r = el.getBoundingClientRect();
+              if (r.height > 0 && r.bottom > 0 && r.top < vh) {
+                el.__gbShown = true;
+                play(el, r.top < 0);
+              }
+            });
           }
+          window.addEventListener("scroll", function () {
+            clearTimeout(sweepTimer);
+            sweepTimer = setTimeout(sweep, 150);
+          }, { passive: true });
+          // Safety net: anything still hidden after 6s (e.g. never laid out)
+          // becomes visible so no content can stay invisible.
+          setTimeout(function () {
+            els.forEach(function (el) {
+              if (!el.__gbShown && el.getBoundingClientRect().height === 0) {
+                el.style.visibility = "visible";
+              }
+            });
+          }, 6000);
         }
 
         // Start after the preloader hides so top-of-page reveals are visible.
-        window.wowController = function () {
-          if (typeof gsap !== "undefined" && gsap.ticker) {
-            gsap.ticker.add(check); // runs in sync with ScrollSmoother
-          } else {
-            (function loop() { check(); requestAnimationFrame(loop); })();
-          }
-        };
+        window.wowController = start;
+        // If the preloader already finished before this code ran, start now.
+        if (window.__gbAnimationsRequested) start();
+        // Start as soon as the preloader is actually gone (often well before the
+        // window "load" event) so the hero is never left blank while images load.
+        (function waitForPreloader(tries) {
+          if (io) return;
+          var pl = document.getElementById("genie-initial-preloader");
+          if (!pl || getComputedStyle(pl).display === "none") { start(); return; }
+          if (tries < 50) setTimeout(function () { waitForPreloader(tries + 1); }, 100);
+        })(0);
+        // Hard fallback: never leave content hidden if the start signal is lost.
+        setTimeout(start, 5000);
       })();
 
       /* ================================
@@ -1326,6 +1467,9 @@
        ========================================================================== */
 
     function initAnimations() {
+        // Remember the request: on fast loads this can run before document-ready
+        // has defined wowController; the reveal engine checks this flag itself.
+        window.__gbAnimationsRequested = true;
         if (typeof wowController === "function") {
             wowController();
         }
