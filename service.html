@@ -197,6 +197,8 @@
                 <!-- 1. Hero / Header -->
                 <section class="gb-srv-hero">
                     <div class="container">
+                        <div class="gb-srv-hero__grid">
+                        <div class="gb-srv-hero__main">
                         <div class="gb-srv-hero__crumb">
                             <a href="/">Home</a>
                             <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
@@ -216,6 +218,28 @@
                                 <span class="btn-arrow-right"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </a>
                         </div>
+                        </div>
+
+                        <aside class="gb-srv-hero__panel" aria-label="Packages at a glance">
+                            <span class="gb-srv-hero__panel-kicker">Packages at a glance</span>
+                            <a href="#pkg-health" class="gb-srv-glance">
+                                <span class="gb-srv-glance__icon" aria-hidden="true"><i class="fa-solid fa-stopwatch"></i></span>
+                                <span class="gb-srv-glance__text"><b>HR Health Check</b><small>Rapid diagnostic &middot; 5&ndash;7 business days</small></span>
+                                <i class="fa-solid fa-arrow-right gb-srv-glance__arr" aria-hidden="true"></i>
+                            </a>
+                            <a href="#pkg-audit" class="gb-srv-glance gb-srv-glance--featured">
+                                <span class="gb-srv-glance__icon" aria-hidden="true"><i class="fa-solid fa-clipboard-check"></i></span>
+                                <span class="gb-srv-glance__text"><b>Comprehensive HR Audit <em>Most popular</em></b><small>All 6 modules &middot; 2&ndash;3 weeks</small></span>
+                                <i class="fa-solid fa-arrow-right gb-srv-glance__arr" aria-hidden="true"></i>
+                            </a>
+                            <a href="#pkg-governance" class="gb-srv-glance">
+                                <span class="gb-srv-glance__icon" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span>
+                                <span class="gb-srv-glance__text"><b>Governance &amp; Implementation</b><small>Ongoing &middot; milestone or monthly</small></span>
+                                <i class="fa-solid fa-arrow-right gb-srv-glance__arr" aria-hidden="true"></i>
+                            </a>
+                            <p class="gb-srv-hero__panel-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> Custom quote based on employee strength. NDA-governed.</p>
+                        </aside>
+                        </div>
                     </div>
                 </section>
 
@@ -230,7 +254,7 @@
 
                         <div class="gb-pkg-grid">
                             <!-- Package 1: HR Health Check -->
-                            <article class="gb-pkg-card wow fadeInUp" data-wow-delay=".1s">
+                            <article class="gb-pkg-card wow fadeInUp" id="pkg-health" data-wow-delay=".1s">
                                 <div>
                                     <span class="gb-pkg-card__tag">Package 01 &bull; Rapid Diagnostic</span>
                                     <h3>HR Health Check</h3>
@@ -252,7 +276,7 @@
                             </article>
 
                             <!-- Package 2: Comprehensive HR Audit (Most Popular) -->
-                            <article class="gb-pkg-card gb-pkg-card--featured wow fadeInUp" data-wow-delay=".15s">
+                            <article class="gb-pkg-card gb-pkg-card--featured wow fadeInUp" id="pkg-audit" data-wow-delay=".15s">
                                 <span class="gb-pkg-card__pop">MOST POPULAR</span>
                                 <div>
                                     <span class="gb-pkg-card__tag">Package 02 &bull; End-to-End Audit</span>
@@ -276,7 +300,7 @@
                             </article>
 
                             <!-- Package 3: HR Governance & Implementation Support -->
-                            <article class="gb-pkg-card wow fadeInUp" data-wow-delay=".2s">
+                            <article class="gb-pkg-card wow fadeInUp" id="pkg-governance" data-wow-delay=".2s">
                                 <div>
                                     <span class="gb-pkg-card__tag">Package 03 &bull; Ongoing Governance</span>
                                     <h3>HR Governance &amp; Implementation Support</h3>
@@ -382,54 +406,60 @@
                         </div>
                         <div class="row g-4">
                             <div class="col-lg-4 col-md-6" id="compliance">
-                                <article class="gb-card h-100 d-flex flex-column justify-content-between">
+                                <article class="gb-card gb-mod-card h-100 d-flex flex-column justify-content-between">
                                     <div>
-                                        <h3>01. HR Compliance Review</h3>
+                                        <div class="gb-mod-card__top"><span class="gb-mod-card__icon" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i></span><span class="gb-mod-card__num">Module 01</span></div>
+                                        <h3>HR Compliance Review</h3>
                                         <p class="gb-u-29">Eliminate exposure to labour inspection penalties across statutory registers, filings, and contractor records.</p>
                                     </div>
                                     <a href="service-details#compliance" class="gb-link-btn mt-3">View full scope &amp; deliverables <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                                 </article>
                             </div>
                             <div class="col-lg-4 col-md-6" id="process">
-                                <article class="gb-card h-100 d-flex flex-column justify-content-between">
+                                <article class="gb-card gb-mod-card h-100 d-flex flex-column justify-content-between">
                                     <div>
-                                        <h3>02. HR Process Audit</h3>
+                                        <div class="gb-mod-card__top"><span class="gb-mod-card__icon" aria-hidden="true"><i class="fa-solid fa-diagram-project"></i></span><span class="gb-mod-card__num">Module 02</span></div>
+                                        <h3>HR Process Audit</h3>
                                         <p class="gb-u-29">Turn informal hiring, attendance, leave, and exit habits into clear, repeatable workflows.</p>
                                     </div>
                                     <a href="service-details#process" class="gb-link-btn mt-3">View full scope &amp; deliverables <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                                 </article>
                             </div>
                             <div class="col-lg-4 col-md-6" id="policy">
-                                <article class="gb-card h-100 d-flex flex-column justify-content-between">
+                                <article class="gb-card gb-mod-card h-100 d-flex flex-column justify-content-between">
                                     <div>
-                                        <h3>03. Policy &amp; Documentation Review</h3>
+                                        <div class="gb-mod-card__top"><span class="gb-mod-card__icon" aria-hidden="true"><i class="fa-solid fa-file-contract"></i></span><span class="gb-mod-card__num">Module 03</span></div>
+                                        <h3>Policy &amp; Documentation Review</h3>
                                         <p class="gb-u-29">Align appointment letters, employee handbooks, and POSH policies with current statutory rules.</p>
                                     </div>
                                     <a href="service-details#policy" class="gb-link-btn mt-3">View full scope &amp; deliverables <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                                 </article>
                             </div>
                             <div class="col-lg-4 col-md-6" id="records">
-                                <article class="gb-card h-100 d-flex flex-column justify-content-between">
+                                <article class="gb-card gb-mod-card h-100 d-flex flex-column justify-content-between">
                                     <div>
-                                        <h3>04. Employee Records Audit</h3>
+                                        <div class="gb-mod-card__top"><span class="gb-mod-card__icon" aria-hidden="true"><i class="fa-solid fa-folder-open"></i></span><span class="gb-mod-card__num">Module 04</span></div>
+                                        <h3>Employee Records Audit</h3>
                                         <p class="gb-u-29">Ensure every personnel file has complete KYC, contracts, nominations, and exit clearances.</p>
                                     </div>
                                     <a href="service-details#records" class="gb-link-btn mt-3">View full scope &amp; deliverables <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                                 </article>
                             </div>
                             <div class="col-lg-4 col-md-6" id="compensation">
-                                <article class="gb-card h-100 d-flex flex-column justify-content-between">
+                                <article class="gb-card gb-mod-card h-100 d-flex flex-column justify-content-between">
                                     <div>
-                                        <h3>05. Compensation &amp; Benefits Review</h3>
+                                        <div class="gb-mod-card__top"><span class="gb-mod-card__icon" aria-hidden="true"><i class="fa-solid fa-coins"></i></span><span class="gb-mod-card__num">Module 05</span></div>
+                                        <h3>Compensation &amp; Benefits Review</h3>
                                         <p class="gb-u-29">Verify wage structures, overtime, bonus, gratuity, and PF/ESIC/TDS input accuracy.</p>
                                     </div>
                                     <a href="service-details#compensation" class="gb-link-btn mt-3">View full scope &amp; deliverables <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                                 </article>
                             </div>
                             <div class="col-lg-4 col-md-6" id="advisory">
-                                <article class="gb-card h-100 d-flex flex-column justify-content-between">
+                                <article class="gb-card gb-mod-card h-100 d-flex flex-column justify-content-between">
                                     <div>
-                                        <h3>06. Action Plan &amp; Advisory</h3>
+                                        <div class="gb-mod-card__top"><span class="gb-mod-card__icon" aria-hidden="true"><i class="fa-solid fa-list-check"></i></span><span class="gb-mod-card__num">Module 06</span></div>
+                                        <h3>Action Plan &amp; Advisory</h3>
                                         <p class="gb-u-29">Convert audit findings into assigned owners, realistic deadlines, and guided remediation.</p>
                                     </div>
                                     <a href="service-details#advisory" class="gb-link-btn mt-3">View full scope &amp; deliverables <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
