@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 const { PurgeCSS } = require("purgecss");
 const esbuild = require("esbuild");
 
@@ -150,6 +151,10 @@ async function run() {
   for (const htmlPath of HTML_FILES) {
     let html = fs.readFileSync(htmlPath, "utf8");
 
+    // Drop version stamps from the previous build so the exact-string
+    // replacements below still match; fresh stamps are added in step 6.
+    html = html.replace(/(assets\/dist\/[\w.-]+\.(?:css|js))\?v=[a-f0-9]+/g, "$1");
+
     // Replace CSS stack with site.min.css + page-specific .min.css
     const cssLinks = [
       'assets/css/bootstrap.min.css',
@@ -199,6 +204,25 @@ async function run() {
     fs.writeFileSync(htmlPath, html, "utf8");
   }
   console.log("Updated HTML files to use assets/dist/*.min.{css,js}");
+
+  // 6. Cache-busting: stamp every assets/dist link with a short content hash
+  //    (e.g. site.min.css?v=3f9a2c1b). vercel.json caches /assets/dist for a
+  //    year as "immutable", so without a changing URL browsers (especially on
+  //    phones) keep serving the old CSS/JS until a hard refresh. The hash only
+  //    changes when the file's content changes, so unchanged files stay cached.
+  const hashes = {};
+  for (const name of fs.readdirSync(DIST)) {
+    if (!/\.(css|js)$/.test(name)) continue;
+    hashes[name] = crypto.createHash("md5").update(fs.readFileSync(path.join(DIST, name))).digest("hex").slice(0, 10);
+  }
+  for (const htmlPath of HTML_FILES) {
+    const before = fs.readFileSync(htmlPath, "utf8");
+    const after = before.replace(/assets\/dist\/([\w.-]+\.(?:css|js))(?:\?v=[a-f0-9]+)?/g, (m, name) =>
+      hashes[name] ? `assets/dist/${name}?v=${hashes[name]}` : m
+    );
+    if (after !== before) fs.writeFileSync(htmlPath, after, "utf8");
+  }
+  console.log(`Versioned ${Object.keys(hashes).length} dist assets (cache-busting ?v=<hash>)`);
 }
 
 run().catch((err) => {
