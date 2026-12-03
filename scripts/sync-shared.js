@@ -165,6 +165,9 @@ function getCtaHtml(ctaTitle) {
 function getFooterHtml() {
   const caseStudiesLi =
     !IS_LAUNCH || config.hasRealCaseStudies ? `\n                                        <li><a href="case-studies">Case Studies</a></li>` : "";
+  const hrEmailRow = config.hrEmail
+    ? `\n                                    <p class="gb-footer__contact-row">\n                                        <a href="mailto:${config.hrEmail}" class="gb-footer__link"><i class="fa-solid fa-envelope me-2" aria-hidden="true"></i>${config.hrEmail}</a>\n                                    </p>`
+    : "";
   const phoneRow = config.phone
     ? `\n                                    <p class="gb-footer__contact-row gb-mb-3">\n                                        <a href="tel:${config.phone.replace(/[^+\d]/g, "")}" class="gb-footer__link"><i class="fa-solid fa-phone me-2" aria-hidden="true"></i>${config.phone}</a>\n                                    </p>`
     : "";
@@ -222,7 +225,7 @@ function getFooterHtml() {
                                     </p>
                                     <p class="gb-footer__contact-row">
                                         <a href="mailto:${config.email}" class="gb-footer__link"><i class="fa-solid fa-envelope me-2" aria-hidden="true"></i>${config.email}</a>
-                                    </p>${phoneRow}
+                                    </p>${hrEmailRow}${phoneRow}
                                     <div class="gb-footer__confidential">
                                         <i class="fa-solid fa-lock" aria-hidden="true"></i>
                                         <span>Your information is handled confidentially.</span>
@@ -242,6 +245,44 @@ function getWhatsappHtml() {
   if (!config.whatsappNumber) return "";
   return `    <!-- Floating WhatsApp Enquiry Button -->
     <a href="https://wa.me/${config.whatsappNumber}?text=Hi%20Geniebag%2C%20I%27d%20like%20to%20discuss%20an%20HR%20compliance%20review." target="_blank" rel="noopener noreferrer" class="gb-whatsapp-float" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>`;
+}
+
+function getContactCardsHtml() {
+  const cleanPhone = config.phone ? config.phone.replace(/[^+\d]/g, "") : "";
+  const waOrPhoneParts = [];
+  if (config.whatsappNumber) {
+    waOrPhoneParts.push(`<a href="https://wa.me/${config.whatsappNumber}?text=Hi%20Geniebag%2C%20I%27d%20like%20to%20discuss%20an%20HR%20compliance%20review." target="_blank" rel="noopener noreferrer">WhatsApp Us</a>`);
+  }
+  if (config.phone) {
+    waOrPhoneParts.push(`<a href="tel:${cleanPhone}">${config.phone}</a>`);
+  }
+  const waCard = waOrPhoneParts.length
+    ? `\n                            <li data-reveal>\n                                <div class="gbc-card">\n                                    <span class="gbc-card__icon gb-u-62" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span>\n                                    <div class="gbc-card__body">\n                                        <p class="gbc-card__label">WhatsApp &amp; Click to Call</p>\n                                        <p class="gbc-card__value">\n                                            ${waOrPhoneParts.join("\n                                            &bull;\n                                            ")}\n                                        </p>\n                                    </div>\n                                </div>\n                            </li>`
+    : "";
+
+  return `                        <ul class="gbc-info" role="list">
+                            <li data-reveal>
+                                <div class="gbc-card">
+                                    <span class="gbc-card__icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+                                    <div class="gbc-card__body">
+                                        <p class="gbc-card__label">Click to Email</p>
+                                        <p class="gbc-card__value"><a href="mailto:${config.email}">${config.email}</a>${config.hrEmail ? ` &bull; <a href="mailto:${config.hrEmail}">${config.hrEmail}</a>` : ""}</p>
+                                    </div>
+                                    <button type="button" class="gbc-copy" data-copy="${config.email}" aria-label="Copy email address">
+                                        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </li>${waCard}
+                            <li data-reveal>
+                                <div class="gbc-card">
+                                    <span class="gbc-card__icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                                    <div class="gbc-card__body">
+                                        <p class="gbc-card__label">Head Office (Ahmedabad)</p>
+                                        <p class="gbc-card__value gb-u-63">304 Aniket Complex, above Metro Showroom, opp. Jain Derasar, Girish Coldrink Cross Road, C.G. Road, Ahmedabad 380009</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>`;
 }
 
 function replaceOrInsertMarker(content, name, replacementHtml, fallbackRegex) {
@@ -357,6 +398,12 @@ function applyModeToPage(file, html) {
   }
 
   if (file === "contact.html") {
+    html = replaceOrInsertMarker(
+      html,
+      "CONTACT_CARDS",
+      getContactCardsHtml(),
+      /<ul class="gbc-info"[\s\S]*?<\/ul>/i
+    );
     const slaReview = "We&rsquo;ll respond within one business day. <span>[CONFIRM SLA]</span>";
     const slaLaunch = "We&rsquo;ll get back to you promptly.";
     if (IS_LAUNCH) {

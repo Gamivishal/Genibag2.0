@@ -9,8 +9,9 @@ module.exports = {
   logo: "assets/img/logo/Logo2.webp",
   logoLight: "assets/img/logo/Logo2.webp", // Swap to light-on-dark logo file when provided
   email: "info@geniebag.com",
-  phone: "", // e.g. "+91 98250 22616"
-  whatsappNumber: "", // e.g. "919825022616" (digits only, no +)
+  hrEmail: "hr@geniebag.com",
+  phone: "+91 98250 22616", // e.g. "+91 98250 22616"
+  whatsappNumber: "919825022616", // e.g. "919825022616" (digits only, no +)
   bookingLink: "", // e.g. "https://calendly.com/..."
   businessHours: "", // e.g. "Mon - Fri, 9:30 AM - 6:30 PM IST"
   linkedinUrl: "", // e.g. "https://www.linkedin.com/company/geniebag-solutions/"

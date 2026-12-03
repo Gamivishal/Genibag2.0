@@ -113,6 +113,7 @@
                         <div class="offcanvas__cta">
                             <a href="contact#contact-form" class="theme-btn offcanvas__book">Book a Free HR Readiness Call <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                             <a href="mailto:info@geniebag.com" class="offcanvas__link"><i class="fa-solid fa-envelope" aria-hidden="true"></i> info@geniebag.com</a>
+                            <a href="tel:+919825022616" class="offcanvas__link"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 98250 22616</a>
                         </div>
                         <div class="mobile-menu fix"></div>
                         <div class="off-contact-info">
@@ -124,6 +125,10 @@
                             <div class="contact-details">
                                 <span class="sub-info">Email</span>
                                 <p><a href="mailto:info@geniebag.com">info@geniebag.com</a></p>
+                            </div>
+                            <div class="contact-details">
+                                <span class="sub-info">Phone</span>
+                                <p><a href="tel:+919825022616">+91 98250 22616</a></p>
                             </div>
                         </div>
                     </div>
@@ -214,19 +219,44 @@
                             <p class="gbc-eyebrow"><span class="gbc-type" data-type-order="1">Get in Touch</span></p>
                             <h2 id="gbc-intro-title" class="gbc-title"><span class="gbc-type" data-type-order="2">Start Your HR Advisory Conversation</span></h2>
                         </div>
-                        <ul class="gbc-info" role="list">
-                            
+                        <!-- GB:SHARED:CONTACT_CARDS:START -->
+<ul class="gbc-info" role="list">
+                            <li data-reveal>
+                                <div class="gbc-card">
+                                    <span class="gbc-card__icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+                                    <div class="gbc-card__body">
+                                        <p class="gbc-card__label">Click to Email</p>
+                                        <p class="gbc-card__value"><a href="mailto:info@geniebag.com">info@geniebag.com</a> &bull; <a href="mailto:hr@geniebag.com">hr@geniebag.com</a></p>
+                                    </div>
+                                    <button type="button" class="gbc-copy" data-copy="info@geniebag.com" aria-label="Copy email address">
+                                        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </li>
+                            <li data-reveal>
+                                <div class="gbc-card">
+                                    <span class="gbc-card__icon gb-u-62" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span>
+                                    <div class="gbc-card__body">
+                                        <p class="gbc-card__label">WhatsApp &amp; Click to Call</p>
+                                        <p class="gbc-card__value">
+                                            <a href="https://wa.me/919825022616?text=Hi%20Geniebag%2C%20I%27d%20like%20to%20discuss%20an%20HR%20compliance%20review." target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+                                            &bull;
+                                            <a href="tel:+919825022616">+91 98250 22616</a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </li>
                             <li data-reveal>
                                 <div class="gbc-card">
                                     <span class="gbc-card__icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                                     <div class="gbc-card__body">
                                         <p class="gbc-card__label">Head Office (Ahmedabad)</p>
                                         <p class="gbc-card__value gb-u-63">304 Aniket Complex, above Metro Showroom, opp. Jain Derasar, Girish Coldrink Cross Road, C.G. Road, Ahmedabad 380009</p>
-                                        
                                     </div>
                                 </div>
                             </li>
                         </ul>
+<!-- GB:SHARED:CONTACT_CARDS:END -->
 
                         <!-- Form + Briefing Card -->
                         <div class="gbc-grid">
@@ -402,7 +432,7 @@
                                 </div>
 
                                 <div class="gbc-why__foot">
-                                    <span class="gbc-why__seal"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>Statutory Confidentiality</span>
+                                    <span class="gbc-why__seal"><i class="fa-solid fa-shield-alt" aria-hidden="true"></i>Statutory Confidentiality</span>
                                     <a href="mailto:info@geniebag.com" class="gbc-why__link">Direct Email <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                                 </div>
                             </aside>
@@ -555,6 +585,12 @@
                                     <p class="gb-footer__contact-row">
                                         <a href="mailto:info@geniebag.com" class="gb-footer__link"><i class="fa-solid fa-envelope me-2" aria-hidden="true"></i>info@geniebag.com</a>
                                     </p>
+                                    <p class="gb-footer__contact-row">
+                                        <a href="mailto:hr@geniebag.com" class="gb-footer__link"><i class="fa-solid fa-envelope me-2" aria-hidden="true"></i>hr@geniebag.com</a>
+                                    </p>
+                                    <p class="gb-footer__contact-row gb-mb-3">
+                                        <a href="tel:+919825022616" class="gb-footer__link"><i class="fa-solid fa-phone me-2" aria-hidden="true"></i>+91 98250 22616</a>
+                                    </p>
                                     <div class="gb-footer__confidential">
                                         <i class="fa-solid fa-lock" aria-hidden="true"></i>
                                         <span>Your information is handled confidentially.</span>
@@ -593,7 +629,8 @@
         <!--<< Main.js >>-->
         <script src="assets/dist/core.min.js" defer></script>
         <script src="assets/dist/contact.min.js" defer></script><!-- GB:SHARED:WHATSAPP:START -->
-
+<!-- Floating WhatsApp Enquiry Button -->
+    <a href="https://wa.me/919825022616?text=Hi%20Geniebag%2C%20I%27d%20like%20to%20discuss%20an%20HR%20compliance%20review." target="_blank" rel="noopener noreferrer" class="gb-whatsapp-float" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
 <!-- GB:SHARED:WHATSAPP:END -->
 </body>
 </html>

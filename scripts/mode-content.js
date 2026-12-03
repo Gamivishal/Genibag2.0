@@ -50,7 +50,7 @@ module.exports = {
                 <section class="gba-section" id="confidentiality">
                     <div class="gba-wrap">
                         <div class="gba-conf-panel wow fadeInUp" data-wow-delay=".1s">
-                            <h2><i class="fa-solid fa-shield-halved me-2" aria-hidden="true"></i>Confidentiality &amp; Data Handling</h2>
+                            <h2><i class="fa-solid fa-shield-alt me-2" aria-hidden="true"></i>Confidentiality &amp; Data Handling</h2>
                             <p class="gb-u-14">How sensitive employee, payroll, and statutory records are protected during an engagement:</p>
                             <ul class="gba-conf-list">
                                 <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Mutual NDA executed on request before any employee or payroll documents are shared. <span class="gba-confirm-tag">[CONFIRM WITH GENIEBAG]</span></span></li>
@@ -66,7 +66,7 @@ module.exports = {
                 <section class="gba-section" id="confidentiality">
                     <div class="gba-wrap">
                         <div class="gba-conf-panel wow fadeInUp" data-wow-delay=".1s">
-                            <h2><i class="fa-solid fa-shield-halved me-2" aria-hidden="true"></i>Confidentiality &amp; Data Handling</h2>
+                            <h2><i class="fa-solid fa-shield-alt me-2" aria-hidden="true"></i>Confidentiality &amp; Data Handling</h2>
                             <p class="gb-u-14">How sensitive employee, payroll, and statutory records are approached during an engagement:</p>
                             <ul class="gba-conf-list">
                                 <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Your information is handled confidentially and shared only with the assigned review team.</span></li>

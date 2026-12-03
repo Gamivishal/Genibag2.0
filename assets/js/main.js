@@ -1599,6 +1599,27 @@
         }
     })();
 
+    /* ==========================================================================
+       Client Logo Showcase Filter Tabs
+       ========================================================================== */
+    (function initClientLogoTabs() {
+        const showcase = document.querySelector('.gb-logo-showcase');
+        if (!showcase) return;
+        const tabs = showcase.querySelectorAll('.gb-logo-tab');
+        const tiles = showcase.querySelectorAll('.gb-logo-tile');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const cat = tab.getAttribute('data-cat');
+                tabs.forEach(t => t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'));
+                tiles.forEach(tile => {
+                    const match = cat === 'all' || tile.getAttribute('data-cat') === cat;
+                    if (match) tile.removeAttribute('hidden');
+                    else tile.setAttribute('hidden', '');
+                });
+            });
+        });
+    })();
+
 })(jQuery); // End jQuery
 
 
