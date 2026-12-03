@@ -43,7 +43,7 @@
   background: rgba(29, 78, 216, 0.25);
   border: 1px solid rgba(147, 197, 253, 0.4);
   color: var(--gb-white);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -227,7 +227,7 @@
 }
 
 .gb-why-item p {
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--gb-text);
   line-height: 1.55;
   margin: 0;

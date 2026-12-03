@@ -3,6 +3,48 @@ const path = require("path");
 const config = require("./site-config");
 const modeContent = require("./mode-content");
 
+function loadData(relPath, fallback) {
+  try {
+    return require(path.join(__dirname, "..", relPath));
+  } catch (_) {
+    return fallback;
+  }
+}
+
+function isFilled(val) {
+  return typeof val === "string" && val.trim() !== "" && !val.includes("[TO BE PROVIDED BY CLIENT]");
+}
+
+function esc(str) {
+  return String(str == null ? "" : str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+const rawTestimonials = loadData("data/testimonials.js", []);
+const realTestimonials = Array.isArray(rawTestimonials)
+  ? rawTestimonials.filter((t) => t && isFilled(t.quote) && isFilled(t.name))
+  : [];
+
+const rawCaseStudies = loadData("data/caseStudies.js", []);
+const realCaseStudies = Array.isArray(rawCaseStudies)
+  ? rawCaseStudies.filter(
+      (c) =>
+        c &&
+        isFilled(c.industry) &&
+        isFilled(c.clientChallenge) &&
+        isFilled(c.whatWeDid) &&
+        isFilled(c.measurableOutcome)
+    )
+  : [];
+
+const HAS_REAL_CASE_STUDIES = realCaseStudies.length > 0 || Boolean(config.hasRealCaseStudies);
+const founderData = loadData("data/founder.js", {});
+const pricingData = loadData("data/pricing.js", { SHOW_INDICATIVE_PRICING: false, packages: {} });
+
 const ROOT = path.resolve(__dirname, "..");
 const IS_LAUNCH = config.MODE === "launch";
 
@@ -90,7 +132,7 @@ function getHeaderHtml(activeKey) {
     { key: "home", href: "/", label: "Home" },
     { key: "about", href: "about", label: "About Us" },
     { key: "service", href: "service", label: "Services" },
-    ...(!IS_LAUNCH || config.hasRealCaseStudies
+    ...(!IS_LAUNCH || HAS_REAL_CASE_STUDIES
       ? [{ key: "case-studies", href: "case-studies", label: "Case Studies" }]
       : []),
     { key: "faq", href: "faq", label: "FAQ" },
@@ -164,7 +206,7 @@ function getCtaHtml(ctaTitle) {
 
 function getFooterHtml() {
   const caseStudiesLi =
-    !IS_LAUNCH || config.hasRealCaseStudies ? `\n                                        <li><a href="case-studies">Case Studies</a></li>` : "";
+    !IS_LAUNCH || HAS_REAL_CASE_STUDIES ? `\n                                        <li><a href="case-studies">Case Studies</a></li>` : "";
   const hrEmailRow = config.hrEmail
     ? `\n                                    <p class="gb-footer__contact-row">\n                                        <a href="mailto:${config.hrEmail}" class="gb-footer__link"><i class="fa-solid fa-envelope me-2" aria-hidden="true"></i>${config.hrEmail}</a>\n                                    </p>`
     : "";
@@ -241,6 +283,153 @@ function getFooterHtml() {
                 </footer>`;
 }
 
+function getTestimonialsHtml() {
+  if (!realTestimonials.length) return "";
+  const cards = realTestimonials
+    .map((t) => {
+      const logoHtml = isFilled(t.logo)
+        ? `<img loading="lazy" decoding="async" src="${esc(t.logo)}" alt="${esc(t.company || t.name)}" class="gb-voice-card__logo">`
+        : "";
+      const industryHtml = isFilled(t.industry)
+        ? `<span class="gb-voice-card__industry">${esc(t.industry)}</span>`
+        : "";
+      const metaParts = [t.designation, t.company].filter(isFilled).map(esc);
+      return `                            <article class="gb-voice-card">
+                                <div>
+                                    ${industryHtml || logoHtml ? `<div class="gb-voice-card__top">${industryHtml}${logoHtml}</div>` : ""}
+                                    <blockquote>&ldquo;${esc(t.quote)}&rdquo;</blockquote>
+                                </div>
+                                <div class="gb-voice-card__author">
+                                    <p class="gb-voice-card__name">${esc(t.name)}</p>
+                                    ${metaParts.length ? `<p class="gb-voice-card__meta">${metaParts.join(" &bull; ")}</p>` : ""}
+                                </div>
+                            </article>`;
+    })
+    .join("\n");
+
+  return `                <!-- Client Voices (rendered from data/testimonials.js) -->
+                <section class="gb-sec" id="client-voices">
+                    <div class="container">
+                        <div class="gb-section-head">
+                            <span class="gb-section-head__eyebrow">Client Voices</span>
+                            <h2 class="gb-sec__title">What Leadership Teams Say</h2>
+                            <p class="gb-sec__sub">Verified feedback from organisations partnering with Geniebag Solutions.</p>
+                        </div>
+                        <div class="gb-voices-grid">
+${cards}
+                        </div>
+                    </div>
+                </section>`;
+}
+
+function renderCaseStudyCards(entries) {
+  return entries
+    .map((c) => {
+      const clientLabel = c.anonymised
+        ? isFilled(c.anonymisedLabel)
+          ? c.anonymisedLabel
+          : `A ${c.industry.toLowerCase()} company`
+        : isFilled(c.company)
+        ? c.company
+        : c.industry;
+      const quoteHtml = isFilled(c.quote)
+        ? `<blockquote class="gb-cs-prod-card__quote">&ldquo;${esc(c.quote)}&rdquo;</blockquote>`
+        : "";
+      return `                            <article class="gb-cs-prod-card">
+                                <div>
+                                    <div class="gb-cs-prod-card__badges">
+                                        <span class="gb-cs-pill">${esc(c.industry)}</span>
+                                        ${c.anonymised ? `<span class="gb-cs-pill gb-cs-pill--size">Anonymised Client</span>` : ""}
+                                    </div>
+                                    <h3 class="gb-cs-prod-card__title">${esc(clientLabel)}</h3>
+                                    <dl>
+                                        <div><dt>Client Challenge</dt><dd>${esc(c.clientChallenge)}</dd></div>
+                                        <div><dt>What We Did</dt><dd>${esc(c.whatWeDid)}</dd></div>
+                                        <div><dt>Measurable Outcome</dt><dd>${esc(c.measurableOutcome)}</dd></div>
+                                    </dl>
+                                </div>
+                                ${quoteHtml}
+                            </article>`;
+    })
+    .join("\n");
+}
+
+function getCaseStudiesHomeHtml() {
+  if (!realCaseStudies.length) return "";
+  const cards = renderCaseStudyCards(realCaseStudies.slice(0, 3));
+  return `                <!-- Case Studies Teaser (rendered from data/caseStudies.js) -->
+                <section class="gb-sec gb-sec--soft" id="case-studies-teaser">
+                    <div class="container">
+                        <div class="gb-section-head">
+                            <span class="gb-section-head__eyebrow">Case Studies</span>
+                            <h2 class="gb-sec__title">Measurable HR Compliance Outcomes</h2>
+                            <p class="gb-sec__sub">Practical governance results across growing businesses.</p>
+                        </div>
+                        <div class="gb-cs-prod-grid">
+${cards}
+                        </div>
+                        <div class="text-center mt-4">
+                            <a href="case-studies" class="theme-btn gb-btn-secondary">
+                                <span class="btn-title">View All Case Studies</span>
+                                <span class="btn-arrow-right"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                            </a>
+                        </div>
+                    </div>
+                </section>`;
+}
+
+function getCaseStudiesPageHtml() {
+  if (!realCaseStudies.length) return "";
+  const cards = renderCaseStudyCards(realCaseStudies);
+  return `                <section class="gb-sec gb-sec--soft" id="case-studies-list">
+                    <div class="container">
+                        <div class="gb-section-head">
+                            <span class="gb-section-head__eyebrow">Verified Engagements</span>
+                            <h2 class="gb-sec__title">Practical Impact Across Sectors</h2>
+                        </div>
+                        <div class="gb-cs-prod-grid">
+${cards}
+                        </div>
+                    </div>
+                </section>`;
+}
+
+function getFounderMetaHtml() {
+  if (!IS_LAUNCH) return modeContent.aboutFounderReview;
+  const rows = [
+    `<p><strong>Professional Background &amp; Experience:</strong> 18+ years in HR and outsourcing across India and international markets, supporting SMEs and growing organisations with HR compliance, audits, and governance.</p>`,
+  ];
+  if (isFilled(founderData.notableExperience)) {
+    rows.push(`<p><strong>Notable Experience:</strong> ${esc(founderData.notableExperience)}</p>`);
+  }
+  if (isFilled(founderData.qualifications)) {
+    rows.push(`<p><strong>Qualifications:</strong> ${esc(founderData.qualifications)}</p>`);
+  }
+  if (isFilled(founderData.certificationsAndMemberships)) {
+    rows.push(`<p><strong>Certifications &amp; Memberships:</strong> ${esc(founderData.certificationsAndMemberships)}</p>`);
+  }
+  if (isFilled(founderData.bioParagraph)) {
+    rows.push(`<p class="gba-founder-bio">${esc(founderData.bioParagraph)}</p>`);
+  }
+  return `                                <div class="gba-founder-meta wow fadeInUp" data-wow-delay=".3s">\n                                    ${rows.join("\n                                    ")}\n                                </div>`;
+}
+
+function getFounderLinkedinUrl() {
+  if (isFilled(founderData.linkedinUrl)) return founderData.linkedinUrl.trim();
+  if (isFilled(config.founderLinkedinUrl)) return config.founderLinkedinUrl.trim();
+  return "";
+}
+
+function getPackagePriceHtml(pkgKey) {
+  const show = Boolean(pricingData && pricingData.SHOW_INDICATIVE_PRICING);
+  const pkgs = (pricingData && pricingData.packages) || {};
+  const range = pkgs[pkgKey] || (config.pricing && config.pricing[pkgKey]) || "";
+  if (show && isFilled(range)) {
+    return `<div class="gb-pkg-card__price"><span class="gb-pkg-card__starting">Starting from ${esc(range)}</span><span class="gb-pkg-card__quote-note">Custom quote based on employee strength</span></div>`;
+  }
+  return `<div class="gb-pkg-card__price">Custom quote based on employee strength</div>`;
+}
+
 function getWhatsappHtml() {
   if (!config.whatsappNumber) return "";
   return `    <!-- Floating WhatsApp Enquiry Button -->
@@ -311,6 +500,17 @@ function replaceModeBlock(content, name, innerHtml, fallbackRegex) {
   return content;
 }
 
+function replaceDataBlock(content, name, innerHtml) {
+  const start = `<!-- GB:DATA:${name}:START -->`;
+  const end = `<!-- GB:DATA:${name}:END -->`;
+  const wrapped = innerHtml ? `${start}\n${innerHtml}\n${end}` : `${start}\n${end}`;
+  const markerRe = new RegExp(
+    start.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[\\s\\S]*?" + end.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+    "m"
+  );
+  return markerRe.test(content) ? content.replace(markerRe, wrapped) : content;
+}
+
 function ensureThemeCss(content) {
   if (/geniebag-theme\.css|site\.min\.css/.test(content)) return content;
   return content.replace(
@@ -342,6 +542,8 @@ function applyModeToPage(file, html) {
 
   // Reversible mode blocks
   if (file === "index.html") {
+    html = replaceDataBlock(html, "TESTIMONIALS", getTestimonialsHtml());
+    html = replaceDataBlock(html, "CASE_STUDIES_HOME", getCaseStudiesHomeHtml());
     html = replaceModeBlock(
       html,
       "HOME_PROOF",
@@ -354,8 +556,23 @@ function applyModeToPage(file, html) {
     html = replaceModeBlock(
       html,
       "ABOUT_FOUNDER",
-      IS_LAUNCH ? modeContent.aboutFounderLaunch : modeContent.aboutFounderReview,
+      getFounderMetaHtml(),
       /<div class="gba-founder-meta[\s\S]*?<\/div>/i
+    );
+    const fLinkedin = getFounderLinkedinUrl();
+    html = replaceDataBlock(
+      html,
+      "FOUNDER_SOCIAL",
+      fLinkedin
+        ? `                                        <a href="${esc(fLinkedin)}" target="_blank" rel="noopener noreferrer" aria-label="Krishant on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>`
+        : ""
+    );
+    html = replaceDataBlock(
+      html,
+      "FOUNDER_LINKEDIN_BTN",
+      fLinkedin
+        ? `                                    <a href="${esc(fLinkedin)}" target="_blank" rel="noopener noreferrer" class="theme-btn gb-btn-secondary"><span class="btn-title"><i class="fa-brands fa-linkedin-in me-1" aria-hidden="true"></i> Connect on LinkedIn</span></a>`
+        : ""
     );
     html = replaceModeBlock(
       html,
@@ -371,10 +588,16 @@ function applyModeToPage(file, html) {
     );
   }
 
+  if (file === "service.html") {
+    html = replaceDataBlock(html, "PRICE_HEALTH", getPackagePriceHtml("healthCheck"));
+    html = replaceDataBlock(html, "PRICE_AUDIT", getPackagePriceHtml("comprehensiveAudit"));
+    html = replaceDataBlock(html, "PRICE_GOVERNANCE", getPackagePriceHtml("governanceSupport"));
+  }
+
   if (file === "case-studies.html") {
     // Remove any duplicate inline CTA band above GB:SHARED:CTA
     html = html.replace(/<!-- 6\. Final CTA Band -->[\s\S]*?(?=<!-- Closing Call to Action Banner -->|<!-- GB:SHARED:CTA:START -->)/i, "");
-    if (IS_LAUNCH && !config.hasRealCaseStudies) {
+    if (IS_LAUNCH && !HAS_REAL_CASE_STUDIES) {
       if (!/name="robots"/i.test(html)) {
         html = html.replace("</head>", '        <meta name="robots" content="noindex">\n    </head>');
       }
@@ -384,7 +607,7 @@ function applyModeToPage(file, html) {
     html = replaceModeBlock(
       html,
       "CASE_STUDIES_BODY",
-      IS_LAUNCH && !config.hasRealCaseStudies ? modeContent.caseStudiesLaunchBody : modeContent.caseStudiesReviewBody,
+      HAS_REAL_CASE_STUDIES ? getCaseStudiesPageHtml() : IS_LAUNCH ? "" : modeContent.caseStudiesReviewBody,
       /<!-- 2\. Client Logos -->[\s\S]*?(?=<!-- Closing Call to Action Banner -->|<!-- GB:SHARED:CTA:START -->)/i
     );
   }
@@ -469,7 +692,7 @@ const sitemapUrls = [
   { loc: "https://genibag2-0.vercel.app/about", prio: "0.8" },
   { loc: "https://genibag2-0.vercel.app/service", prio: "0.9" },
   { loc: "https://genibag2-0.vercel.app/service-details", prio: "0.8" },
-  ...(!IS_LAUNCH || config.hasRealCaseStudies ? [{ loc: "https://genibag2-0.vercel.app/case-studies", prio: "0.8" }] : []),
+  ...(!IS_LAUNCH || HAS_REAL_CASE_STUDIES ? [{ loc: "https://genibag2-0.vercel.app/case-studies", prio: "0.8" }] : []),
   { loc: "https://genibag2-0.vercel.app/faq", prio: "0.7" },
   { loc: "https://genibag2-0.vercel.app/contact", prio: "0.9" },
 ];
@@ -481,7 +704,7 @@ fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemapXml, "utf8");
 // Update vercel.json 302 redirect for /case-studies in launch mode
 const vercelPath = path.join(ROOT, "vercel.json");
 const vercelCfg = JSON.parse(fs.readFileSync(vercelPath, "utf8"));
-if (IS_LAUNCH && !config.hasRealCaseStudies) {
+if (IS_LAUNCH && !HAS_REAL_CASE_STUDIES) {
   vercelCfg.redirects = [{ source: "/case-studies", destination: "/about", permanent: false }];
 } else {
   delete vercelCfg.redirects;

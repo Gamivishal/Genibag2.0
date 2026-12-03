@@ -13,7 +13,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13.5px;
+  font-size: 14px;
   color: #CBD5E1;
   margin-bottom: 14px;
 }
@@ -126,6 +126,30 @@
   color: var(--gb-white);
 }
 
+.gb-pkg-card__starting {
+  display: block;
+  font-family: var(--gb-font-heading);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--gb-navy);
+  margin-bottom: 2px;
+}
+
+.gb-pkg-card--featured .gb-pkg-card__starting {
+  color: var(--gb-white);
+}
+
+.gb-pkg-card__quote-note {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gb-muted);
+}
+
+.gb-pkg-card--featured .gb-pkg-card__quote-note {
+  color: #E2E8F0;
+}
+
 .gb-pkg-card__meta {
   list-style: none;
   padding: 0;
@@ -236,7 +260,7 @@
 }
 
 .gb-proc-step p {
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--gb-text);
   margin: 0;
   line-height: 1.55;
@@ -315,6 +339,19 @@
   }
   .gb-detail-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .gb-compare-wrap::before {
+    content: "Swipe table left or right to compare tiers \2192";
+    display: block;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gb-navy);
+    background: var(--gb-blue-soft);
+    border-bottom: 1px solid var(--gb-border-light);
   }
 }
 

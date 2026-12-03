@@ -2575,7 +2575,7 @@
             }
 
 .gb-u-1 { background-image: url('assets/img/home-1/hero-bg.jpg'); }
-.gb-u-2 { color: var(--gb-blue-accent); font-weight: 700; letter-spacing: 1.5px; margin-bottom: 15px; display: inline-block; }
+.gb-u-2 { color: #93C5FD; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 15px; display: inline-block; }
 .gb-u-3 { background: rgba(255,255,255,0.96) !important; }
 .gb-u-4 { background-image: url('assets/img/home-1/hero-bg2.jpg'); }
 .gb-u-5 { font-size: 15px; font-weight: 600; }
@@ -2615,9 +2615,10 @@
 .gb-u-39 { position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(180deg, rgba(17, 27, 52, 0.78) 0%, rgba(17, 27, 52, 0.90) 100%); z-index: 1; }
 .gb-u-40 { position: relative; z-index: 2; }
 .gb-u-41 { max-width: 800px; margin: 0 auto; }
-.gb-u-42 { color: var(--gb-blue-accent); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+.gb-u-42 { color: #93C5FD; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
 .gb-u-43 { color: #fff; font-size: clamp(32px, 4vw, 46px); font-weight: 800; margin-top: 12px; line-height: 1.25; }
 .gb-u-44 { list-style: none; padding: 0; margin-top: 18px; color: #cbd5e1; font-size: 15px; display: flex; align-items: center; }
+.gb-u-44 li { color: #cbd5e1 !important; }
 .gb-u-45 { color: #fff; }
 .gb-u-46 { margin: 0 10px; }
 .gb-u-47 { color: var(--text); font-size: 15.5px; line-height: 1.7; }

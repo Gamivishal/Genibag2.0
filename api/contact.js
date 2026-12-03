@@ -6,14 +6,21 @@
  *
  * Environment variables (see .env.example):
  *   RESEND_API_KEY     required.
- *   CONTACT_TO         optional, default "[PLACEHOLDER_EMAIL]" (set info@geniebag.com in Vercel).
+ *   CONTACT_TO         optional, default "info@geniebag.com,hr@geniebag.com".
  *   CONTACT_FROM       optional, default "Geniebag Website <onboarding@resend.dev>".
- *   LEADS_WEBHOOK_URL  optional, Google Sheets / Apps Script webhook URL for durable lead logging.
+ *   LEADS_WEBHOOK_URL  optional, Google Sheets Apps Script Web App URL for durable lead logging.
+ *
+ * Lightweight Lead Store (Google Sheets via Apps Script):
+ *   Create a Sheet with headers: Timestamp, Status, Name, Email, Phone, Company, Industry,
+ *   EmployeeStrength, Locations, PreferredDate, PreferredTime, Package, Services, Message
+ *   and deploy a simple Apps Script doPost(e) { var s = SpreadsheetApp.getActiveSheet();
+ *   var d = JSON.parse(e.postData.contents); s.appendRow([d.timestamp, d.status, d.name, ...]); }.
  */
 
-const DEFAULT_TO = "[PLACEHOLDER_EMAIL]";
+const DEFAULT_TO = "info@geniebag.com,hr@geniebag.com";
 const DEFAULT_FROM = "Geniebag Website <onboarding@resend.dev>";
 const FALLBACK_EMAIL = "info@geniebag.com";
+const GENIEBAG_PHONE = "+91 98250 22616";
 
 const LIMITS = {
     name: 100,
@@ -25,10 +32,12 @@ const LIMITS = {
     locations: 200,
     preferred_date: 30,
     preferred_time: 60,
+    package: 150,
     services: 300,
     message: 5000,
 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_CHARS_RE = /^[+\d\s().-]+$/;
 
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 5;
@@ -123,14 +132,18 @@ module.exports = async function handler(req, res) {
     const locations = oneLine(clean(data.locations, LIMITS.locations));
     const preferredDate = oneLine(clean(data.preferred_date, LIMITS.preferred_date));
     const preferredTime = oneLine(clean(data.preferred_time, LIMITS.preferred_time));
+    const selectedPackage = oneLine(clean(data.package, LIMITS.package));
     const services = oneLine(clean(data.services, LIMITS.services));
     const message = clean(data.message, LIMITS.message);
     const consent = clean(data.consent, 10) === "yes";
 
+    const phoneDigits = phone.replace(/\D/g, "");
+    const phoneValid = Boolean(phone) && PHONE_CHARS_RE.test(phone) && phoneDigits.length >= 7 && phoneDigits.length <= 15;
+
     const problems = [];
     if (!name) problems.push("your full name");
     if (!EMAIL_RE.test(email)) problems.push("a valid work email address");
-    if (!phone) problems.push("your phone or WhatsApp number");
+    if (!phoneValid) problems.push("a valid phone or WhatsApp number (7 to 15 digits)");
     if (!subject) problems.push("your company name");
     if (!industry) problems.push("your industry");
     if (!employeeStrength) problems.push("your employee strength");
@@ -152,6 +165,7 @@ module.exports = async function handler(req, res) {
         locations: locations || "-",
         preferredDate: preferredDate || "-",
         preferredTime: preferredTime || "-",
+        package: selectedPackage || "-",
         services: services || "-",
         message: message || "-",
     };
@@ -160,10 +174,11 @@ module.exports = async function handler(req, res) {
     if (!apiKey) {
         console.error("contact: RESEND_API_KEY is not set");
         return reply(req, res, 500, false,
-            `Our form is temporarily unavailable. Please email us at ${FALLBACK_EMAIL}.`);
+            `Our form is temporarily unavailable. Please reach us on WhatsApp (${GENIEBAG_PHONE}) or email ${FALLBACK_EMAIL}.`);
     }
 
-    const to = (process.env.CONTACT_TO || DEFAULT_TO).split(",").map((s) => s.trim()).filter(Boolean);
+    const rawTo = process.env.CONTACT_TO && !process.env.CONTACT_TO.includes("[PLACEHOLDER") ? process.env.CONTACT_TO : DEFAULT_TO;
+    const to = rawTo.split(",").map((s) => s.trim()).filter(Boolean);
     const from = process.env.CONTACT_FROM || DEFAULT_FROM;
 
     const text = [
@@ -180,6 +195,7 @@ module.exports = async function handler(req, res) {
         `Location(s):       ${leadRecord.locations}`,
         `Preferred Date:    ${leadRecord.preferredDate}`,
         `Preferred Time:    ${leadRecord.preferredTime}`,
+        `URL Package (?package=): ${leadRecord.package}`,
         `Service Interest:  ${leadRecord.services}`,
         "",
         "Message:",
@@ -219,12 +235,15 @@ module.exports = async function handler(req, res) {
                     text: [
                         `Hi ${name},`,
                         "",
-                        "Thank you for contacting Geniebag Solutions. We have received your enquiry and will respond within one business day.",
+                        "Thank you, we have received your request. A senior advisor will respond within one business day.",
                         "",
                         `Company: ${subject}`,
-                        `Service Interest: ${leadRecord.services}`,
+                        selectedPackage ? `Selected Package: ${selectedPackage}` : "",
+                        leadRecord.services !== "-" ? `Service Interest: ${leadRecord.services}` : "",
                         preferredDate ? `Requested Date: ${preferredDate} ${preferredTime || ""}` : "",
                         "",
+                        `Phone / WhatsApp: ${GENIEBAG_PHONE}`,
+                        "Email: info@geniebag.com | hr@geniebag.com",
                         "Your information is kept confidential.",
                         "",
                         "Warm regards,",

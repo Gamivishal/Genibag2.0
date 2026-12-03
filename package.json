@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "node dev-server.js",
     "sync": "node scripts/sync-shared.js",
-    "build:assets": "node scripts/build-assets.js"
+    "build:assets": "node scripts/build-assets.js",
+    "build": "npm run sync && npm run build:assets"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

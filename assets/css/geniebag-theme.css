@@ -60,6 +60,14 @@
 }
 
 /* ---------- Typography Consistency ---------- */
+html {
+  scroll-padding-top: 116px;
+}
+
+[id] {
+  scroll-margin-top: 116px !important;
+}
+
 html,
 body {
   overflow-x: clip;
@@ -79,7 +87,6 @@ body {
 .gb-link-btn,
 .gb-faq-tab,
 .gb-faq-trigger,
-.gbc-chip,
 .gbc-copy,
 .sidebar__toggle,
 .gb-footer__social,
@@ -90,6 +97,67 @@ body {
 .gbc-field input,
 .gbc-field select {
   min-height: 44px !important;
+}
+
+.gbc-next__alt a,
+.gb-wwd__link,
+.gba-social a,
+.gbc-why__link,
+.gbc-card__value a,
+.gb-footer .widget-head a,
+.gba-crumb a,
+.gb-srv-hero__crumb a,
+.breadcrumb-list a,
+.breadcrumb-items a,
+.gb-u-57 {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.gba-social a {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.gb-footer {
+  padding-bottom: 72px;
+}
+
+/* Ensure readable body/meta text >= 14px across mobile and desktop */
+.gb-footer__desc,
+.gb-footer__links,
+.gb-footer__contact-row,
+.gb-footer__bottom,
+.gb-footer__confidential,
+.gb-footprint-stat__desc,
+.gb-footprint-card p,
+.gb-logo-showcase__sub,
+.gb-logo-tab,
+.gb-ext-steps span,
+.gbh-deliv__intro,
+.gbh-about__tags li,
+.gbh-lens__checks li,
+.gbh-how__item p,
+.gbh-get li,
+.gb-wwd__stat .l,
+.gb-method-card__body p,
+.gb-tier-teaser p,
+.gb-tier-teaser__chips li,
+.gb-tiers__sub,
+body .gb-tiers__head .gb-tiers__sub,
+body .gb-tiers__head p,
+.gb-tiers__trust,
+.gbh-tile p,
+.gbh-pillar p,
+body .gbh-lens__item p,
+body .gbh-lens__card > p,
+body .gbh-deliv__list li,
+.gb-wwd__card p,
+.gbh-note p {
+  font-size: max(14px, 0.875rem) !important;
 }
 
 #header-sticky .logo,
@@ -257,6 +325,16 @@ textarea:focus-visible {
 .offcanvas__book.theme-btn,
 #header-sticky .theme-btn {
   color: var(--gb-navy) !important;
+}
+
+.theme-btn .btn-arrow-right i,
+.gb-btn-primary .btn-arrow-right i,
+.gb-btn-secondary .btn-arrow-right i,
+.gb-btn-secondary--dark .btn-arrow-right i,
+.gbh-cta__btn i,
+.gbh-btn i {
+  font-size: 14px !important;
+  line-height: 1 !important;
 }
 
 .theme-btn:hover,
@@ -634,7 +712,7 @@ body.gbc-page #header-sticky.header-1:not(.sticky) {
   border-radius: var(--gb-radius-sm);
   background: rgba(255, 255, 255, 0.08);
   color: #E2E8F0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -642,7 +720,7 @@ body.gbc-page #header-sticky.header-1:not(.sticky) {
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   padding: 20px 0;
   margin-top: 28px;
-  font-size: 13.5px;
+  font-size: 14px;
   color: #CBD5E1;
 }
 
@@ -1181,5 +1259,149 @@ body.gbc-page #header-sticky.header-1:not(.sticky) {
   .gb-logo-tile {
     height: 82px;
     padding: 10px;
+  }
+}
+
+/* ---------- Task 1: Client Voices & Case Studies (Data-Driven Production Styles) ---------- */
+.gb-voices-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.gb-voice-card {
+  background: var(--gb-white);
+  border: 1px solid var(--gb-border-light);
+  border-top: 3px solid var(--gb-navy);
+  border-radius: var(--gb-radius-lg);
+  padding: 28px 24px;
+  box-shadow: var(--gb-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.gb-voice-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gb-voice-card__industry {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--gb-radius-pill);
+  background: var(--gb-blue-soft);
+  color: var(--gb-navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.gb-voice-card__logo {
+  max-height: 36px;
+  max-width: 110px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.gb-voice-card blockquote {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--gb-text);
+}
+
+.gb-voice-card__author {
+  border-top: 1px solid var(--gb-border-light);
+  padding-top: 14px;
+}
+
+.gb-voice-card__name {
+  margin: 0 0 2px;
+  font-family: var(--gb-font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gb-navy);
+}
+
+.gb-voice-card__meta {
+  margin: 0;
+  font-size: 14px;
+  color: var(--gb-muted);
+}
+
+.gb-cs-prod-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.gb-cs-prod-card {
+  background: var(--gb-white);
+  border: 1px solid var(--gb-border-light);
+  border-radius: var(--gb-radius-lg);
+  padding: 28px 24px;
+  box-shadow: var(--gb-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.gb-cs-prod-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.gb-cs-prod-card__title {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--gb-navy);
+  margin: 0 0 12px;
+}
+
+.gb-cs-prod-card dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gb-cs-prod-card dt {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gb-blue-accent);
+  margin: 0 0 2px;
+}
+
+.gb-cs-prod-card dd {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--gb-text);
+}
+
+.gb-cs-prod-card__quote {
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  background: var(--gb-bg-soft);
+  border-left: 3px solid var(--gb-blue-accent);
+  border-radius: 0 var(--gb-radius-sm) var(--gb-radius-sm) 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--gb-ink);
+}
+
+@media (max-width: 991.98px) {
+  .gb-voices-grid,
+  .gb-cs-prod-grid {
+    grid-template-columns: 1fr;
   }
 }

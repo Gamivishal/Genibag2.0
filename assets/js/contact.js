@@ -129,18 +129,32 @@
         var MESSAGES = {
             name: { valueMissing: "Please enter your name." },
             email2: { valueMissing: "Please enter your email address.", typeMismatch: "Please enter a valid email, e.g. name@company.com." },
+            phone: { valueMissing: "Please enter your phone or WhatsApp number.", customError: "Please enter a valid phone number (7 to 15 digits)." },
+            subject: { valueMissing: "Please enter your company name." },
+            industry: { valueMissing: "Please select your industry." },
+            employee_strength: { valueMissing: "Please select your employee strength." },
             "gbc-consent": { valueMissing: "Please confirm we may contact you about your enquiry." }
         };
-        var checked = Array.prototype.slice.call(form.querySelectorAll(".gbc-field input, #gbc-consent"));
+        var checked = Array.prototype.slice.call(form.querySelectorAll(".gbc-field input[required], .gbc-field select[required], #gbc-consent"));
 
         function wrapOf(input) { return input.closest(".gbc-field, .gbc-consent"); }
         function errorFor(input) {
             var v = input.validity, m = MESSAGES[input.id] || {};
             if (v.valueMissing) return m.valueMissing || "This field is required.";
+            if (v.customError) return m.customError || input.validationMessage;
             if (v.typeMismatch) return m.typeMismatch || "Please check this value.";
             return input.validationMessage || "Please check this value.";
         }
         function validate(input, show) {
+            if (input.id === "phone") {
+                var val = input.value.trim();
+                var digits = val.replace(/\D/g, "");
+                if (val !== "" && (digits.length < 7 || digits.length > 15 || !/^[+\d\s().-]+$/.test(val))) {
+                    input.setCustomValidity(MESSAGES.phone.customError);
+                } else {
+                    input.setCustomValidity("");
+                }
+            }
             var wrap = wrapOf(input);
             var ok = input.checkValidity();
             var filled = input.type === "checkbox" ? input.checked : input.value.trim() !== "";
@@ -154,8 +168,8 @@
             return ok;
         }
         checked.forEach(function (input) {
-            var evt = input.type === "checkbox" ? "change" : "input";
-            input.addEventListener(evt, function () { validate(input, input.type === "checkbox"); });
+            var evt = (input.type === "checkbox" || input.tagName === "SELECT") ? "change" : "input";
+            input.addEventListener(evt, function () { validate(input, input.type === "checkbox" || input.tagName === "SELECT"); });
             input.addEventListener("blur", function () {
                 if (input.type !== "checkbox" && (input.value.trim() !== "" || wrapOf(input).classList.contains("is-invalid"))) validate(input, true);
             });
@@ -182,9 +196,12 @@
         });
 
         // Preselect package or service chip from ?package=... or ?service=... query params
+        var pkgInput = form.querySelector("#selected_package");
         try {
             var params = new URLSearchParams(window.location.search);
-            var target = (params.get("package") || params.get("service") || "").trim().toLowerCase();
+            var rawPkg = (params.get("package") || "").trim();
+            if (pkgInput && rawPkg) pkgInput.value = rawPkg;
+            var target = (rawPkg || params.get("service") || "").trim().toLowerCase();
             if (target) {
                 chips.forEach(function (chip) {
                     var label = chip.textContent.trim().toLowerCase();
@@ -257,12 +274,31 @@
 
             if (msgBox) { msgBox.textContent = ""; msgBox.className = "form-message gbc-form__msg"; }
 
-            var FALLBACK = "We could not send your enquiry. Please try again or email info@geniebag.com.";
+            var FALLBACK = "We could not send your enquiry right now. Please try again or reach us directly on WhatsApp or email.";
+            var WA_URL = "https://wa.me/919825022616?text=Hi%20Geniebag%2C%20I%27d%20like%20to%20book%20a%20Free%20HR%20Readiness%20Call.";
             function showError(text) {
                 setLoading(false);
                 if (!msgBox) return;
                 msgBox.className = "form-message gbc-form__msg error";
-                msgBox.textContent = text || FALLBACK;
+                msgBox.textContent = "";
+                var p = document.createElement("span");
+                p.textContent = (text || FALLBACK) + " ";
+                msgBox.appendChild(p);
+                var actions = document.createElement("span");
+                actions.className = "gbc-form__fallback-links";
+                var wa = document.createElement("a");
+                wa.href = WA_URL;
+                wa.target = "_blank";
+                wa.rel = "noopener noreferrer";
+                wa.textContent = "Message us on WhatsApp (+91 98250 22616)";
+                var sep = document.createTextNode(" or email ");
+                var em = document.createElement("a");
+                em.href = "mailto:info@geniebag.com";
+                em.textContent = "info@geniebag.com";
+                actions.appendChild(wa);
+                actions.appendChild(sep);
+                actions.appendChild(em);
+                msgBox.appendChild(actions);
             }
 
             var endpoint = form.getAttribute("action");
