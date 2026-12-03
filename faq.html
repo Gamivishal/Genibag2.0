@@ -267,67 +267,69 @@
         <div id="smooth-wrapper">
             <div id="smooth-content">
 
-                <!-- Breadcrumb Section Start -->
-                <section class="breadcrumb-wrapper faq-hero bg-cover fix gb-u-38">
-                    <div class="gb-u-39"></div>
-                    <div class="container gb-u-40">
-                        <div class="page-heading text-center gb-u-41">
-                            <span class="sub-title gb-u-42">Clear Expectations</span>
-                            <h1 class="gb-u-43">Frequently Asked Questions</h1>
-                            <ul class="breadcrumb-items justify-content-center gb-u-44">
-                                <li><a class="gb-u-45" href="/">Home</a></li>
-                                <li class="gb-u-46">/</li>
-                                <li class="gb-u-30">FAQ</li>
-                            </ul>
+                <!-- FAQ Hero (with search) -->
+                <section class="gbf-hero">
+                    <div class="container">
+                        <nav class="gbf-hero__crumb" aria-label="Breadcrumb">
+                            <a href="/">Home</a>
+                            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                            <span aria-current="page">FAQ</span>
+                        </nav>
+                        <span class="gbf-hero__eyebrow">Clear expectations</span>
+                        <h1 class="gbf-hero__title">Frequently Asked Questions</h1>
+                        <p class="gbf-hero__sub">Straight answers about our HR audits, timelines, pricing and how we handle your data.</p>
+                        <div class="gbf-search" role="search">
+                            <i class="fa-solid fa-magnifying-glass gbf-search__icon" aria-hidden="true"></i>
+                            <label for="gbf-search-input" class="visually-hidden">Search frequently asked questions</label>
+                            <input type="search" id="gbf-search-input" class="gbf-search__input" placeholder="Search e.g. pricing, timeline, NDA" autocomplete="off" enterkeyhint="search">
+                            <button type="button" class="gbf-search__clear" aria-label="Clear search" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
                         </div>
+                        <ul class="gbf-hero__facts" aria-label="Quick facts">
+                            <li><i class="fa-solid fa-lock" aria-hidden="true"></i> NDA-governed reviews</li>
+                            <li><i class="fa-solid fa-phone" aria-hidden="true"></i> Free 30-min readiness call</li>
+                            <li><i class="fa-solid fa-file-invoice" aria-hidden="true"></i> Custom quote by headcount</li>
+                        </ul>
                     </div>
                 </section>
 
-                <!-- Faq Section Start -->
-                <section class="faq-section section-padding fix tp-panel-pin-area2">
+                <!-- FAQ Body -->
+                <section class="gbf-body" id="faq">
                     <div class="container">
-                        <div class="row g-4 justify-content-between align-items-start">
-                            <div class="col-xl-5 col-lg-5">
-                                <div class="faq-left-content tp-panel-pin2">
-                                    <div class="section-title mb-3">
-                                        <span class="sub-title sub-title tz-sub-tilte tz-sub-anim tx-subTitle">A Good Partnership</span>
-                                        <h2 class="split-title">Clear Expectations. Practical Answers.</h2>
-                                    </div>
-                                    <p class="faq-text wow fadeInUp gb-u-47" data-wow-delay=".2s">
-                                        A strong HR compliance audit works best when both sides know the boundaries, sampling methods, and deliverables from day one.
-                                    </p>
-                                    
-                                    <!-- FAQ Corporate Image Card -->
-                                    <div class="faq-image-card mt-4 wow fadeInUp gb-u-48" data-wow-delay=".3s">
-                                        <img class="gb-u-49" src="assets/img/inner/faq-consultation.webp" alt="Geniebag HR Compliance Consultation" width="1000" height="747" decoding="async">
-                                        <div class="gb-u-50">
-                                            <span class="gb-u-51">Confidential & Evidence-Based</span>
-                                            <h6 class="gb-u-52">Practical HR Governance For Your Workplace</h6>
-                                        </div>
-                                    </div>
-
-                                    <div class="faq-bottom-area wow fadeInUp mt-4 gb-u-53" data-wow-delay=".4s">
-                                        <div class="icon gb-u-54">
-                                            <i class="fa-solid fa-comments gb-u-55"></i>
-                                        </div>
-                                        <div class="content">
-                                            <span class="gb-u-56">Have a question about your workforce?</span>
-                                            <a class="gb-u-57" href="contact">Speak to an HR Auditor <i class="fa-solid fa-arrow-right ms-1 gb-u-58"></i></a>
-                                        </div>
+                        <div class="gbf-layout">
+                            <!-- Sidebar: topics + contact -->
+                            <aside class="gbf-side" aria-label="FAQ topics and help">
+                                <div class="gbf-topics">
+                                    <span class="gbf-topics__label" id="gbf-topics-label">Browse by topic</span>
+                                    <div class="gb-faq-tabs gbf-topics__list" role="tablist" aria-labelledby="gbf-topics-label">
+                                        <button type="button" class="gb-faq-tab" role="tab" aria-selected="true" data-cat="All"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>All questions</span><em class="gbf-count"></em></button>
+                                        <button type="button" class="gb-faq-tab" role="tab" aria-selected="false" data-cat="About Our Services"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>About our services</span><em class="gbf-count"></em></button>
+                                        <button type="button" class="gb-faq-tab" role="tab" aria-selected="false" data-cat="Process and Timeline"><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Process &amp; timeline</span><em class="gbf-count"></em></button>
+                                        <button type="button" class="gb-faq-tab" role="tab" aria-selected="false" data-cat="Pricing and Engagement"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i><span>Pricing &amp; engagement</span><em class="gbf-count"></em></button>
+                                        <button type="button" class="gb-faq-tab" role="tab" aria-selected="false" data-cat="Confidentiality and Data"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Confidentiality &amp; data</span><em class="gbf-count"></em></button>
+                                        <button type="button" class="gb-faq-tab" role="tab" aria-selected="false" data-cat="Compliance Basics"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span>Compliance basics</span><em class="gbf-count"></em></button>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col-xl-7 col-lg-7">
-                                <div class="ps-xl-3">
-                                    <div class="gb-faq-tabs" role="tablist" aria-label="FAQ Categories">
-                                        <button type="button" class="gb-faq-tab" role="tab" aria-selected="true" data-cat="All">All</button>
-                                        <button type="button" class="gb-faq-tab" role="tab" aria-selected="false" data-cat="About Our Services">About Our Services</button>
-                                        <button type="button" class="gb-faq-tab" role="tab" aria-selected="false" data-cat="Process and Timeline">Process and Timeline</button>
-                                        <button type="button" class="gb-faq-tab" role="tab" aria-selected="false" data-cat="Pricing and Engagement">Pricing and Engagement</button>
-                                        <button type="button" class="gb-faq-tab" role="tab" aria-selected="false" data-cat="Confidentiality and Data">Confidentiality and Data</button>
-                                        <button type="button" class="gb-faq-tab" role="tab" aria-selected="false" data-cat="Compliance Basics">Compliance Basics</button>
+
+                                <div class="gbf-help gbf-help--side">
+                                    <div class="gbf-help__media">
+                                        <img src="assets/img/inner/faq-consultation.webp" alt="Geniebag HR advisor in a consultation" width="1000" height="747" loading="lazy" decoding="async">
                                     </div>
-                                    <div class="gb-faq-list" id="gb-faq-list">
+                                    <div class="gbf-help__body">
+                                        <h2 class="gbf-help__title">Still have a question?</h2>
+                                        <p>Talk to an HR auditor about your workforce, scope or compliance priorities.</p>
+                                        <a href="contact#contact-form" class="gbf-help__btn">Book a free call <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                        <a href="mailto:info@geniebag.com" class="gbf-help__link"><i class="fa-solid fa-envelope" aria-hidden="true"></i> info@geniebag.com</a>
+                                    </div>
+                                </div>
+                            </aside>
+
+                            <!-- Questions -->
+                            <div class="gbf-main">
+                                <div class="gbf-main__head">
+                                    <h2 class="gbf-main__title">Clear expectations. Practical answers.</h2>
+                                    <p class="gbf-status" id="gbf-status" role="status" aria-live="polite"></p>
+                                </div>
+                                <div class="gb-faq-list" id="gb-faq-list">
                                         <article class="gb-faq-item" data-cat="About Our Services">
                                             <h3>
                                                 <button type="button" class="gb-faq-trigger" id="faq-q-0" aria-expanded="true" aria-controls="faq-a-0">
@@ -472,23 +474,24 @@
                                                 <p style="margin:0;">Geniebag Solutions provides HR compliance, audit, and governance advisory—our reviews support compliance readiness and do not constitute formal legal counsel or statutory representation. Where formal legal defence or litigation advice is required, we collaborate alongside your legal advisors.</p>
                                             </div>
                                         </article>
+                                </div>
+
+                                <div class="gbf-empty" id="gbf-empty" hidden>
+                                    <span class="gbf-empty__icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+                                    <h3>No matching questions</h3>
+                                    <p>Try a different word, or ask our HR team directly &mdash; we&rsquo;re happy to help.</p>
+                                    <button type="button" class="gbf-empty__reset">Show all questions</button>
+                                </div>
+
+                                <!-- Mobile: contact card after the answers -->
+                                <div class="gbf-help gbf-help--inline">
+                                    <div class="gbf-help__body">
+                                        <h2 class="gbf-help__title">Still have a question?</h2>
+                                        <p>Talk to an HR auditor about your workforce, scope or compliance priorities.</p>
+                                        <a href="contact#contact-form" class="gbf-help__btn">Book a free call <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                                        <a href="mailto:info@geniebag.com" class="gbf-help__link"><i class="fa-solid fa-envelope" aria-hidden="true"></i> info@geniebag.com</a>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-
-                        <!-- Still have a question? CTA Band -->
-                        <div class="gb-faq-still">
-                            <div>
-                                <h3>Still have a question?</h3>
-                                <p>Speak directly with our HR advisory team about your workforce, scope, or compliance priorities.</p>
-                            </div>
-                            <div class="d-flex flex-wrap gap-3">
-                                <a href="contact#contact-form" class="theme-btn">
-                                    <span class="btn-title">Book a Call</span>
-                                    <span class="btn-arrow-right"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                                </a>
-                                
                             </div>
                         </div>
                     </div>
@@ -610,39 +613,230 @@
     <a href="https://wa.me/919825022616?text=Hi%20Geniebag%2C%20I%27d%20like%20to%20discuss%20an%20HR%20compliance%20review." target="_blank" rel="noopener noreferrer" class="gb-whatsapp-float" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
 <!-- GB:SHARED:WHATSAPP:END -->
         <script>
+        /* FAQ: topic filter + live search (with highlight) + accordion + deep links */
         (function () {
             var tabs = Array.prototype.slice.call(document.querySelectorAll(".gb-faq-tab"));
             var items = Array.prototype.slice.call(document.querySelectorAll(".gb-faq-item"));
-            var triggers = Array.prototype.slice.call(document.querySelectorAll(".gb-faq-trigger"));
+            var input = document.getElementById("gbf-search-input");
+            var clearBtn = document.querySelector(".gbf-search__clear");
+            var status = document.getElementById("gbf-status");
+            var empty = document.getElementById("gbf-empty");
+            var resetBtn = document.querySelector(".gbf-empty__reset");
+            var activeCat = "All";
+            var query = "";
 
-            function toggleItem(btn) {
-                var expanded = btn.getAttribute("aria-expanded") === "true";
-                var panelId = btn.getAttribute("aria-controls");
-                var panel = panelId ? document.getElementById(panelId) : null;
-                btn.setAttribute("aria-expanded", expanded ? "false" : "true");
-                if (panel) panel.hidden = expanded;
+            // Keep each item's original text nodes so highlights can be undone cleanly
+            items.forEach(function (item) {
+                item._q = item.querySelector(".gb-faq-trigger > span:first-child");
+                item._a = item.querySelector(".gb-faq-panel p");
+                item._qText = item._q ? item._q.textContent : "";
+                item._aText = item._a ? item._a.textContent : "";
+                item._hay = (item._qText + " " + item._aText + " " + item.getAttribute("data-cat")).toLowerCase();
+            });
+
+            // Topic counts
+            tabs.forEach(function (tab) {
+                var cat = tab.getAttribute("data-cat");
+                var n = items.filter(function (i) { return cat === "All" || i.getAttribute("data-cat") === cat; }).length;
+                var c = tab.querySelector(".gbf-count");
+                if (c) c.textContent = n;
+            });
+
+            function setOpen(item, open) {
+                var btn = item.querySelector(".gb-faq-trigger");
+                var panel = document.getElementById(btn.getAttribute("aria-controls"));
+                btn.setAttribute("aria-expanded", open ? "true" : "false");
+                if (panel) panel.hidden = !open;
+                item.classList.toggle("is-open", open);
+                refreshPins();
             }
 
-            triggers.forEach(function (btn) {
-                btn.addEventListener("click", function () { toggleItem(btn); });
-                btn.addEventListener("keydown", function (e) {
-                    if (e.key === " " || e.key === "Enter") {
-                        e.preventDefault();
-                        toggleItem(btn);
+            /* The site runs GSAP ScrollSmoother (content is transformed), so CSS
+               position:sticky can't work. Pin the sidebar (desktop) / topic bar
+               (≤991px) with ScrollTrigger instead, ending exactly at the bottom of
+               the FAQ layout so it never slides over the next section. */
+            var pins = [];
+            var refreshTimer;
+            function refreshPins() {
+                if (!window.ScrollTrigger) return;
+                clearTimeout(refreshTimer);
+                refreshTimer = setTimeout(function () { window.ScrollTrigger.refresh(); }, 60);
+            }
+            function headerOffset() {
+                var h = document.getElementById("header-sticky");
+                return h ? h.getBoundingClientRect().height : 80;
+            }
+            function initPins() {
+                if (!window.gsap || !window.ScrollTrigger) return;
+                var side = document.querySelector(".gbf-side");
+                var layout = document.querySelector(".gbf-layout");
+                if (!side || !layout) return;
+                var mm = window.gsap.matchMedia();
+                mm.add("(min-width: 992px)", function () {
+                    var st = window.ScrollTrigger.create({
+                        trigger: side,
+                        pin: side,
+                        pinSpacing: false,
+                        start: function () { return "top " + (headerOffset() + 24) + "px"; },
+                        end: function () { return "+=" + Math.max(0, layout.offsetHeight - side.offsetHeight); },
+                        invalidateOnRefresh: true
+                    });
+                    return function () { st.kill(); };
+                });
+                mm.add("(max-width: 991.98px)", function () {
+                    var bar = document.querySelector(".gbf-side");
+                    var st = window.ScrollTrigger.create({
+                        trigger: bar,
+                        pin: bar,
+                        pinSpacing: false,
+                        start: function () { return "top " + headerOffset() + "px"; },
+                        end: function () { return "+=" + Math.max(0, layout.offsetHeight - bar.offsetHeight); },
+                        invalidateOnRefresh: true,
+                        toggleClass: { targets: bar, className: "is-pinned" }
+                    });
+                    return function () { st.kill(); };
+                });
+                pins.push(mm);
+            }
+
+            function scrollToItem(item) {
+                var bar = document.querySelector(".gbf-side");
+                var narrow = window.matchMedia("(max-width: 991.98px)").matches;
+                var offset = headerOffset() + (narrow && bar ? bar.offsetHeight : 0) + 12;
+                if (window.smoother && window.smoother.scrollTo) {
+                    window.smoother.scrollTo(item, true, "top " + offset + "px");
+                } else {
+                    var y = item.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: y, behavior: "smooth" });
+                }
+            }
+
+            function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+            function paint(el, text, re) {
+                if (!el) return;
+                if (!re) { el.textContent = text; return; }
+                el.textContent = "";
+                var last = 0;
+                text.replace(re, function (m, off) {
+                    el.appendChild(document.createTextNode(text.slice(last, off)));
+                    var mark = document.createElement("mark");
+                    mark.textContent = m;
+                    el.appendChild(mark);
+                    last = off + m.length;
+                    return m;
+                });
+                el.appendChild(document.createTextNode(text.slice(last)));
+            }
+
+            function apply() {
+                var words = query.toLowerCase().split(/\s+/).filter(Boolean);
+                var re = words.length ? new RegExp("(" + words.map(escapeRe).join("|") + ")", "gi") : null;
+                var shown = 0;
+                items.forEach(function (item) {
+                    var inCat = activeCat === "All" || item.getAttribute("data-cat") === activeCat;
+                    var hit = words.every(function (w) { return item._hay.indexOf(w) !== -1; });
+                    var visible = inCat && hit;
+                    item.hidden = !visible;
+                    paint(item._q, item._qText, visible ? re : null);
+                    paint(item._a, item._aText, visible ? re : null);
+                    if (visible) {
+                        shown++;
+                        // while searching, expand matches so the answer is visible;
+                        // remember which ones search opened so clearing restores them
+                        if (words.length && !item.classList.contains("is-open")) {
+                            item._openedBySearch = true;
+                            setOpen(item, true);
+                        }
                     }
+                    if (!words.length && item._openedBySearch) {
+                        item._openedBySearch = false;
+                        setOpen(item, false);
+                    }
+                });
+                refreshPins();
+                empty.hidden = shown !== 0;
+                if (words.length) {
+                    status.textContent = shown + (shown === 1 ? " result" : " results") + " for “" + query.trim() + "”";
+                } else {
+                    status.textContent = shown + (shown === 1 ? " question" : " questions") + (activeCat === "All" ? "" : " in " + activeCat.toLowerCase());
+                }
+                if (clearBtn) clearBtn.hidden = !query;
+            }
+
+            items.forEach(function (item) {
+                var btn = item.querySelector(".gb-faq-trigger");
+                item.classList.toggle("is-open", btn.getAttribute("aria-expanded") === "true");
+                btn.addEventListener("click", function () {
+                    var open = btn.getAttribute("aria-expanded") !== "true";
+                    item._openedBySearch = false; // user choice wins over search
+                    setOpen(item, open);
+                    if (open && history.replaceState) history.replaceState(null, "", "#" + btn.id);
                 });
             });
 
             tabs.forEach(function (tab) {
                 tab.addEventListener("click", function () {
-                    var cat = tab.getAttribute("data-cat");
+                    activeCat = tab.getAttribute("data-cat");
                     tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
-                    items.forEach(function (item) {
-                        var match = cat === "All" || item.getAttribute("data-cat") === cat;
-                        item.hidden = !match;
-                    });
+                    if (tab.scrollIntoView && window.matchMedia("(max-width: 991px)").matches) {
+                        tab.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+                    }
+                    apply();
                 });
             });
+
+            // Arrow keys move between topics
+            var tablist = document.querySelector(".gbf-topics__list");
+            if (tablist) tablist.addEventListener("keydown", function (e) {
+                var i = tabs.indexOf(document.activeElement);
+                if (i < 0) return;
+                var next = null;
+                if (e.key === "ArrowRight" || e.key === "ArrowDown") next = tabs[(i + 1) % tabs.length];
+                if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = tabs[(i - 1 + tabs.length) % tabs.length];
+                if (next) { e.preventDefault(); next.focus(); next.click(); }
+            });
+
+            var t;
+            if (input) input.addEventListener("input", function () {
+                clearTimeout(t);
+                t = setTimeout(function () { query = input.value; apply(); }, 120);
+            });
+            if (input) input.addEventListener("keydown", function (e) {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    var first = items.filter(function (i) { return !i.hidden; })[0];
+                    if (first) { input.blur(); scrollToItem(first); }
+                }
+            });
+            function resetAll() {
+                if (input) input.value = "";
+                query = "";
+                activeCat = "All";
+                tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-cat") === "All" ? "true" : "false"); });
+                apply();
+            }
+            if (clearBtn) clearBtn.addEventListener("click", function () { resetAll(); input.focus(); });
+            if (resetBtn) resetBtn.addEventListener("click", resetAll);
+
+            // Deep link: /faq#faq-q-3 opens and scrolls to that question
+            function openFromHash() {
+                var id = (location.hash || "").slice(1);
+                var btn = id ? document.getElementById(id) : null;
+                if (!btn || !btn.classList.contains("gb-faq-trigger")) return;
+                var item = btn.closest(".gb-faq-item");
+                setOpen(item, true);
+                // main.js scrolls to (#hash - 80px) 400ms after load; run after it so
+                // the question clears the header *and* the sticky topic bar
+                setTimeout(function () { scrollToItem(item); }, 700);
+            }
+            window.addEventListener("hashchange", openFromHash);
+
+            apply();
+            // GSAP + ScrollSmoother are created by core.min.js on document-ready;
+            // wait for full load before pinning and handling a #faq-q-N deep link.
+            if (document.readyState === "complete") { initPins(); openFromHash(); }
+            else window.addEventListener("load", function () { initPins(); openFromHash(); });
         })();
         </script>
 </body>
