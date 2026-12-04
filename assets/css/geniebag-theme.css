@@ -1,35 +1,59 @@
 /* ==========================================================================
-   Geniebag Solutions — Global Design System (geniebag-theme.css)
+   Geniebag HR & Outsourcing Solutions — Global Design System
    Loaded AFTER assets/css/main.css on every page.
-   Do NOT edit main.css; extend and normalise tokens/components here.
+   Colours and fonts follow the website guide, Part B (PDF section 15):
+   deep navy #14263D, burnt orange #B84D16, slate #46566A, soft grey #F4F6F8,
+   white; Manrope headings, Inter body text. Roughly 70% white/grey,
+   25% navy, 5% orange. Never put orange TEXT on navy (2.99:1 fails AA).
    ========================================================================== */
 
+/* Self-hosted variable fonts (assets/fonts, SIL Open Font License) */
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope-latin-var.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  /* Brand Palette */
-  --gb-navy: #0B2A5B;
-  --gb-navy-dark: #071D42;
-  --gb-blue-accent: #1D4ED8;
-  --gb-blue-soft: #EFF6FF;
-  --gb-orange: #E8772E;       /* Used ONLY for primary CTAs */
-  --gb-orange-hover: #F08A48; /* Lighter warm orange for 5.64:1 hover contrast with #0B2A5B */
+  /* Brand palette (PDF) */
+  --gb-navy: #14263D;          /* Headers, hero backgrounds, footer, headings */
+  --gb-navy-dark: #0E1C2E;     /* Hover / pressed navy */
+  --gb-orange: #B84D16;        /* Primary buttons, emphasis, links (5.11:1 on white) */
+  --gb-orange-hover: #9C3F10;  /* Darker on hover */
+  --gb-orange-tint: #F2C3A6;   /* Small accents ON navy only (light enough for contrast) */
+  --gb-link: var(--gb-orange);
+  --gb-blue-accent: var(--gb-link); /* Legacy name: links, active states, eyebrows */
+  --gb-blue-soft: #F4F6F8;          /* Legacy name: icon tiles, soft fills */
 
-  /* Neutral Greys */
+  /* Neutrals */
   --gb-white: #FFFFFF;
-  --gb-bg-soft: #F8FAFC;
-  --gb-bg-muted: #F1F5F9;
-  --gb-border: #CBD5E1;
-  --gb-border-light: #E2E8F0;
-  --gb-muted: #475569;        /* WCAG AA on white (>= 7:1) */
-  --gb-text: #334155;
-  --gb-ink: #0F172A;
+  --gb-bg-soft: #F4F6F8;       /* Alternating sections and cards */
+  --gb-bg-muted: #EDF0F3;
+  --gb-border: #D3D9E0;
+  --gb-border-light: #E3E7EC;
+  --gb-muted: #46566A;
+  --gb-text: #46566A;          /* Slate: body text (7.5:1 on white) */
+  --gb-ink: #14263D;
 
-  /* Map existing template tokens to Geniebag Design System */
+  /* Map existing template tokens to the design system */
   --theme: var(--gb-orange);
+  --theme-hover: var(--gb-orange-hover);
   --header: var(--gb-navy);
+  --text: var(--gb-text);
+  --bg-3: var(--gb-navy);
 
-  /* Typography */
-  --gb-font-heading: "Mona Sans", system-ui, -apple-system, sans-serif;
-  --gb-font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  /* Typography (PDF: Manrope 600-700 headings, Inter 400-500 body, Arial fallback) */
+  --gb-font-heading: "Manrope", Arial, sans-serif;
+  --gb-font-body: "Inter", Arial, sans-serif;
   --gb-text-xs: 0.75rem;      /* 12px */
   --gb-text-sm: 0.875rem;     /* 14px */
   --gb-text-base: 1rem;       /* 16px */
@@ -54,9 +78,9 @@
   --gb-radius-md: 12px;
   --gb-radius-lg: 18px;
   --gb-radius-pill: 999px;
-  --gb-shadow-sm: 0 4px 14px rgba(11, 42, 91, 0.06);
-  --gb-shadow-md: 0 12px 32px rgba(11, 42, 91, 0.10);
-  --gb-shadow-lg: 0 22px 48px rgba(11, 42, 91, 0.16);
+  --gb-shadow-sm: 0 4px 14px rgba(20, 38, 61, 0.06);
+  --gb-shadow-md: 0 12px 32px rgba(20, 38, 61, 0.10);
+  --gb-shadow-lg: 0 22px 48px rgba(20, 38, 61, 0.16);
 }
 
 /* ---------- Typography Consistency ---------- */
@@ -274,7 +298,7 @@ textarea:focus-visible {
 }
 
 /* ---------- Three Standardised Button Styles ---------- */
-/* 1. Primary CTA: Warm Orange (#E8772E) with Deep Navy (#0B2A5B) text = 4.75:1 WCAG AA */
+/* 1. Primary CTA: Warm Orange (#B84D16) with Deep Navy (#14263D) text = 4.75:1 WCAG AA */
 .theme-btn,
 .gb-btn-primary,
 .gbh-cta__btn--light,
@@ -362,7 +386,7 @@ textarea:focus-visible {
   border-color: var(--gb-orange-hover) !important;
   color: var(--gb-navy) !important;
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(11, 42, 91, 0.2);
+  box-shadow: 0 8px 20px rgba(20, 38, 61, 0.2);
 }
 
 .theme-btn:disabled,
@@ -374,7 +398,7 @@ textarea:focus-visible {
   color: var(--gb-navy) !important;
 }
 
-/* 2a. Secondary Button (Light Backgrounds): Deep Navy (#0B2A5B) outline */
+/* 2a. Secondary Button (Light Backgrounds): Deep Navy (#14263D) outline */
 .gb-btn-secondary,
 .theme-btn.gb-btn-secondary {
   display: inline-flex !important;
@@ -534,7 +558,7 @@ textarea:focus-visible {
 .gbc-field select:focus,
 .gbc-field textarea:focus {
   border-color: var(--gb-blue-accent);
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+  box-shadow: 0 0 0 3px rgba(20, 38, 61, 0.14);
   outline: none;
 }
 
@@ -581,7 +605,7 @@ textarea:focus-visible {
 
 #header-sticky.header-1.sticky .main-menu ul li a:hover,
 #header-sticky.header-1.sticky .main-menu ul li a:focus-visible {
-  color: #93C5FD !important;
+  color: #D3D9E0 !important;
 }
 
 #header-sticky.header-1.sticky .sidebar__toggle span {
@@ -594,7 +618,7 @@ textarea:focus-visible {
 
 body.gbc-page #header-sticky.header-1:not(.sticky) {
   background: var(--gb-white) !important;
-  border-bottom: 1px solid rgba(11, 42, 91, 0.08) !important;
+  border-bottom: 1px solid rgba(20, 38, 61, 0.08) !important;
 }
 
 /* Light-on-dark logo slot (strictly one logo visible at a time) */
@@ -827,7 +851,7 @@ body.gbc-page #header-sticky.header-1:not(.sticky) {
   place-items: center;
   font-size: 25px;
   text-decoration: none;
-  box-shadow: 0 8px 24px rgba(11, 42, 91, 0.24);
+  box-shadow: 0 8px 24px rgba(20, 38, 61, 0.24);
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
@@ -1102,7 +1126,7 @@ body.gbc-page #header-sticky.header-1:not(.sticky) {
 }
 
 .gb-global-map-frame {
-  background: #F8FAFC;
+  background: #F4F6F8;
   border-radius: var(--gb-radius-md);
   padding: 10px;
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -1128,7 +1152,7 @@ body.gbc-page #header-sticky.header-1:not(.sticky) {
   padding: 5px 12px;
   border-radius: var(--gb-radius-pill);
   background: rgba(255, 255, 255, 0.12);
-  color: #F8FAFC;
+  color: #F4F6F8;
   font-size: 13px;
   font-weight: 600;
 }
@@ -1548,8 +1572,8 @@ body.gbc-page #header-sticky.header-1:not(.sticky) {
 }
 .offcanvas__close button:hover,
 .offcanvas__close button:active {
-  background: #E8772E;
-  border-color: #E8772E;
+  background: #B84D16;
+  border-color: #B84D16;
 }
 .offcanvas__wrapper .offcanvas__close:hover {
   transform: none;
@@ -1558,7 +1582,7 @@ body.gbc-page #header-sticky.header-1:not(.sticky) {
   outline: none;
 }
 .offcanvas__close button:focus-visible {
-  outline: 2px solid #E8772E;
+  outline: 2px solid #B84D16;
   outline-offset: 3px;
 }
 
@@ -1786,7 +1810,7 @@ body .gb-u-51 {
   }
   /* rail fill (scroll-linked) */
   body .gb-method__grid::after {
-    background: linear-gradient(180deg, #FF7048 0%, #FFA86B 100%);
+    background: linear-gradient(180deg, #B84D16 0%, #FFA86B 100%);
     box-shadow: 0 0 10px rgba(255, 112, 72, 0.5);
     transform-origin: top;
     transform: scaleY(var(--gbm-progress));
@@ -1848,7 +1872,7 @@ body .gb-u-51 {
   }
   body .gb-method-card.is-active::before {
     color: #fff;
-    background: linear-gradient(135deg, #FF7048 0%, #E85B2F 100%);
+    background: linear-gradient(135deg, #B84D16 0%, #E85B2F 100%);
     border-color: transparent;
     box-shadow: 0 0 0 4px rgba(255, 112, 72, 0.18);
   }
@@ -1961,7 +1985,7 @@ body .gb-u-51 {
     background: #FFFFFF;
     border: 1px solid var(--gbh-border, #E3E8F0);
     border-radius: 20px;
-    box-shadow: 0 12px 32px rgba(17, 27, 52, 0.08);
+    box-shadow: 0 12px 32px rgba(20, 38, 61, 0.08);
   }
   body .gbh-exam__grid > div {
     flex: none !important;
@@ -2122,7 +2146,7 @@ body .gb-u-51 {
     font-size: 14.5px !important;
   }
   body .gbh-register td:nth-child(2) { grid-area: why; }
-  body .gbh-register td:nth-child(3) { grid-area: act; color: #E1E9F5; }
+  body .gbh-register td:nth-child(3) { grid-area: act; color: #E3E7EC; }
   body .gbh-register td:nth-child(4) { grid-area: pri; align-self: start; }
   body .gbh-register td:nth-child(2)::before,
   body .gbh-register td:nth-child(3)::before {
@@ -2258,7 +2282,7 @@ body .gb-u-51 {
     width: calc((100% - 8px) / 3);
     border-radius: 12px;
     background: #FFFFFF;
-    box-shadow: 0 4px 12px rgba(17, 27, 52, 0.1);
+    box-shadow: 0 4px 12px rgba(20, 38, 61, 0.1);
     transform: translateX(calc(var(--gb-tier-i) * 100%));
     transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
@@ -2276,7 +2300,7 @@ body .gb-u-51 {
     background: transparent;
     border-radius: 12px;
     font-family: inherit;
-    color: #64748B;
+    color: #5A6A7E;
     cursor: pointer;
     transition: color 0.25s ease;
   }
@@ -2290,7 +2314,7 @@ body .gb-u-51 {
   }
   .gb-tier-switch__btn small i {
     font-size: 9px;
-    color: #E8772E;
+    color: #B84D16;
   }
   .gb-tier-switch__btn span {
     font-size: 14px;
@@ -2302,10 +2326,10 @@ body .gb-u-51 {
     color: #111A3A;
   }
   .gb-tier-switch__btn[aria-selected="true"] small {
-    color: #1D4ED8;
+    color: #14263D;
   }
   .gb-tier-switch__btn:focus-visible {
-    outline: 2px solid #1D4ED8;
+    outline: 2px solid #14263D;
     outline-offset: 2px;
   }
 
@@ -2354,12 +2378,12 @@ body .gb-u-51 {
   /* key facts as a divided list */
   body .gb-tier-teaser__chips {
     gap: 0 !important;
-    border-top: 1px solid #E8EDF5;
+    border-top: 1px solid #E3E7EC;
   }
   body .gb-tier-teaser__chips li {
     padding-top: 11px !important;
     padding-bottom: 11px !important;
-    border-bottom: 1px solid #E8EDF5;
+    border-bottom: 1px solid #E3E7EC;
   }
   body .gb-tier-teaser__chips li:last-child {
     border-bottom: 0;
@@ -2515,4 +2539,267 @@ body .gb-u-51 {
 @keyframes gbRevealFade {
   from { opacity: 0; }
   to   { opacity: 1; }
+}
+
+
+/* ==========================================================================
+   PART B DESIGN SYSTEM (Docs/Part_B_Design_Plan.md)
+   Final word on buttons, links, focus, type, spacing, hero and CTA band.
+   Kept at the end of this file so it wins over the older template rules.
+   ========================================================================== */
+
+/* ---------- B2: layout ---------- */
+:root {
+  --gb-radius-lg: 12px;     /* PDF: 8-12px corner radii */
+  --gb-radius-btn: 8px;
+  --gb-section-y: 88px;     /* PDF: 72-96px desktop */
+}
+@media (max-width: 991px) { :root { --gb-section-y: 64px; } }
+@media (max-width: 767px) { :root { --gb-section-y: 48px; } } /* PDF: 40-56px mobile */
+@media (min-width: 1280px) {
+  .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl { max-width: 1240px; } /* PDF: 1200-1280px */
+}
+.gb-sec { padding: var(--gb-section-y) 0; }
+
+/* ---------- B1: typography ---------- */
+body { font-family: var(--gb-font-body); font-size: 16px; line-height: 1.6; color: var(--gb-text); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--gb-font-heading); color: var(--gb-navy); font-weight: 700; letter-spacing: -0.01em; }
+/* Sentence case: no all-caps labels (PDF: avoid excessive all-caps) */
+.gb-section-head__eyebrow, .gbh-cta__kicker, .gbc-eyebrow, .gbc-why__eyebrow, .gbc-card__label,
+.gp-eyebrow, .gp-hero__kicker, .gb-footer__heading, .sub-info, .info-title, .follow-title {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* ---------- B3: buttons ---------- */
+.theme-btn, .gb-btn-primary, .gb-btn-secondary, .gb-btn-secondary--dark, .gbh-cta__btn,
+.offcanvas__book.theme-btn, #header-sticky .theme-btn, .gbc-submit, .theme-btn.gbc-submit {
+  border-radius: var(--gb-radius-btn) !important;
+  min-height: 48px !important;
+  font-family: var(--gb-font-body) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+/* Primary: burnt orange, white text */
+.theme-btn:not(.gb-btn-secondary):not(.gb-btn-secondary--dark), .gb-btn-primary, .gbh-cta__btn--light,
+.offcanvas__book.theme-btn, #header-sticky .theme-btn {
+  background-color: var(--gb-orange) !important;
+  border: 1.5px solid var(--gb-orange) !important;
+  color: var(--gb-white) !important;
+}
+.theme-btn:not(.gb-btn-secondary):not(.gb-btn-secondary--dark) *, .gb-btn-primary *, .gbh-cta__btn--light *,
+.gbh-cta__btn--light i, .offcanvas__book.theme-btn *, #header-sticky .theme-btn * {
+  color: var(--gb-white) !important;
+}
+.theme-btn:not(.gb-btn-secondary):not(.gb-btn-secondary--dark):hover,
+.theme-btn:not(.gb-btn-secondary):not(.gb-btn-secondary--dark):focus-visible,
+.gb-btn-primary:hover, .gbh-cta__btn--light:hover, .gbh-cta__btn--light:focus-visible,
+.offcanvas__book.theme-btn:hover, #header-sticky .theme-btn:hover {
+  background-color: var(--gb-orange-hover) !important;
+  border-color: var(--gb-orange-hover) !important;
+  color: var(--gb-white) !important;
+}
+/* Secondary on white: navy outline */
+.gb-btn-secondary, .theme-btn.gb-btn-secondary {
+  background: transparent !important;
+  border: 1.5px solid var(--gb-navy) !important;
+  color: var(--gb-navy) !important;
+}
+.gb-btn-secondary:hover, .gb-btn-secondary:focus-visible { background: var(--gb-navy) !important; }
+/* Secondary on navy: white outline */
+.gb-btn-secondary--dark, .theme-btn.gb-btn-secondary--dark, .gbh-cta__btn--ghost {
+  background: transparent !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+  color: var(--gb-white) !important;
+}
+.gb-btn-secondary--dark:hover, .gb-btn-secondary--dark:focus-visible,
+.gbh-cta__btn--ghost:hover, .gbh-cta__btn--ghost:focus-visible {
+  background: var(--gb-white) !important;
+  color: var(--gb-navy) !important;
+}
+.gbh-cta__btn--ghost:hover *, .gbh-cta__btn--ghost:focus-visible * { color: var(--gb-navy) !important; }
+
+/* ---------- B3: links and focus ---------- */
+.gb-link-btn, .gp-card__link, .gp-prose a, .gp-contact-line a, .gbc-next__alt a { color: var(--gb-link) !important; }
+.gb-link-btn:hover, .gp-prose a:hover, .gp-contact-line a:hover { color: var(--gb-orange-hover) !important; text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--gb-orange) !important;
+  outline-offset: 2px !important;
+}
+/* On navy surfaces the focus ring is white (orange on navy is only 2.99:1) */
+.gp-hero :focus-visible, .gp-banner :focus-visible, .gbh-cta :focus-visible, .gb-footer :focus-visible,
+#header-sticky.sticky :focus-visible, .offcanvas__info :focus-visible, .gbc-hero :focus-visible, .gbc-why :focus-visible {
+  outline-color: var(--gb-white) !important;
+}
+
+/* ---------- B3: header ---------- */
+#header-sticky .main-menu ul li a { font-weight: 500; }
+#header-sticky .main-menu ul li.active > a { color: var(--gb-navy); border-bottom-color: var(--gb-orange); }
+#header-sticky .main-menu ul li a:hover, #header-sticky .main-menu ul li a:focus-visible { color: var(--gb-orange); }
+#header-sticky.header-1.sticky { box-shadow: 0 6px 18px rgba(20, 38, 61, 0.18); }
+#header-sticky.header-1.sticky .main-menu ul li.active > a { border-bottom-color: var(--gb-orange-tint) !important; }
+#header-sticky.header-1.sticky .main-menu ul li a:hover { color: var(--gb-orange-tint) !important; }
+
+/* ---------- B3: closing CTA band (navy, flat, no decorative rings) ---------- */
+.gbh-cta { background: var(--gb-white) !important; padding: 0 0 var(--gb-section-y) !important; }
+.gbh-cta__card {
+  background: var(--gb-navy) !important;
+  border-radius: var(--gb-radius-md) !important;
+  box-shadow: none !important;
+}
+.gbh-cta__ring { display: none !important; }
+.gbh-cta__kicker { color: var(--gb-orange-tint) !important; font-weight: 600 !important; font-size: 15px !important; }
+.gbh-cta__title { font-family: var(--gb-font-heading) !important; font-weight: 700 !important; letter-spacing: -0.01em !important; }
+
+/* ---------- B6: contact page hero without stock photo ---------- */
+.gbc-hero { background: var(--gb-navy) !important; }
+.gbc-hero__media, .gbc-hero__img { display: none !important; }
+
+/* Body copy weight: PDF Inter 400-500; paragraphs at 400, UI labels at 500-600 */
+p, li { font-weight: 400; }
+
+/* Moved from pages-v3.css so every page (contact, FAQ, 404) gets the compact 8-item header */
+/* ---------- Header: 8 nav items (PDF section 18) + Services dropdown ---------- */
+@media (min-width: 992px) {
+  #header-sticky .header-main .main-menu ul li { margin-inline-end: 2px; }
+  #header-sticky .header-main .main-menu ul li a { padding: 8px 9px; font-size: 15px; white-space: nowrap; }
+  #header-sticky .header-main .header-right { gap: 18px; }
+}
+/* Header breakpoints (PDF section 17: sticky header, Services dropdown, clear "Request a Consultation" CTA)
+   < 992px      logo + menu button; the CTA lives in the fixed phone bar at the bottom
+   992-1199px   logo + "Request a Consultation" + menu button (8 items do not fit beside the CTA)
+   >= 1200px    logo + full 8-item menu with Services dropdown + "Request a Consultation" */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .header-1 .header__hamburger { display: block !important; }
+  #header-sticky .header-main .mean__menu-wrapper { display: none !important; }
+  #header-sticky .header-main .header-right > .theme-btn.header-bg { display: inline-flex !important; padding: 0 20px !important; font-size: 15px !important; }
+}
+@media (min-width: 1200px) and (max-width: 1279px) {
+  #header-sticky .header-main .header-right { gap: 12px; }
+  #header-sticky .header-main .main-menu ul li a { padding: 8px 6px; font-size: 14px; }
+  #header-sticky .header-main .header-right > .theme-btn.header-bg { display: inline-flex !important; padding: 0 16px !important; font-size: 14px !important; }
+}
+@media (min-width: 1200px) {
+  #header-sticky .header-main .header-right > .theme-btn.header-bg { display: inline-flex !important; }
+}
+.header-main .main-menu ul li.has-dropdown > a i { font-size: 10px; margin-left: 5px; }
+.header-main .main-menu ul li .submenu { min-width: 310px; border-top-color: var(--gb-orange) !important; border-radius: var(--gb-radius-sm); }
+#header-sticky.header-1 .main-menu ul li .submenu li { display: block; margin: 0; }
+#header-sticky.header-1 .main-menu ul li .submenu li a {
+  display: flex;
+  width: 100%;
+  padding: 9px 22px !important;
+  font-size: 15px;
+  border-bottom: 0;
+  color: var(--gb-navy) !important;
+}
+#header-sticky.header-1 .main-menu ul li .submenu li a:hover,
+#header-sticky.header-1 .main-menu ul li .submenu li a:focus-visible { color: var(--gb-orange) !important; background: var(--gb-bg-soft); }
+/* Keyboard users: open the dropdown when focus is inside it. */
+.header-main .main-menu ul li.has-dropdown:focus-within > .submenu { opacity: 1; visibility: visible; transform: scaleY(1); }
+
+
+/* Closing CTA band: no dot texture (PDF: avoid busy backgrounds) */
+.gbh-cta__card::before, .gbh-cta__card::after { display: none !important; }
+/* "Featured" tag on HR Compliance & Audit in the Services dropdown */
+.gb-nav-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--gb-orange);
+  color: var(--gb-white) !important;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+.mean-container .gb-nav-badge { background: var(--gb-orange-tint); color: var(--gb-navy) !important; }
+
+/* ---------- Part B audit fixes (measured against PDF sections 15-17) ---------- */
+/* Outline buttons: 8px corners too (beat the older .theme-btn.gb-btn-secondary pill rule) */
+.theme-btn.gb-btn-secondary, .theme-btn.gb-btn-secondary--dark, .gbh-cta__btn--ghost { border-radius: var(--gb-radius-btn) !important; }
+/* Inter tops out at 600 for bold labels (PDF body/UI 400-500) */
+strong, b, .gb-skip-link { font-weight: 600; }
+/* Hidden mobile menu panel must not catch keyboard focus */
+.offcanvas__info:not(.info-open) { visibility: hidden; transition: transform 0.45s ease-in-out, opacity 0.45s ease-in-out, visibility 0s linear 0.45s; }
+.offcanvas__info.info-open { visibility: visible; transition: transform 0.45s ease-in-out, opacity 0.45s ease-in-out, visibility 0s; }
+
+/* ---------- Phones: fixed call & enquiry bar, mobile first (PDF: keep call and enquiry actions easy to reach) ---------- */
+.gb-mobile-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 998;
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--gb-white);
+  border-top: 1px solid var(--gb-border-light);
+  box-shadow: 0 -4px 14px rgba(20, 38, 61, 0.08);
+}
+.gb-mobile-bar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 12px;
+  border-radius: var(--gb-radius-btn);
+  font-family: var(--gb-font-body);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.gb-mobile-bar__btn--call { flex: 0 0 auto; border: 1.5px solid var(--gb-navy); color: var(--gb-navy) !important; background: var(--gb-white); }
+.gb-mobile-bar__btn--primary { flex: 1 1 auto; min-width: 0; background: var(--gb-orange); color: var(--gb-white) !important; border: 1.5px solid var(--gb-orange); }
+.gb-mobile-bar__btn--primary:hover, .gb-mobile-bar__btn--primary:focus-visible { background: var(--gb-orange-hover); }
+/* Smallest phones (< 375px, e.g. 320px): the Call button shows only its icon; the word stays for screen readers */
+.gb-mobile-bar__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body { padding-bottom: 72px; }
+.gb-whatsapp-float { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+.back-to-top { bottom: calc(146px + env(safe-area-inset-bottom, 0px)) !important; }
+@media (min-width: 375px) {
+  .gb-mobile-bar { gap: 10px; padding-left: 16px; padding-right: 16px; }
+  .gb-mobile-bar__btn { padding: 0 16px; }
+  .gb-mobile-bar__label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+}
+/* Desktop (>= 992px): the header carries the CTA, so no bottom bar */
+@media (min-width: 992px) {
+  .gb-mobile-bar { display: none; }
+  body { padding-bottom: 0; }
+  .gb-whatsapp-float { bottom: 88px !important; }
+  .back-to-top { bottom: 28px !important; }
+}
+/* Back-to-top: flat navy, no gradient (PDF: avoid heavy gradients) */
+.back-to-top { background: var(--gb-navy) !important; border-color: rgba(255, 255, 255, 0.3) !important; }
+
+/* ---------- Colour balance: closing CTA band is the orange accent block ---------- */
+/* PDF: orange is a supporting accent, not a full-page background. White text on #B84D16 = 5.11:1. */
+.gbh-cta__card { background: var(--gb-orange) !important; padding: 44px 52px !important; }
+.gbh-cta__kicker, .gbh-cta__title, .gbh-cta__text { color: var(--gb-white) !important; }
+/* Inside the orange band the primary button inverts: white with navy text (15:1) */
+.gbh-cta__card .gbh-cta__btn--light { background: var(--gb-white) !important; border-color: var(--gb-white) !important; color: var(--gb-navy) !important; }
+.gbh-cta__card .gbh-cta__btn--light *, .gbh-cta__card .gbh-cta__btn--light i { color: var(--gb-navy) !important; }
+.gbh-cta__card .gbh-cta__btn--light:hover, .gbh-cta__card .gbh-cta__btn--light:focus-visible { background: #F4F6F8 !important; border-color: #F4F6F8 !important; }
+.gbh-cta__card .gbh-cta__btn--ghost:hover, .gbh-cta__card .gbh-cta__btn--ghost:focus-visible { background: var(--gb-white) !important; color: var(--gb-orange) !important; }
+.gbh-cta__card .gbh-cta__btn--ghost:hover *, .gbh-cta__card .gbh-cta__btn--ghost:focus-visible * { color: var(--gb-orange) !important; }
+.gbh-cta__card :focus-visible { outline-color: var(--gb-white) !important; }
+@media (max-width: 991px) { .gbh-cta__card { padding: 36px 28px !important; } }
+/* Footer a little more compact */
+.gb-footer__links { line-height: 1.9; }
+/* Colour balance: more compact closing band and footer (short pages were navy/orange heavy) */
+.gbh-cta__card { padding: 34px 44px !important; }
+.gbh-cta__title { font-size: clamp(1.75rem, 2.4vw, 2.125rem) !important; margin-bottom: 8px !important; }
+.gb-footer .container.py-5 { padding-top: 40px !important; padding-bottom: 32px !important; }
+.gb-footer .widget-head { margin-bottom: 12px !important; }
+.gb-footer__bottom { padding-top: 18px !important; margin-top: 20px !important; }
+/* Footer links: 44px tap targets on touch screens, 32px rows with a mouse (WCAG 2.5.8 minimum is 24px) */
+@media (hover: hover) and (pointer: fine) {
+  .gb-footer__links a { min-height: 32px !important; padding-top: 3px; padding-bottom: 3px; }
+  .gb-footer__links { line-height: 1.6; }
 }

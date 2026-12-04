@@ -50,18 +50,18 @@
   --body: #fff;
   --black: #000;
   --white: #fff;
-  --theme: #EF6939;
-  --theme-hover: #CF4B23;
-  --header: #111B34;
-  --text: #526075;
-  --text-2: #66758C;
-  --border: #E1E9F5;
-  --bg: #F0F4FA;
-  --bg-2: #F8FAFF;
-  --bg-3: #111B34;
+  --theme: #B84D16;
+  --theme-hover: #9C3F10;
+  --header: #14263D;
+  --text: #46566A;
+  --text-2: #46566A;
+  --border: #E3E7EC;
+  --bg: #F4F6F8;
+  --bg-2: #F4F6F8;
+  --bg-3: #14263D;
   --accent-teal: #0D9787;
   --bg-warm: #FFEFE4;
-  --box-shadow: 0px 1px 14px 0px rgba(17, 27, 52, 0.08);
+  --box-shadow: 0px 1px 14px 0px rgba(20, 38, 61, 0.08);
 }
 
 .theme-btn {
@@ -157,7 +157,7 @@
   font-size: 16px;
   color: var(--white);
   font-weight: 600;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 .theme-btn.bg-white-style {
   background-color: var(--white);
@@ -183,7 +183,7 @@ html {
 }
 
 body {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 16px;
   font-weight: 500;
   line-height: 28px;
@@ -240,7 +240,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   margin: 0px;
   padding: 0;
   color: var(--header);
@@ -486,7 +486,7 @@ span {
   stroke: rgba(29, 139, 138, 0.25);
 }
 .about-feature-box-style-1 .single-circle-bar .circle-progress .progress {
-  stroke: #EF6939;
+  stroke: #B84D16;
   stroke-dasharray: 339.292;
   stroke-dashoffset: 339.292;
   transition: stroke-dashoffset 1.5s ease;
@@ -852,7 +852,7 @@ span {
   font-size: 18px;
   font-weight: 600;
   margin-bottom: 10px;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   display: inline-block;
 }
 .about-right-content-style-3 .about-sm-thumb {
@@ -994,7 +994,7 @@ span {
 .about-right-content-style-4 .about-feature .box-title {
   font-size: 16px;
   font-weight: 700;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 .about-right-content-style-4 .about-feature .progress-value {
   margin-bottom: 10px;
@@ -1027,7 +1027,7 @@ span {
   font-size: 16px;
   font-weight: 700;
   color: var(--header);
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 
 .about-content-style-5 {
@@ -1060,7 +1060,7 @@ span {
 .about-content-style-5 .about-feature .box-title {
   font-size: 16px;
   font-weight: 700;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 .about-content-style-5 .about-feature .progress-value {
   margin-bottom: 10px;
@@ -1093,7 +1093,7 @@ span {
   font-size: 16px;
   font-weight: 700;
   color: var(--header);
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 .about-content-style-5 .about-btn-area {
   display: flex;
@@ -1570,7 +1570,7 @@ span {
   font-size: 24px;
   font-weight: 600;
   color: var(--header);
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 .about-left-thumb-style-8 .about-left-content p {
   font-size: 18px;
@@ -1776,7 +1776,7 @@ span {
 .about-content-items-10 .about-icon-area .content .title {
   font-size: 18px;
   font-weight: 800;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   text-transform: capitalize;
 }
 .about-content-items-10 .about-icon-area .content p {
@@ -1821,7 +1821,7 @@ span {
   line-height: 1;
   font-size: 18px;
   font-weight: 500;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   position: absolute;
   bottom: -40px;
   right: -40px;
@@ -1872,7 +1872,7 @@ span {
 .about-content-items-11 .about-feature .box-title {
   font-size: 18px;
   font-weight: 500;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   color: var(--text);
 }
 .about-content-items-11 .about-feature .progress-value {
@@ -1906,7 +1906,7 @@ span {
   font-size: 16px;
   font-weight: 700;
   color: var(--header);
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 .about-content-items-11 .about-bar-area {
   display: flex;
@@ -1945,7 +1945,7 @@ span {
   stroke: rgba(29, 139, 138, 0.25);
 }
 .about-content-items-11 .about-bar-area .about-single-circle-bar .circle-progress .progress {
-  stroke: #EF6939;
+  stroke: #B84D16;
   stroke-dasharray: 339.292;
   stroke-dashoffset: 339.292;
   transition: stroke-dashoffset 1.5s ease;
@@ -2080,7 +2080,7 @@ span {
   font-size: 18px;
   font-weight: 600;
   margin-bottom: 10px;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   display: inline-block;
 }
 @media (max-width: 1199px) {
@@ -3088,7 +3088,7 @@ span {
 .cta-wrapper-3 .cta-icon-area .cta-first-items .content p {
   font-size: 20px;
   font-weight: 500;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 .cta-wrapper-3 .cta-icon-area .cta-first-items .content p a {
   color: var(--white);
@@ -3104,7 +3104,7 @@ span {
 .cta-wrapper-3 .cta-icon-area .cta-first-items .content .mail-text {
   font-size: 20px;
   font-weight: 500;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   margin-top: 5px;
   display: inline-block;
   color: var(--white);
@@ -3211,7 +3211,7 @@ span {
 .faq-left-content .faq-bottom-area .content p {
   font-size: 24px;
   font-weight: 500;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 @media (max-width: 1199px) {
   .faq-left-content .faq-bottom-area .content p {
@@ -3232,7 +3232,7 @@ span {
 .faq-left-content .faq-bottom-area .content .mail-text {
   font-size: 24px;
   font-weight: 500;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   margin-top: 10px;
   color: var(--white);
   display: inline-block;
@@ -3272,7 +3272,7 @@ span {
   font-size: 18px;
   color: var(--header);
   font-weight: 500;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   cursor: pointer;
   transition: all 500ms ease;
   display: flex;
@@ -3415,7 +3415,7 @@ span {
 .choose-us-left-content .choose-feature .box-title {
   font-size: 16px;
   font-weight: 700;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 .choose-us-left-content .choose-feature .progress-value {
   margin-bottom: 10px;
@@ -3448,7 +3448,7 @@ span {
   font-size: 16px;
   font-weight: 700;
   color: var(--header);
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 .choose-us-left-content .theme-btn {
   margin-top: 30px;
@@ -3506,7 +3506,7 @@ span {
   transition: all 0.4s ease-in-out;
   font-weight: 700;
   font-size: 16px;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   text-decoration: underline;
 }
 .choose-us-right-thumb .choose-skill-content .link-btn i {
@@ -3860,7 +3860,7 @@ span {
   letter-spacing: -0.05em;
   animation-duration: 1500ms;
   -webkit-animation-duration: 1500ms;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 @media (max-width: 1399px) {
   .letter-img-items .letter-image {
@@ -4080,7 +4080,7 @@ span {
   stroke: rgba(29, 139, 138, 0.25);
 }
 .single-circle-bar .circle-progress .progress {
-  stroke: #EF6939;
+  stroke: #B84D16;
   stroke-dasharray: 339.292;
   stroke-dashoffset: 339.292;
   transition: stroke-dashoffset 1.5s ease;
@@ -4281,11 +4281,11 @@ span {
   margin-bottom: 24px;
 }
 .work-process-box-items-style-3 span {
-  background: linear-gradient(180deg, #EF6939 0%, #FFFFFF 74.71%);
+  background: linear-gradient(180deg, #B84D16 0%, #FFFFFF 74.71%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   font-weight: 600;
   font-size: 120px;
   line-height: 88%;
@@ -4326,7 +4326,7 @@ span {
   left: 96%;
   transition: all 0.4s ease-in-out;
   z-index: 1;
-  border: 7px solid #F8FAFF;
+  border: 7px solid #F4F6F8;
 }
 @media (max-width: 575px) {
   .work-process-box-items-style-3 .circle-icon {
@@ -4564,7 +4564,7 @@ span {
 .choose-us-right-content-style-3 .choose-feature .box-title {
   font-size: 16px;
   font-weight: 700;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 .choose-us-right-content-style-3 .choose-feature .progress-value {
   margin-bottom: 10px;
@@ -4597,7 +4597,7 @@ span {
   font-size: 16px;
   font-weight: 700;
   color: var(--header);
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 .choose-us-right-content-style-3 .theme-btn {
   margin-top: 50px;
@@ -4843,7 +4843,7 @@ span {
   stroke: rgba(29, 139, 138, 0.25);
 }
 .circle-bar-wrapper-4 .circle-bar-area .single-circle-bar-4 .circle-progress .progress {
-  stroke: #EF6939;
+  stroke: #B84D16;
   stroke-dasharray: 339.292;
   stroke-dashoffset: 339.292;
   transition: stroke-dashoffset 1.5s ease;
@@ -4869,7 +4869,7 @@ span {
 .circle-bar-wrapper-4 .circle-bar-area .single-circle-bar-4 .content p {
   font-size: 22px;
   font-weight: 500;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   color: var(--header);
 }
 @media (max-width: 1199px) {
@@ -5034,7 +5034,7 @@ span {
   display: inline-block;
   transition: all 0.4s ease-in-out;
   z-index: 1;
-  border: 7px solid #F8FAFF;
+  border: 7px solid #F4F6F8;
   font-size: 22px;
   font-weight: 600;
   color: var(--theme);
@@ -5690,7 +5690,7 @@ span {
 }
 
 .footer-section-3 {
-  background-color: #F8FAFF;
+  background-color: #F4F6F8;
   position: relative;
   z-index: 1;
 }
@@ -5946,7 +5946,7 @@ span {
   font-size: 16px;
   font-weight: 600;
   color: var(--white);
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   padding: 20px 0;
   text-align: left;
   position: relative;
@@ -5971,7 +5971,7 @@ span {
   z-index: 99999;
   visibility: hidden;
   opacity: 0;
-  color: #16333B;
+  color: #14263D;
   transition: all 0.4s ease-in-out;
   border-top: 4px solid var(--theme);
   box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
@@ -6107,7 +6107,7 @@ span {
   height: 54px;
   line-height: 54px;
   padding: 0 28px;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   font-weight: 600;
 }
 .header-main .main-menu ul li .has-homemenu .homemenu-items .homemenu .homemenu-thumb .demo-button .theme-btn i {
@@ -6156,7 +6156,7 @@ span {
   display: inline-block;
   font-size: 16px;
   font-weight: 600;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   color: var(--header);
   text-transform: capitalize;
 }
@@ -6308,7 +6308,7 @@ span {
   height: 55px;
   line-height: 55px;
   padding: 0px 35px;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   font-weight: 600;
   background-color: transparent;
   border: 1.5px solid var(--white);
@@ -6347,7 +6347,7 @@ span {
   z-index: 99999;
 }
 .header-section-2 .header-top-section {
-  background: #111B34;
+  background: #14263D;
 }
 @media (max-width: 1199px) {
   .header-section-2 .header-top-section {
@@ -6411,7 +6411,7 @@ span {
   color: rgba(255, 255, 255, 0.8);
   font-size: 16px;
   font-weight: 400;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 @media (max-width: 1899px) {
   .header-section-2 .header-top-section .header-top-wrapper .contact-list li .content p {
@@ -6636,7 +6636,7 @@ span {
 }
 
 .header-5 {
-  background-color: #111B34;
+  background-color: #14263D;
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 .header-5 .header-main {
@@ -6722,7 +6722,7 @@ span {
   color: var(--theme) !important;
 }
 .header-6 .header-main .main-menu ul li .submenu {
-  color: #16333B;
+  color: #14263D;
 }
 .header-6 .header-main .main-menu ul li .submenu li a {
   color: var(--header);
@@ -6780,7 +6780,7 @@ span {
   color: var(--theme) !important;
 }
 .header-9 .header-main .main-menu ul li .submenu {
-  color: #16333B;
+  color: #14263D;
 }
 .header-9 .header-main .main-menu ul li .submenu li a {
   color: var(--header);
@@ -6942,7 +6942,7 @@ span {
 .offcanvas__wrapper .off-contact-info .info-title {
   font-size: 24px;
   color: var(--white);
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   font-weight: 700;
 }
 @media (max-width: 575px) {
@@ -6963,7 +6963,7 @@ span {
 }
 .offcanvas__wrapper .off-contact-info .contact-details p {
   color: var(--white);
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   font-size: 17px;
   font-weight: 600;
 }
@@ -6981,7 +6981,7 @@ span {
 .offcanvas__wrapper .social-icon-list .follow-title {
   font-size: 24px;
   color: var(--white);
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   font-weight: 700;
 }
 @media (max-width: 575px) {
@@ -7085,7 +7085,7 @@ span {
   font-size: 18px;
   font-weight: 500;
   color: var(--white);
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 .breadcrumb-wrapper .page-heading .breadcrumb-list li a {
   color: var(--white);
@@ -7106,7 +7106,7 @@ span {
   font-size: 76px;
   font-weight: 600;
   color: var(--white);
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 @media (max-width: 1199px) {
   .breadcrumb-wrapper .page-heading .breadcrumb-title {
@@ -7394,7 +7394,7 @@ span {
   height: 52px;
   line-height: 1;
   border-radius: 50%;
-  background: rgba(17, 27, 52, 0.55);
+  background: rgba(20, 38, 61, 0.55);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1.5px solid rgba(255, 255, 255, 0.25);
@@ -7508,7 +7508,7 @@ span {
     width: 38px;
     height: 38px;
     font-size: 13px;
-    background: rgba(17, 27, 52, 0.75);
+    background: rgba(20, 38, 61, 0.75);
   }
   .hero-1 .hero-arrow--prev,
   .hero-1 .array-prev {
@@ -7641,7 +7641,7 @@ span {
   width: 100%;
   height: 100%;
   content: "";
-  background: linear-gradient(266.83deg, rgba(17, 27, 52, 0.5) 0%, rgba(17, 27, 52, 0.92) 85%);
+  background: linear-gradient(266.83deg, rgba(20, 38, 61, 0.5) 0%, rgba(20, 38, 61, 0.92) 85%);
 }
 .hero-1 .hero-content {
   position: relative;
@@ -7773,7 +7773,7 @@ span {
   letter-spacing: 0.59em;
   font-size: 18px;
   font-weight: 600;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   transform: rotate(-90deg) translateX(-50%);
   display: inline-block;
   top: 21%;
@@ -9620,7 +9620,7 @@ span {
 .hero-10 .hero-content .sub-title {
   font-size: 16px;
   font-weight: 600;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   color: var(--white);
 }
 .hero-10 .hero-content .sub-title img {
@@ -10112,7 +10112,7 @@ span {
   color: transparent;
   -webkit-text-stroke-width: 1px;
   -webkit-text-stroke-color: #FFFFFF;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   transition: all 0.4s ease-in-out;
 }
 @media (max-width: 767px) {
@@ -10199,7 +10199,7 @@ span {
   text-transform: capitalize;
   border-bottom: 1px solid rgba(193, 210, 206, 0.0705882353) !important;
   border: none;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 .mean-container .mean-nav ul li a:hover {
   color: var(--theme);
@@ -11127,7 +11127,7 @@ span {
   position: relative;
 }
 .main-sideber .single-sideber-widget .search-widget form input {
-  background-color: #F8FAFF;
+  background-color: #F4F6F8;
   font-size: 18px;
   font-weight: 400;
   padding: 16px 20px;
@@ -11179,9 +11179,9 @@ span {
   font-weight: 600;
   color: var(--header);
   transition: all 0.4s ease-in-out;
-  background-color: #F8FAFF;
+  background-color: #F4F6F8;
   padding: 22px 25px;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   line-height: 1;
   text-transform: capitalize;
   border-radius: 8px;
@@ -11225,7 +11225,7 @@ span {
   font-weight: 500;
   font-size: 17px;
   line-height: 150%;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 .main-sideber .single-sideber-widget .recent-post-area .recent-items .recent-content h4 a:hover {
   color: var(--theme);
@@ -11241,8 +11241,8 @@ span {
   line-height: 1;
   font-weight: 500;
   font-size: 14px;
-  background: #F8FAFF;
-  font-family: "Mona Sans", sans-serif;
+  background: #F4F6F8;
+  font-family: "Manrope", sans-serif;
   margin-right: 10px;
   margin-bottom: 10px;
   text-transform: capitalize;
@@ -11340,7 +11340,7 @@ span {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #FF7048 0%, #EA580C 100%);
+  background: linear-gradient(135deg, #B84D16 0%, #EA580C 100%);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.22);
   cursor: pointer;
@@ -11374,7 +11374,7 @@ span {
   transform: translateY(0) scale(0.95);
 }
 .back-to-top:focus-visible {
-  outline: 2px solid #FF8A63;
+  outline: 2px solid #B84D16;
   outline-offset: 3px;
 }
 .back-to-top i {
@@ -11405,7 +11405,7 @@ span {
   stroke: rgba(255, 112, 72, 0.22);
 }
 .back-to-top-ring-fill {
-  stroke: #FF7048;
+  stroke: #B84D16;
   stroke-linecap: round;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
@@ -12129,7 +12129,7 @@ span {
   border-radius: 88px;
 }
 .pricing-box-items .pricing-theme-btn i {
-  background-color: #F8FAFF;
+  background-color: #F4F6F8;
   position: absolute;
   top: 4px;
   right: 6px;
@@ -12339,14 +12339,14 @@ span {
   font-size: 16px;
   font-weight: 600;
   color: var(--theme);
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   margin-bottom: 15px;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 .section-title h2 {
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 
 .section-title-area {
@@ -12381,7 +12381,7 @@ span {
 }
 
 .body-bg-1 {
-  background-color: #F8FAFF;
+  background-color: #F4F6F8;
 }
 
 .section-bg {
@@ -12425,7 +12425,7 @@ span {
   transition: all 0.4s ease-in-out;
   font-weight: 700;
   font-size: 16px;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   text-decoration: underline;
 }
 .link-btn i {
@@ -12514,7 +12514,7 @@ span {
   color: transparent;
   -webkit-text-stroke-width: 1px;
   -webkit-text-stroke-color: #FFFFFF;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 .service-box-items .content .title {
   color: var(--white);
@@ -12635,7 +12635,7 @@ span {
 @media (max-width: 1399px) {
   .service-section-2 {
     margin-bottom: 0;
-    background-color: #111B34;
+    background-color: #14263D;
   }
 }
 @media (max-width: 1399px) {
@@ -12774,7 +12774,7 @@ span {
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   padding-top: 20px;
   margin-top: 20px;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 .service-box-items-style-2 .service-content ul {
   display: flex;
@@ -12814,7 +12814,7 @@ span {
   background-color: var(--white);
 }
 .service-box-items-style-2.style-2 .service-thumb .icon {
-  background-color: #111B34;
+  background-color: #14263D;
 }
 .service-box-items-style-2.style-2 .service-content h3 a {
   color: var(--header);
@@ -13048,7 +13048,7 @@ span {
   font-weight: 600;
   color: var(--theme);
   line-height: 1;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 .service-box-4 .content h3 {
   font-size: 44px;
@@ -13515,7 +13515,7 @@ span {
 .service-details-wrapper .service-details-thumb-1 .choose-feature .box-title {
   font-size: 16px;
   font-weight: 700;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 .service-details-wrapper .service-details-thumb-1 .choose-feature .progress-value {
   margin-bottom: 10px;
@@ -13548,11 +13548,11 @@ span {
   font-size: 16px;
   font-weight: 700;
   color: #3C3C3C;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 
 .service-section-inners {
-  background-color: #111B34;
+  background-color: #14263D;
 }
 .service-section-inners .container {
   max-width: 1640px;
@@ -13636,7 +13636,7 @@ span {
   font-weight: 600;
   color: var(--theme);
   line-height: 1;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 .service-wrapper .service-box-6 .content h3 {
   font-size: 28px;
@@ -13778,7 +13778,7 @@ span {
   font-weight: 600;
   color: var(--theme);
   line-height: 1;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 .service-wrapper-7 .service-box-7 .content h3 {
   font-size: 30px;
@@ -14978,7 +14978,7 @@ span {
   font-size: 13px;
   text-transform: uppercase;
   color: #8D8D8D;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 .project-details-wrapper .prev-item .prev-left .content .prev-btn i {
   margin-right: 5px;
@@ -14987,7 +14987,7 @@ span {
   color: #2F2E35;
   font-weight: 600;
   font-size: 18px;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 
 .main-sideber .sideber-thumb-box .project-thumb img {
@@ -15514,7 +15514,7 @@ span {
 .project-box-items-11 .content .number-area span {
   font-size: 18px;
   font-weight: 500;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 @media (max-width: 1199px) {
   .project-box-items-11 .content .number-area span {
@@ -15525,7 +15525,7 @@ span {
   max-width: 390px;
   font-size: 18px;
   font-weight: 500;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 @media (max-width: 1199px) {
   .project-box-items-11 .content .number-area p {
@@ -15611,7 +15611,7 @@ span {
   margin-top: 15px;
 }
 .testimonial-box-items-style-1 .testimonial-content h3 {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 14px;
   font-weight: 500;
   margin-top: 80px;
@@ -15813,7 +15813,7 @@ span {
   font-weight: 600;
   color: var(--header);
   font-size: 18px;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 .testimonial-box-items-style-3 .testimonial-content {
   border-radius: 12px;
@@ -15838,7 +15838,7 @@ span {
   margin-top: 15px;
 }
 .testimonial-box-items-style-3 .testimonial-content h3 {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 14px;
   font-weight: 500;
   margin-top: 80px;
@@ -16233,7 +16233,7 @@ span {
   height: 44px;
   line-height: 44px;
   text-align: center;
-  background: #111B34;
+  background: #14263D;
   border-radius: 4px;
   transition: all 0.4s ease-in-out;
   color: var(--white);
@@ -16512,7 +16512,7 @@ span {
   color: transparent;
   -webkit-text-stroke-width: 1px;
   -webkit-text-stroke-color: #FFFFFF;
-  font-family: "Mona Sans", sans-serif;
+  font-family: "Manrope", sans-serif;
   line-height: 1;
   display: inline-flex;
   align-items: center;
@@ -16599,7 +16599,7 @@ span {
   left: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  background: radial-gradient(circle at center, rgba(17, 27, 52, 0.96) 0%, rgba(12, 25, 44, 0.99) 100%) !important;
+  background: radial-gradient(circle at center, rgba(20, 38, 61, 0.96) 0%, rgba(12, 25, 44, 0.99) 100%) !important;
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
   z-index: 999999999 !important;
@@ -16667,7 +16667,7 @@ span {
   width: 160px;
   height: 160px;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(239, 105, 57, 0.28) 0%, rgba(29, 139, 138, 0.22) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(184, 77, 22, 0.28) 0%, rgba(29, 139, 138, 0.22) 45%, transparent 70%);
   border-radius: 50%;
   z-index: 1;
   filter: blur(18px);
@@ -16687,10 +16687,10 @@ span {
   width: 130px;
   height: 130px;
   border: 3px solid transparent;
-  border-top-color: #EF6939;
-  border-right-color: rgba(239, 105, 57, 0.38);
+  border-top-color: #B84D16;
+  border-right-color: rgba(184, 77, 22, 0.38);
   border-bottom-color: #FC5A34;
-  box-shadow: 0 0 18px rgba(239, 105, 57, 0.45);
+  box-shadow: 0 0 18px rgba(184, 77, 22, 0.45);
   z-index: 2;
   animation: genieRingRotateClockwise 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
@@ -16720,7 +16720,7 @@ span {
 }
 
 .genie-count-number {
-  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 34px;
   font-weight: 800;
   line-height: 1;
@@ -16730,7 +16730,7 @@ span {
 }
 
 .genie-count-symbol {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 15px;
   font-weight: 700;
   line-height: 1;
@@ -16769,7 +16769,7 @@ span {
 }
 
 .genie-loader-brand {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 2.2px;
@@ -16778,7 +16778,7 @@ span {
 }
 
 .genie-loader-tagline {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 12.5px;
   font-weight: 500;
   letter-spacing: 1px;
@@ -16807,7 +16807,7 @@ span {
 }
 
 .genie-loader-status-text {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.6px;
@@ -16868,7 +16868,7 @@ html.genie-is-menu-transition #genie-menu-loader {
   left: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  background: radial-gradient(circle at center, rgba(17, 27, 52, 0.95) 0%, rgba(12, 25, 44, 0.99) 100%) !important;
+  background: radial-gradient(circle at center, rgba(20, 38, 61, 0.95) 0%, rgba(12, 25, 44, 0.99) 100%) !important;
   backdrop-filter: blur(18px) !important;
   -webkit-backdrop-filter: blur(18px) !important;
   z-index: 1000000000 !important;
@@ -16922,7 +16922,7 @@ html.genie-is-menu-transition #genie-menu-loader {
   width: 135px;
   height: 135px;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(239, 105, 57, 0.35) 0%, rgba(29, 139, 138, 0.22) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(184, 77, 22, 0.35) 0%, rgba(29, 139, 138, 0.22) 45%, transparent 70%);
   border-radius: 50%;
   z-index: 1;
   filter: blur(16px);
@@ -16976,7 +16976,7 @@ html.genie-is-menu-transition #genie-menu-loader {
 }
 
 .genie-menu-loader-brand {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -16985,7 +16985,7 @@ html.genie-is-menu-transition #genie-menu-loader {
 }
 
 .genie-menu-loader-tagline {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.8px;
@@ -17156,7 +17156,7 @@ html.genie-is-menu-transition #genie-menu-loader {
   font-family: 'Inter', sans-serif;
   font-size: 14.5px;
   line-height: 1.65;
-  color: #526075;
+  color: #46566A;
   margin: 0;
 }
 
@@ -17461,7 +17461,7 @@ html.genie-is-menu-transition #genie-menu-loader {
 
 /* 20. Global .gbh-cta styles */
 .gbh-wrap { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
-.gbh-cta { position: relative; z-index: 10; background: linear-gradient(180deg, transparent 0%, transparent 50%, #0B2A5B 50%, #0B2A5B 100%); padding: 16px 0 0; }
+.gbh-cta { position: relative; z-index: 10; background: linear-gradient(180deg, transparent 0%, transparent 50%, #14263D 50%, #14263D 100%); padding: 16px 0 0; }
 .gbh-cta__card {
   position: relative; overflow: hidden; border-radius: 28px; padding: 52px 56px;
   background: linear-gradient(120deg, #CC4A22 0%, #F26A3F 55%, #F5A540 120%);
@@ -17488,8 +17488,8 @@ html.genie-is-menu-transition #genie-menu-loader {
   font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap !important;
   transition: transform .35s ease, box-shadow .35s ease, background .35s ease;
 }
-.gbh-cta__btn--light { background: #fff; color: #111B34 !important; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14); }
-.gbh-cta__btn--light i { color: #EF6939; }
+.gbh-cta__btn--light { background: #fff; color: #14263D !important; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14); }
+.gbh-cta__btn--light i { color: #B84D16; }
 .gbh-cta__btn--ghost { color: #fff !important; border: 1.5px solid rgba(255, 255, 255, 0.55); }
 .gbh-cta__btn:hover { transform: translateY(-2px); }
 .gbh-cta__btn--light:hover { box-shadow: 0 16px 30px rgba(0, 0, 0, 0.2); }

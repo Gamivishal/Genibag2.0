@@ -1,19 +1,6 @@
 const fs = require("fs");
 const path = require("path");
 const config = require("./site-config");
-const modeContent = require("./mode-content");
-
-function loadData(relPath, fallback) {
-  try {
-    return require(path.join(__dirname, "..", relPath));
-  } catch (_) {
-    return fallback;
-  }
-}
-
-function isFilled(val) {
-  return typeof val === "string" && val.trim() !== "" && !val.includes("[TO BE PROVIDED BY CLIENT]");
-}
 
 function esc(str) {
   return String(str == null ? "" : str)
@@ -24,40 +11,34 @@ function esc(str) {
     .replace(/'/g, "&#39;");
 }
 
-const rawTestimonials = loadData("data/testimonials.js", []);
-const realTestimonials = Array.isArray(rawTestimonials)
-  ? rawTestimonials.filter((t) => t && isFilled(t.quote) && isFilled(t.name))
-  : [];
-
-const rawCaseStudies = loadData("data/caseStudies.js", []);
-const realCaseStudies = Array.isArray(rawCaseStudies)
-  ? rawCaseStudies.filter(
-      (c) =>
-        c &&
-        isFilled(c.industry) &&
-        isFilled(c.clientChallenge) &&
-        isFilled(c.whatWeDid) &&
-        isFilled(c.measurableOutcome)
-    )
-  : [];
-
-const HAS_REAL_CASE_STUDIES = realCaseStudies.length > 0 || Boolean(config.hasRealCaseStudies);
-const founderData = loadData("data/founder.js", {});
-const pricingData = loadData("data/pricing.js", { SHOW_INDICATIVE_PRICING: false, packages: {} });
-
 const ROOT = path.resolve(__dirname, "..");
-const IS_LAUNCH = config.MODE === "launch";
+
+const content = require("../data/site-content");
+const BRAND = config.brandName;
+const SERVICES = content.services;
 
 const PAGES = [
   { file: "index.html", active: "home" },
-  { file: "about.html", active: "about", ctaTitle: "Talk to the people behind your HR compliance." },
+  { file: "about.html", active: "about" },
   { file: "service.html", active: "service" },
-  { file: "service-details.html", active: "service" },
-  { file: "case-studies.html", active: "case-studies", ctaTitle: "Want results like these? Start with a free HR Readiness Call." },
-  { file: "faq.html", active: "faq" },
+  ...SERVICES.map((s) => ({ file: `${s.slug}.html`, active: "service" })),
+  { file: "industries.html", active: "industries" },
+  { file: "global-presence.html", active: "global-presence" },
+  { file: "clients.html", active: "clients" },
+  { file: "careers.html", active: "careers", ctaTitle: "Looking to hire? Let’s Build Something Better Together." },
   { file: "contact.html", active: "contact" },
+  { file: "privacy-notice.html", active: "" },
   { file: "404.html", active: "" },
 ];
+
+// Retired pages and where they now point (Part A: service-details; Part C decision 2: faq, case-studies)
+const REDIRECTS = [
+  { from: "/service-details", to: "/hr-compliance-audit" },
+  { from: "/faq", to: "/hr-compliance-audit" },
+  { from: "/case-studies", to: "/clients" },
+];
+// Extra pages in the sitemap that are not part of the main navigation
+const EXTRA_SITEMAP_PAGES = [{ slug: "privacy-notice", prio: "0.3" }];
 
 function wrapMarker(name, html) {
   return `<!-- GB:SHARED:${name}:START -->\n${html.trim()}\n<!-- GB:SHARED:${name}:END -->`;
@@ -67,15 +48,19 @@ function getSkipHtml() {
   return `    <a href="#smooth-content" class="gb-skip-link">Skip to main content</a>`;
 }
 
+const WA_TEXT = "Hi%20Geniebag%2C%20I%27d%20like%20to%20discuss%20my%20requirement.";
+const telHref = () => `tel:${config.phone.replace(/[^+\d]/g, "")}`;
+const CONSULT_LABEL = "Request a Consultation";
+
 function getOffcanvasHtml() {
   const phoneLink = config.phone
-    ? `\n                            <a href="tel:${config.phone.replace(/[^+\d]/g, "")}" class="offcanvas__link"><i class="fa-solid fa-phone" aria-hidden="true"></i> ${config.phone}</a>`
+    ? `\n                            <a href="${telHref()}" class="offcanvas__link"><i class="fa-regular fa-phone" aria-hidden="true"></i> ${config.phone}</a>`
     : "";
   const phoneDetail = config.phone
-    ? `\n                            <div class="contact-details">\n                                <span class="sub-info">Phone</span>\n                                <p><a href="tel:${config.phone.replace(/[^+\d]/g, "")}">${config.phone}</a></p>\n                            </div>`
+    ? `\n                            <div class="contact-details">\n                                <span class="sub-info">Phone</span>\n                                <p><a href="${telHref()}">${config.phone}</a></p>\n                            </div>`
     : "";
   const linkedinHtml = config.linkedinUrl
-    ? `\n                            <a href="${config.linkedinUrl}" target="_blank" rel="noopener noreferrer" aria-label="Geniebag Solutions on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>`
+    ? `\n                            <a href="${config.linkedinUrl}" target="_blank" rel="noopener noreferrer" aria-label="Geniebag on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>`
     : "";
 
   return `        <!-- Offcanvas Area Start -->
@@ -86,28 +71,28 @@ function getOffcanvasHtml() {
                         <div class="offcanvas__top d-flex justify-content-between align-items-center">
                             <div class="offcanvas__logo">
                                 <a href="/">
-                                    <img src="${config.logo}" alt="Geniebag Solutions" width="200" height="56">
+                                    <img src="${config.logo}" alt="${esc(BRAND)}" width="200" height="56">
                                 </a>
                             </div>
                             <div class="offcanvas__close">
                                 <button type="button" aria-label="Close navigation menu">
-                                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                    <i class="fa-regular fa-xmark" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </div>
                         <p class="text d-none d-xl-block">
-                            Geniebag Solutions is an HR compliance and governance partner for SMEs and growing organisations across manufacturing, hospitality, engineering, healthcare, IT, and BFSI.
+                            ${esc(content.home.sub)}
                         </p>
                         <div class="offcanvas__cta">
-                            <a href="contact#contact-form" class="theme-btn offcanvas__book">Book a Free HR Readiness Call <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                            <a href="mailto:${config.email}" class="offcanvas__link"><i class="fa-solid fa-envelope" aria-hidden="true"></i> ${config.email}</a>${phoneLink}
+                            <a href="contact#contact-form" class="theme-btn offcanvas__book">${CONSULT_LABEL} <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>
+                            <a href="mailto:${config.email}" class="offcanvas__link"><i class="fa-regular fa-envelope" aria-hidden="true"></i> ${config.email}</a>${phoneLink}
                         </div>
                         <div class="mobile-menu fix"></div>
                         <div class="off-contact-info">
                             <span class="info-title">Contact Info</span>
                             <div class="contact-details">
                                 <span class="sub-info">Head Office</span>
-                                <p>304 Aniket Complex, above Metro Showroom, opp. Jain Derasar, Girish Coldrink Cross Road, C.G. Road, Ahmedabad 380009</p>
+                                <p>${esc(config.address)}</p>
                             </div>
                             <div class="contact-details">
                                 <span class="sub-info">Email</span>
@@ -118,7 +103,7 @@ function getOffcanvasHtml() {
                     <div class="social-icon-list">
                         <span class="follow-title">Connect:</span>
                         <div class="social-icon d-flex align-items-center">
-                            <a href="mailto:${config.email}" aria-label="Email Geniebag Solutions"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>${linkedinHtml}
+                            <a href="mailto:${config.email}" aria-label="Email Geniebag"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>${linkedinHtml}
                         </div>
                     </div>
                 </div>
@@ -128,22 +113,42 @@ function getOffcanvasHtml() {
 }
 
 function getHeaderHtml(activeKey) {
+  // Navigation order from the website guide (PDF section 18).
   const navItems = [
     { key: "home", href: "/", label: "Home" },
     { key: "about", href: "about", label: "About Us" },
-    { key: "service", href: "service", label: "Services" },
-    ...(!IS_LAUNCH || HAS_REAL_CASE_STUDIES
-      ? [{ key: "case-studies", href: "case-studies", label: "Case Studies" }]
-      : []),
-    { key: "faq", href: "faq", label: "FAQ" },
-    { key: "contact", href: "contact", label: "Contact" },
+    {
+      key: "service",
+      href: "service",
+      label: "Services",
+      children: [
+        { href: "service", label: "All Services" },
+        ...SERVICES.map((s) => ({ href: s.slug, label: s.nav, featured: s.featured })),
+      ],
+    },
+    { key: "industries", href: "industries", label: "Industries" },
+    { key: "global-presence", href: "global-presence", label: "Global Presence" },
+    { key: "clients", href: "clients", label: "Our Clients" },
+    { key: "careers", href: "careers", label: "Careers" },
+    { key: "contact", href: "contact", label: "Contact Us" },
   ];
 
   const nav = navItems
-    .map(
-      (item) =>
-        `                                        <li class="${activeKey === item.key ? "active" : ""}">\n                                            <a href="${item.href}">${item.label}</a>\n                                        </li>`
-    )
+    .map((item) => {
+      const cls = [activeKey === item.key ? "active" : "", item.children ? "has-dropdown" : ""].filter(Boolean).join(" ");
+      if (!item.children) {
+        return `                                        <li class="${cls}">\n                                            <a href="${item.href}">${item.label}</a>\n                                        </li>`;
+      }
+      const sub = item.children
+        .map(
+          (ch) =>
+            `                                                <li><a href="${ch.href}">${esc(ch.label)}${
+              ch.featured ? ' <span class="gb-nav-badge">Featured</span>' : ""
+            }</a></li>`
+        )
+        .join("\n");
+      return `                                        <li class="${cls}">\n                                            <a href="${item.href}">${item.label} <i class="fa-regular fa-chevron-down" aria-hidden="true"></i></a>\n                                            <ul class="submenu">\n${sub}\n                                            </ul>\n                                        </li>`;
+    })
     .join("\n");
 
   return `        <!-- Header Section Start -->
@@ -152,8 +157,8 @@ function getHeaderHtml(activeKey) {
                 <div class="mega-menu-wrapper">
                     <div class="header-main">
                         <a href="/" class="logo">
-                            <img src="${config.logo}" alt="Geniebag Solutions" width="200" height="56" class="gb-logo--dark">
-                            <img src="${config.logoLight}" alt="Geniebag Solutions" width="200" height="56" class="gb-logo--light">
+                            <img src="${config.logo}" alt="${esc(BRAND)}" width="200" height="56" class="gb-logo--dark">
+                            <img src="${config.logoLight}" alt="${esc(BRAND)}" width="200" height="56" class="gb-logo--light">
                         </a>
                         <div class="header-right d-flex justify-content-end align-items-center">
                             <div class="mean__menu-wrapper">
@@ -165,7 +170,7 @@ ${nav}
                                     </nav>
                                 </div>
                             </div>
-                            <a href="contact#contact-form" class="theme-btn header-bg">Book a Free HR Readiness Call <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            <a href="contact#contact-form" class="theme-btn header-bg">${CONSULT_LABEL} <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>
                             <div class="header__hamburger my-auto">
                                 <button type="button" class="sidebar__toggle" aria-label="Open navigation menu">
                                     <span></span>
@@ -181,9 +186,11 @@ ${nav}
 }
 
 function getCtaHtml(ctaTitle) {
-  const waBtn = config.whatsappNumber
-    ? `\n                                <a href="https://wa.me/${config.whatsappNumber}?text=Hi%20Geniebag%2C%20I%27d%20like%20to%20discuss%20an%20HR%20compliance%20review." target="_blank" rel="noopener noreferrer" class="gbh-cta__btn gbh-cta__btn--ghost"><i class="fa-brands fa-whatsapp me-1" aria-hidden="true"></i> WhatsApp Us</a>`
-    : `\n                                <a href="service#tiers" class="gbh-cta__btn gbh-cta__btn--ghost">View Engagement Packages</a>`;
+  const second = config.whatsappNumber
+    ? `\n                                <a href="https://wa.me/${config.whatsappNumber}?text=${WA_TEXT}" target="_blank" rel="noopener noreferrer" class="gbh-cta__btn gbh-cta__btn--ghost"><i class="fa-brands fa-whatsapp me-1" aria-hidden="true"></i> WhatsApp Us</a>`
+    : config.phone
+    ? `\n                                <a href="${telHref()}" class="gbh-cta__btn gbh-cta__btn--ghost"><i class="fa-regular fa-phone me-1" aria-hidden="true"></i> ${config.phone}</a>`
+    : "";
 
   return `                <!-- Closing Call to Action Banner -->
                 <section class="gbh-cta">
@@ -192,12 +199,12 @@ function getCtaHtml(ctaTitle) {
                             <span class="gbh-cta__ring gbh-cta__ring--1" aria-hidden="true"></span>
                             <span class="gbh-cta__ring gbh-cta__ring--2" aria-hidden="true"></span>
                             <div class="gbh-cta__copy">
-                                <span class="gbh-cta__kicker">HR Readiness Assessment</span>
-                                <h2 class="gbh-cta__title">${ctaTitle || "Not sure where your HR gaps are?"}</h2>
-                                <p class="gbh-cta__text">Start with a free 30-minute HR Readiness Call.</p>
+                                <span class="gbh-cta__kicker">Contact Us</span>
+                                <h2 class="gbh-cta__title">${esc(ctaTitle || "Let’s Build Something Better Together.")}</h2>
+                                <p class="gbh-cta__text">Connect with us to discuss a customised solution.</p>
                             </div>
                             <div class="gbh-cta__actions">
-                                <a href="contact#contact-form" class="gbh-cta__btn gbh-cta__btn--light">Book a Free HR Readiness Call <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>${waBtn}
+                                <a href="contact#contact-form" class="gbh-cta__btn gbh-cta__btn--light">${CONSULT_LABEL} <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>${second}
                             </div>
                         </div>
                     </div>
@@ -205,242 +212,107 @@ function getCtaHtml(ctaTitle) {
 }
 
 function getFooterHtml() {
-  const caseStudiesLi =
-    !IS_LAUNCH || HAS_REAL_CASE_STUDIES ? `\n                                        <li><a href="case-studies">Case Studies</a></li>` : "";
   const hrEmailRow = config.hrEmail
-    ? `\n                                    <p class="gb-footer__contact-row">\n                                        <a href="mailto:${config.hrEmail}" class="gb-footer__link"><i class="fa-solid fa-envelope me-2" aria-hidden="true"></i>${config.hrEmail}</a>\n                                    </p>`
+    ? `\n                                    <p class="gb-footer__contact-row">\n                                        <a href="mailto:${config.hrEmail}" class="gb-footer__link"><i class="fa-regular fa-envelope me-2" aria-hidden="true"></i>${config.hrEmail}</a>\n                                    </p>`
     : "";
   const phoneRow = config.phone
-    ? `\n                                    <p class="gb-footer__contact-row gb-mb-3">\n                                        <a href="tel:${config.phone.replace(/[^+\d]/g, "")}" class="gb-footer__link"><i class="fa-solid fa-phone me-2" aria-hidden="true"></i>${config.phone}</a>\n                                    </p>`
+    ? `\n                                    <p class="gb-footer__contact-row gb-mb-3">\n                                        <a href="${telHref()}" class="gb-footer__link"><i class="fa-regular fa-phone me-2" aria-hidden="true"></i>${config.phone}</a>\n                                    </p>`
     : "";
   const linkedinHtml = config.linkedinUrl
-    ? `\n                                        <a href="${config.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="gb-footer__social" aria-label="Geniebag Solutions on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>`
+    ? `\n                                        <a href="${config.linkedinUrl}" target="_blank" rel="noopener noreferrer" class="gb-footer__social" aria-label="Geniebag on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>`
     : "";
+  const serviceLinks = SERVICES.map(
+    (s) => `                                        <li><a href="${s.slug}">${esc(s.nav)}</a></li>`
+  ).join("\n");
 
   return `                <!-- Footer Section Start -->
                 <footer class="footer-section gb-footer fix">
                     <div class="container py-5">
                         <div class="row justify-content-between g-4">
-                            <div class="col-xl-4 col-lg-4 col-md-6">
+                            <div class="col-xl-3 col-lg-6 col-md-6">
                                 <div class="footer-widget-items">
                                     <div class="widget-head mb-3">
                                         <a href="/">
-                                            <img src="${config.logo}" alt="Geniebag Solutions" width="240" height="60" loading="lazy" class="gb-footer__logo">
+                                            <img src="${config.logo}" alt="${esc(BRAND)}" width="240" height="60" loading="lazy" class="gb-footer__logo">
                                         </a>
                                     </div>
                                     <p class="gb-footer__desc">
-                                        HR compliance and governance partner for SMEs and growing organisations across manufacturing, hospitality, engineering, healthcare, IT, and BFSI.
+                                        ${esc(content.home.sub)}
                                     </p>
+                                    <p class="gb-footer__desc"><strong class="gb-text-white">${esc(content.brand.tagline)}</strong></p>
                                     <div class="d-flex align-items-center gap-3">
-                                        <a href="mailto:${config.email}" class="gb-footer__social" aria-label="Email Geniebag Solutions"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>${linkedinHtml}
+                                        <a href="mailto:${config.email}" class="gb-footer__social" aria-label="Email Geniebag"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>${linkedinHtml}
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-xl-2 col-lg-2 col-md-6">
+                            <div class="col-xl-3 col-lg-6 col-md-6">
                                 <div class="footer-widget-items">
-                                    <h4 class="gb-footer__heading">Quick Links</h4>
+                                    <h2 class="gb-footer__heading">Services</h2>
                                     <ul class="gb-footer__links">
-                                        <li><a href="/">Home</a></li>
+${serviceLinks}
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-6 col-md-6">
+                                <div class="footer-widget-items">
+                                    <h2 class="gb-footer__heading">Company</h2>
+                                    <ul class="gb-footer__links">
                                         <li><a href="about">About Us</a></li>
-                                        <li><a href="service">Services</a></li>${caseStudiesLi}
-                                        <li><a href="faq">FAQ</a></li>
-                                        <li><a href="contact">Contact</a></li>
+                                        <li><a href="industries">Industries</a></li>
+                                        <li><a href="global-presence">Global Presence</a></li>
+                                        <li><a href="clients">Our Clients</a></li>
+                                        <li><a href="careers">Careers</a></li>
+                                        <li><a href="contact">Contact Us</a></li>
                                     </ul>
                                 </div>
                             </div>
-                            <div class="col-xl-3 col-lg-3 col-md-6">
+                            <div class="col-xl-4 col-lg-6 col-md-6">
                                 <div class="footer-widget-items">
-                                    <h4 class="gb-footer__heading">Engagement Packages</h4>
-                                    <ul class="gb-footer__links">
-                                        <li><a href="service#tiers">HR Health Check</a></li>
-                                        <li><a href="service#tiers">Comprehensive HR Audit</a></li>
-                                        <li><a href="service#tiers">HR Governance &amp; Implementation Support</a></li>
-                                        <li><a href="service-details">Audit &amp; Advisory Suite</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="col-xl-3 col-lg-3 col-md-6">
-                                <div class="footer-widget-items">
-                                    <h4 class="gb-footer__heading">Office &amp; Consultation</h4>
+                                    <h2 class="gb-footer__heading">Contact Us</h2>
                                     <p class="gb-footer__desc gb-mb-2">
-                                        304 Aniket Complex, above Metro Showroom, opp. Jain Derasar, Girish Coldrink Cross Road, C.G. Road, Ahmedabad 380009
+                                        ${esc(config.address)}
                                     </p>
                                     <p class="gb-footer__contact-row">
-                                        <a href="mailto:${config.email}" class="gb-footer__link"><i class="fa-solid fa-envelope me-2" aria-hidden="true"></i>${config.email}</a>
+                                        <a href="mailto:${config.email}" class="gb-footer__link"><i class="fa-regular fa-envelope me-2" aria-hidden="true"></i>${config.email}</a>
                                     </p>${hrEmailRow}${phoneRow}
                                     <div class="gb-footer__confidential">
-                                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                                        <i class="fa-regular fa-lock" aria-hidden="true"></i>
                                         <span>Your information is handled confidentially.</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="gb-footer__bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
-                            <p class="gb-m-0">&copy; 2026 <strong class="gb-text-white">Geniebag Solutions</strong>. All Rights Reserved.</p>
-                            <p class="gb-m-0"><a href="contact#contact-form" class="gb-footer__link">Book a Free HR Readiness Call &rarr;</a></p>
+                            <p class="gb-m-0">&copy; 2026 <strong class="gb-text-white">${esc(BRAND)}</strong>. All Rights Reserved. <a href="privacy-notice" class="gb-footer__link gb-footer__privacy">Privacy Notice</a></p>
+                            <p class="gb-m-0"><a href="contact#contact-form" class="gb-footer__link">${CONSULT_LABEL} &rarr;</a></p>
                         </div>
                     </div>
                 </footer>`;
 }
 
-function getTestimonialsHtml() {
-  if (!realTestimonials.length) return "";
-  const cards = realTestimonials
-    .map((t) => {
-      const logoHtml = isFilled(t.logo)
-        ? `<img loading="lazy" decoding="async" src="${esc(t.logo)}" alt="${esc(t.company || t.name)}" class="gb-voice-card__logo">`
-        : "";
-      const industryHtml = isFilled(t.industry)
-        ? `<span class="gb-voice-card__industry">${esc(t.industry)}</span>`
-        : "";
-      const metaParts = [t.designation, t.company].filter(isFilled).map(esc);
-      return `                            <article class="gb-voice-card">
-                                <div>
-                                    ${industryHtml || logoHtml ? `<div class="gb-voice-card__top">${industryHtml}${logoHtml}</div>` : ""}
-                                    <blockquote>&ldquo;${esc(t.quote)}&rdquo;</blockquote>
-                                </div>
-                                <div class="gb-voice-card__author">
-                                    <p class="gb-voice-card__name">${esc(t.name)}</p>
-                                    ${metaParts.length ? `<p class="gb-voice-card__meta">${metaParts.join(" &bull; ")}</p>` : ""}
-                                </div>
-                            </article>`;
-    })
-    .join("\n");
-
-  return `                <!-- Client Voices (rendered from data/testimonials.js) -->
-                <section class="gb-sec" id="client-voices">
-                    <div class="container">
-                        <div class="gb-section-head">
-                            <span class="gb-section-head__eyebrow">Client Voices</span>
-                            <h2 class="gb-sec__title">What Leadership Teams Say</h2>
-                            <p class="gb-sec__sub">Verified feedback from organisations partnering with Geniebag Solutions.</p>
-                        </div>
-                        <div class="gb-voices-grid">
-${cards}
-                        </div>
-                    </div>
-                </section>`;
-}
-
-function renderCaseStudyCards(entries) {
-  return entries
-    .map((c) => {
-      const clientLabel = c.anonymised
-        ? isFilled(c.anonymisedLabel)
-          ? c.anonymisedLabel
-          : `A ${c.industry.toLowerCase()} company`
-        : isFilled(c.company)
-        ? c.company
-        : c.industry;
-      const quoteHtml = isFilled(c.quote)
-        ? `<blockquote class="gb-cs-prod-card__quote">&ldquo;${esc(c.quote)}&rdquo;</blockquote>`
-        : "";
-      return `                            <article class="gb-cs-prod-card">
-                                <div>
-                                    <div class="gb-cs-prod-card__badges">
-                                        <span class="gb-cs-pill">${esc(c.industry)}</span>
-                                        ${c.anonymised ? `<span class="gb-cs-pill gb-cs-pill--size">Anonymised Client</span>` : ""}
-                                    </div>
-                                    <h3 class="gb-cs-prod-card__title">${esc(clientLabel)}</h3>
-                                    <dl>
-                                        <div><dt>Client Challenge</dt><dd>${esc(c.clientChallenge)}</dd></div>
-                                        <div><dt>What We Did</dt><dd>${esc(c.whatWeDid)}</dd></div>
-                                        <div><dt>Measurable Outcome</dt><dd>${esc(c.measurableOutcome)}</dd></div>
-                                    </dl>
-                                </div>
-                                ${quoteHtml}
-                            </article>`;
-    })
-    .join("\n");
-}
-
-function getCaseStudiesHomeHtml() {
-  if (!realCaseStudies.length) return "";
-  const cards = renderCaseStudyCards(realCaseStudies.slice(0, 3));
-  return `                <!-- Case Studies Teaser (rendered from data/caseStudies.js) -->
-                <section class="gb-sec gb-sec--soft" id="case-studies-teaser">
-                    <div class="container">
-                        <div class="gb-section-head">
-                            <span class="gb-section-head__eyebrow">Case Studies</span>
-                            <h2 class="gb-sec__title">Measurable HR Compliance Outcomes</h2>
-                            <p class="gb-sec__sub">Practical governance results across growing businesses.</p>
-                        </div>
-                        <div class="gb-cs-prod-grid">
-${cards}
-                        </div>
-                        <div class="text-center mt-4">
-                            <a href="case-studies" class="theme-btn gb-btn-secondary">
-                                <span class="btn-title">View All Case Studies</span>
-                                <span class="btn-arrow-right"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                            </a>
-                        </div>
-                    </div>
-                </section>`;
-}
-
-function getCaseStudiesPageHtml() {
-  if (!realCaseStudies.length) return "";
-  const cards = renderCaseStudyCards(realCaseStudies);
-  return `                <section class="gb-sec gb-sec--soft" id="case-studies-list">
-                    <div class="container">
-                        <div class="gb-section-head">
-                            <span class="gb-section-head__eyebrow">Verified Engagements</span>
-                            <h2 class="gb-sec__title">Practical Impact Across Sectors</h2>
-                        </div>
-                        <div class="gb-cs-prod-grid">
-${cards}
-                        </div>
-                    </div>
-                </section>`;
-}
-
-function getFounderMetaHtml() {
-  if (!IS_LAUNCH) return modeContent.aboutFounderReview;
-  const rows = [
-    `<p><strong>Professional Background &amp; Experience:</strong> 18+ years in HR and outsourcing across India and international markets, supporting SMEs and growing organisations with HR compliance, audits, and governance.</p>`,
-  ];
-  if (isFilled(founderData.notableExperience)) {
-    rows.push(`<p><strong>Notable Experience:</strong> ${esc(founderData.notableExperience)}</p>`);
-  }
-  if (isFilled(founderData.qualifications)) {
-    rows.push(`<p><strong>Qualifications:</strong> ${esc(founderData.qualifications)}</p>`);
-  }
-  if (isFilled(founderData.certificationsAndMemberships)) {
-    rows.push(`<p><strong>Certifications &amp; Memberships:</strong> ${esc(founderData.certificationsAndMemberships)}</p>`);
-  }
-  if (isFilled(founderData.bioParagraph)) {
-    rows.push(`<p class="gba-founder-bio">${esc(founderData.bioParagraph)}</p>`);
-  }
-  return `                                <div class="gba-founder-meta wow fadeInUp" data-wow-delay=".3s">\n                                    ${rows.join("\n                                    ")}\n                                </div>`;
-}
-
-function getFounderLinkedinUrl() {
-  if (isFilled(founderData.linkedinUrl)) return founderData.linkedinUrl.trim();
-  if (isFilled(config.founderLinkedinUrl)) return config.founderLinkedinUrl.trim();
-  return "";
-}
-
-function getPackagePriceHtml(pkgKey) {
-  const show = Boolean(pricingData && pricingData.SHOW_INDICATIVE_PRICING);
-  const pkgs = (pricingData && pricingData.packages) || {};
-  const range = pkgs[pkgKey] || (config.pricing && config.pricing[pkgKey]) || "";
-  if (show && isFilled(range)) {
-    return `<div class="gb-pkg-card__price"><span class="gb-pkg-card__starting">Starting from ${esc(range)}</span><span class="gb-pkg-card__quote-note">Custom quote based on employee strength</span></div>`;
-  }
-  return `<div class="gb-pkg-card__price">Custom quote based on employee strength</div>`;
-}
-
 function getWhatsappHtml() {
-  if (!config.whatsappNumber) return "";
-  return `    <!-- Floating WhatsApp Enquiry Button -->
-    <a href="https://wa.me/${config.whatsappNumber}?text=Hi%20Geniebag%2C%20I%27d%20like%20to%20discuss%20an%20HR%20compliance%20review." target="_blank" rel="noopener noreferrer" class="gb-whatsapp-float" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>`;
+  const wa = config.whatsappNumber
+    ? `    <!-- Floating WhatsApp Enquiry Button -->
+    <a href="https://wa.me/${config.whatsappNumber}?text=${WA_TEXT}" target="_blank" rel="noopener noreferrer" class="gb-whatsapp-float" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>`
+    : "";
+  // Phones (PDF section 17: "Keep the call and enquiry actions easy to reach"):
+  // a fixed bottom bar with the two primary actions, shown below 992px only.
+  const call = config.phone
+    ? `\n        <a href="${telHref()}" class="gb-mobile-bar__btn gb-mobile-bar__btn--call"><i class="fa-regular fa-phone" aria-hidden="true"></i><span class="gb-mobile-bar__label">Call</span></a>`
+    : "";
+  const bar = `
+    <!-- Mobile call & enquiry bar -->
+    <nav class="gb-mobile-bar" aria-label="Quick contact">${call}
+        <a href="contact#contact-form" class="gb-mobile-bar__btn gb-mobile-bar__btn--primary">${CONSULT_LABEL} <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>
+    </nav>`;
+  return wa + bar;
 }
 
 function getContactCardsHtml() {
   const cleanPhone = config.phone ? config.phone.replace(/[^+\d]/g, "") : "";
   const waOrPhoneParts = [];
   if (config.whatsappNumber) {
-    waOrPhoneParts.push(`<a href="https://wa.me/${config.whatsappNumber}?text=Hi%20Geniebag%2C%20I%27d%20like%20to%20discuss%20an%20HR%20compliance%20review." target="_blank" rel="noopener noreferrer">WhatsApp Us</a>`);
+    waOrPhoneParts.push(`<a href="https://wa.me/${config.whatsappNumber}?text=${WA_TEXT}" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>`);
   }
   if (config.phone) {
     waOrPhoneParts.push(`<a href="tel:${cleanPhone}">${config.phone}</a>`);
@@ -452,7 +324,7 @@ function getContactCardsHtml() {
   return `                        <ul class="gbc-info" role="list">
                             <li data-reveal>
                                 <div class="gbc-card">
-                                    <span class="gbc-card__icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+                                    <span class="gbc-card__icon" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span>
                                     <div class="gbc-card__body">
                                         <p class="gbc-card__label">Click to Email</p>
                                         <p class="gbc-card__value"><a href="mailto:${config.email}">${config.email}</a>${config.hrEmail ? ` &bull; <a href="mailto:${config.hrEmail}">${config.hrEmail}</a>` : ""}</p>
@@ -464,10 +336,10 @@ function getContactCardsHtml() {
                             </li>${waCard}
                             <li data-reveal>
                                 <div class="gbc-card">
-                                    <span class="gbc-card__icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                                    <span class="gbc-card__icon" aria-hidden="true"><i class="fa-regular fa-location-dot"></i></span>
                                     <div class="gbc-card__body">
                                         <p class="gbc-card__label">Head Office (Ahmedabad)</p>
-                                        <p class="gbc-card__value gb-u-63">304 Aniket Complex, above Metro Showroom, opp. Jain Derasar, Girish Coldrink Cross Road, C.G. Road, Ahmedabad 380009</p>
+                                        <p class="gbc-card__value gb-u-63">${esc(config.address)}</p>
                                     </div>
                                 </div>
                             </li>
@@ -487,28 +359,28 @@ function replaceOrInsertMarker(content, name, replacementHtml, fallbackRegex) {
   return content;
 }
 
-function replaceModeBlock(content, name, innerHtml, fallbackRegex) {
-  const start = `<!-- GB:MODE:${name}:START -->`;
-  const end = `<!-- GB:MODE:${name}:END -->`;
-  const wrapped = `${start}\n${innerHtml}\n${end}`;
-  const markerRe = new RegExp(
-    start.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[\\s\\S]*?" + end.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
-    "m"
+// Part B: fonts are self-hosted (assets/fonts). Drop Google Fonts and preload the two font files.
+const FONT_PRELOAD =
+  `<link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>`;
+function ensureLocalFonts(content) {
+  content = content
+    .replace(/[ \t]*<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\r?\n?/g, "")
+    .replace(/[ \t]*<link rel="preload" href="assets\/fonts\/[^"]*"[^>]*>\r?\n?/g, "");
+  return content.replace(
+    /([ \t]*)(<link rel="stylesheet" href="assets\/(?:dist\/site\.min|css\/bootstrap\.min)\.css)/,
+    (m, indent, link) => `${indent}${FONT_PRELOAD}\n${indent}${link}`
   );
-  if (markerRe.test(content)) return content.replace(markerRe, wrapped);
-  if (fallbackRegex && fallbackRegex.test(content)) return content.replace(fallbackRegex, wrapped);
-  return content;
 }
 
-function replaceDataBlock(content, name, innerHtml) {
-  const start = `<!-- GB:DATA:${name}:START -->`;
-  const end = `<!-- GB:DATA:${name}:END -->`;
-  const wrapped = innerHtml ? `${start}\n${innerHtml}\n${end}` : `${start}\n${end}`;
-  const markerRe = new RegExp(
-    start.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[\\s\\S]*?" + end.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
-    "m"
-  );
-  return markerRe.test(content) ? content.replace(markerRe, wrapped) : content;
+// Part B: no loading screen (website guide: avoid excessive animation). Removes the
+// preloader markup and the head script that only existed to drive it.
+function removeLoaders(content) {
+  return content
+    .replace(/[ \t]*<script>\s*try \{\s*if \(sessionStorage\.getItem\("genie_is_menu_change"\)[\s\S]*?<\/script>\r?\n?/, "")
+    .replace(/[ \t]*<!--\s*Geniebag Dual Loaders[\s\S]*?<!--\s*Geniebag Loaders End\s*-->\r?\n?/, "")
+    .replace(/[ \t]*<!--\s*Loader 1:[^>]*-->\r?\n?/, "")
+    .replace(/[ \t]*<div id="genie-initial-preloader"[\s\S]*?<div class="preloader-overlay"><\/div>\s*<\/div>\r?\n?/, "");
 }
 
 function ensureThemeCss(content) {
@@ -519,123 +391,153 @@ function ensureThemeCss(content) {
   );
 }
 
-function applyModeToPage(file, html) {
-  // Always clean empty config fields in both modes
+// Part C (C2): sharing-preview and browser tags on every page. Idempotent: removes and re-adds.
+function ensureMetaExtras(content) {
+  // Part C (speed): favicon.svg is a 156 KB embedded PNG; the 32px/16px PNG favicons (2 KB) are used instead.
+  content = content.replace(/[ \t]*<link rel="icon" type="image\/svg\+xml" href="assets\/img\/favicon\.svg">\r?\n?/g, "");
+  content = content.replace(
+    /[ \t]*<meta (?:property="og:(?:locale|image:width|image:height|image:alt)"|name="theme-color")[^>]*>\r?\n?/g,
+    ""
+  );
+  const extras = [
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:alt" content="${esc(BRAND)}: People. Processes. Performance.">`,
+    `<meta property="og:locale" content="en_IN">`,
+    `<meta name="theme-color" content="#14263D">`,
+  ];
+  return content.replace(/([ \t]*)(<meta property="og:image" [^>]*>)/, (m, indent, tag) => `${indent}${tag}\n${extras.map((e) => indent + e).join("\n")}`);
+}
+
+// Part C (C4): structured data (JSON-LD), PDF section 18: "appropriate organisation/service
+// structured data". Built from site-config, data/site-content.js and each page's own head and
+// visible breadcrumb, so it always matches what visitors see. Idempotent.
+const JSONLD_START = "<!-- GB:JSONLD:START -->";
+const JSONLD_END = "<!-- GB:JSONLD:END -->";
+function decodeEntities(t) {
+  return String(t)
+    .replace(/&amp;/g, "&")
+    .replace(/&rsquo;/g, "’")
+    .replace(/&lsquo;/g, "‘")
+    .replace(/&ndash;/g, "–")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+}
+function pageUrl(file) {
+  const slugName = file === "index.html" ? "" : file.replace(/\.html$/, "");
+  return `${config.siteUrl}/${slugName}`;
+}
+function ensureJsonLd(html, file) {
+  const re = new RegExp(`\\s*${JSONLD_START}[\\s\\S]*?${JSONLD_END}`);
+  html = html.replace(re, "");
+  if (file === "404.html") return html; // not indexed
+
+  const SITE = config.siteUrl;
+  const orgId = `${SITE}/#organization`;
+  const siteId = `${SITE}/#website`;
+  const url = pageUrl(file);
+  const title = decodeEntities((html.match(/<title>([^<]*)<\/title>/) || [])[1] || BRAND);
+  const description = decodeEntities((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "");
+  const gp = content.globalPresence;
+  const areaServed = [
+    "India",
+    ...gp.regions.flatMap((r) => r.countries || []),
+  ].map((name) => ({ "@type": "Country", name }));
+
+  const org = {
+    "@type": ["Organization", "ProfessionalService"],
+    "@id": orgId,
+    name: BRAND,
+    alternateName: "Geniebag",
+    url: `${SITE}/`,
+    logo: `${SITE}/${config.logo}`,
+    image: `${SITE}/assets/img/og-image.jpg`,
+    description: content.home.sub,
+    slogan: content.brand.tagline,
+    email: config.email,
+    telephone: config.phone.replace(/\s+/g, ""),
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "304, Aniket Complex, Above Metro Showroom, Opposite Jain Derasar, Girish Coldrink Cross Road, C.G. Road",
+      addressLocality: "Ahmedabad",
+      addressRegion: "Gujarat",
+      postalCode: "380009",
+      addressCountry: "IN",
+    },
+    areaServed,
+    ...(config.linkedinUrl ? { sameAs: [config.linkedinUrl] } : {}),
+  };
+  const website = { "@type": "WebSite", "@id": siteId, url: `${SITE}/`, name: BRAND, publisher: { "@id": orgId }, inLanguage: "en-IN" };
+
+  // Breadcrumb from the page's visible breadcrumb navigation
+  const navBlock = (html.match(/<nav aria-label="Breadcrumb">([\s\S]*?)<\/nav>/) || [])[1] || "";
+  const crumbs = [];
+  for (const m of navBlock.matchAll(/<a href="([^"]*)">([^<]*)<\/a>|<li aria-current="page">([^<]*)<\/li>/g)) {
+    if (m[1] !== undefined) crumbs.push({ name: decodeEntities(m[2].trim()), url: m[1] === "/" ? `${SITE}/` : `${SITE}/${m[1].replace(/^\//, "")}` });
+    else crumbs.push({ name: decodeEntities(m[3].trim()), url });
+  }
+  const breadcrumb = crumbs.length
+    ? {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })),
+      }
+    : null;
+
+  const webpage = {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    isPartOf: { "@id": siteId },
+    about: { "@id": orgId },
+    inLanguage: "en-IN",
+    ...(breadcrumb ? { breadcrumb: { "@id": breadcrumb["@id"] } } : {}),
+  };
+
+  const graph = [org, website, webpage];
+  if (breadcrumb) graph.push(breadcrumb);
+  const svc = SERVICES.find((s) => `${s.slug}.html` === file);
+  if (svc) {
+    graph.push({
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name: svc.title,
+      description: svc.description,
+      serviceType: svc.nav,
+      url,
+      provider: { "@id": orgId },
+      areaServed,
+    });
+  }
+  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2).replace(/<\//g, "<\\/");
+  const block = `\n        ${JSONLD_START}\n        <script type="application/ld+json">\n${json}\n        </script>\n        ${JSONLD_END}`;
+  return html.replace(/\s*<\/head>/, `${block}\n    </head>`);
+}
+
+// Page-specific blocks (only the hand-written contact page needs them)
+function applyPageBlocks(file, html) {
   if (!config.phone && !config.whatsappNumber) {
     html = html.replace(/<li[^>]*>\s*<div class="gbc-card">[\s\S]*?WhatsApp &amp; Click to Call[\s\S]*?<\/li>/gi, "");
   }
-  if (!config.businessHours) {
-    html = html.replace(/<p[^>]*>Hours: \[PLACEHOLDER: Business hours\]<\/p>/gi, "");
-  }
-  if (!config.bookingLink) {
-    html = html.replace(
-      /Request a preferred date and time below, or book directly via our calendar link:\s*<a[^>]*>\[PLACEHOLDER_BOOKING_LINK\]<\/a>/gi,
-      "Request a preferred date and time below."
-    );
-  }
-  if (!config.founderLinkedinUrl) {
-    html = html.replace(/<a href="\[PLACEHOLDER_LINKEDIN_URL\][^>]*>[\s\S]*?<\/a>/gi, "");
-  }
-  if (!config.whatsappNumber) {
-    html = html.replace(/<a href="https:\/\/wa\.me\/\[PLACEHOLDER_NUMBER\][^>]*>[\s\S]*?<\/a>/gi, "");
-  }
-
-  // Reversible mode blocks
-  if (file === "index.html") {
-    html = replaceDataBlock(html, "TESTIMONIALS", getTestimonialsHtml());
-    html = replaceDataBlock(html, "CASE_STUDIES_HOME", getCaseStudiesHomeHtml());
-    html = replaceModeBlock(
-      html,
-      "HOME_PROOF",
-      IS_LAUNCH ? "" : modeContent.homeProofReview,
-      /<!-- 7\. Proof[\s\S]*?<section class="gb-sec gb-sec--soft" id="proof">[\s\S]*?<\/section>/i
-    );
-  }
-
-  if (file === "about.html") {
-    html = replaceModeBlock(
-      html,
-      "ABOUT_FOUNDER",
-      getFounderMetaHtml(),
-      /<div class="gba-founder-meta[\s\S]*?<\/div>/i
-    );
-    const fLinkedin = getFounderLinkedinUrl();
-    html = replaceDataBlock(
-      html,
-      "FOUNDER_SOCIAL",
-      fLinkedin
-        ? `                                        <a href="${esc(fLinkedin)}" target="_blank" rel="noopener noreferrer" aria-label="Krishant on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>`
-        : ""
-    );
-    html = replaceDataBlock(
-      html,
-      "FOUNDER_LINKEDIN_BTN",
-      fLinkedin
-        ? `                                    <a href="${esc(fLinkedin)}" target="_blank" rel="noopener noreferrer" class="theme-btn gb-btn-secondary"><span class="btn-title"><i class="fa-brands fa-linkedin-in me-1" aria-hidden="true"></i> Connect on LinkedIn</span></a>`
-        : ""
-    );
-    html = replaceModeBlock(
-      html,
-      "ABOUT_WHY",
-      IS_LAUNCH ? "" : modeContent.aboutWhyReview,
-      /<div class="gba-why-started[\s\S]*?<\/div>/i
-    );
-    html = replaceModeBlock(
-      html,
-      "ABOUT_CONF",
-      IS_LAUNCH ? modeContent.aboutConfLaunch : modeContent.aboutConfReview,
-      /<!-- 6\. Confidentiality and Data Handling -->[\s\S]*?<section[^>]*id="confidentiality">[\s\S]*?<\/section>/i
-    );
-  }
-
-  if (file === "service.html") {
-    html = replaceDataBlock(html, "PRICE_HEALTH", getPackagePriceHtml("healthCheck"));
-    html = replaceDataBlock(html, "PRICE_AUDIT", getPackagePriceHtml("comprehensiveAudit"));
-    html = replaceDataBlock(html, "PRICE_GOVERNANCE", getPackagePriceHtml("governanceSupport"));
-  }
-
-  if (file === "case-studies.html") {
-    // Remove any duplicate inline CTA band above GB:SHARED:CTA
-    html = html.replace(/<!-- 6\. Final CTA Band -->[\s\S]*?(?=<!-- Closing Call to Action Banner -->|<!-- GB:SHARED:CTA:START -->)/i, "");
-    if (IS_LAUNCH && !HAS_REAL_CASE_STUDIES) {
-      if (!/name="robots"/i.test(html)) {
-        html = html.replace("</head>", '        <meta name="robots" content="noindex">\n    </head>');
-      }
-    } else {
-      html = html.replace(/\s*<meta\s+name="robots"\s+content="noindex">\s*/gi, "\n");
-    }
-    html = replaceModeBlock(
-      html,
-      "CASE_STUDIES_BODY",
-      HAS_REAL_CASE_STUDIES ? getCaseStudiesPageHtml() : IS_LAUNCH ? "" : modeContent.caseStudiesReviewBody,
-      /<!-- 2\. Client Logos -->[\s\S]*?(?=<!-- Closing Call to Action Banner -->|<!-- GB:SHARED:CTA:START -->)/i
-    );
-  }
-
-  if (file === "faq.html") {
-    for (const rw of modeContent.faqRewrites) {
-      const from = IS_LAUNCH ? rw.review : rw.launch;
-      const to = IS_LAUNCH ? rw.launch : rw.review;
-      html = html.split(from).join(to);
-    }
-  }
-
   if (file === "contact.html") {
     html = replaceOrInsertMarker(
       html,
-      "CONTACT_CARDS",
-      getContactCardsHtml(),
-      /<ul class="gbc-info"[\s\S]*?<\/ul>/i
+      "SERVICE_OPTIONS",
+      SERVICES.map(
+        (sv) => `                                                <option value="${esc(sv.title)}" data-slug="${sv.slug}">${esc(sv.title)}</option>`
+      ).join("\n")
     );
-    const slaReview = "We&rsquo;ll respond within one business day. <span>[CONFIRM SLA]</span>";
-    const slaLaunch = "We&rsquo;ll get back to you promptly.";
-    if (IS_LAUNCH) {
-      html = html.replace(/We&rsquo;ll respond within one business day\.\s*(?:<span[^>]*>\[CONFIRM SLA\]<\/span>)?/i, slaLaunch);
-    } else {
-      html = html.replace(slaLaunch, slaReview);
-    }
+    html = replaceOrInsertMarker(
+      html,
+      "SERVICE_LINKS",
+      SERVICES.map(
+        (sv) => `                                        <li><a href="${sv.slug}"><i class="fa-regular fa-arrow-right" aria-hidden="true"></i>${esc(sv.nav)}</a></li>`
+      ).join("\n")
+    );
+    html = replaceOrInsertMarker(html, "CONTACT_CARDS", getContactCardsHtml(), /<ul class="gbc-info"[\s\S]*?<\/ul>/i);
   }
-
   return html;
 }
 
@@ -648,6 +550,9 @@ for (const page of PAGES) {
   let html = fs.readFileSync(filePath, "utf8");
 
   html = ensureThemeCss(html);
+  html = ensureLocalFonts(html);
+  html = removeLoaders(html);
+  html = ensureMetaExtras(html);
   html = replaceOrInsertMarker(html, "SKIP", getSkipHtml(), /(<body[^>]*>)/i);
   html = replaceOrInsertMarker(
     html,
@@ -655,59 +560,42 @@ for (const page of PAGES) {
     getOffcanvasHtml(),
     /\s*<!--\s*Offcanvas Area Start\s*-->[\s\S]*?<div class="offcanvas__overlay"><\/div>/i
   );
-  html = replaceOrInsertMarker(
-    html,
-    "HEADER",
-    getHeaderHtml(page.active),
-    /\s*<!--\s*Header Section Start\s*-->[\s\S]*?<\/header>/i
-  );
-  html = replaceOrInsertMarker(
-    html,
-    "CTA",
-    getCtaHtml(page.ctaTitle),
-    /\s*<!--\s*Closing Call to Action Banner[\s\S]*?<\/section>/i
-  );
-  html = replaceOrInsertMarker(
-    html,
-    "FOOTER",
-    getFooterHtml(),
-    /\s*<!--\s*Footer Section Start\s*-->[\s\S]*?<\/footer>/i
-  );
-  html = replaceOrInsertMarker(
-    html,
-    "WHATSAPP",
-    getWhatsappHtml(),
-    /\s*<!--\s*Floating WhatsApp Enquiry Button\s*-->[\s\S]*?<\/a>/i
-  );
+  html = replaceOrInsertMarker(html, "HEADER", getHeaderHtml(page.active), /\s*<!--\s*Header Section Start\s*-->[\s\S]*?<\/header>/i);
+  html = replaceOrInsertMarker(html, "CTA", getCtaHtml(page.ctaTitle), /\s*<!--\s*Closing Call to Action Banner[\s\S]*?<\/section>/i);
+  html = replaceOrInsertMarker(html, "FOOTER", getFooterHtml(), /\s*<!--\s*Footer Section Start\s*-->[\s\S]*?<\/footer>/i);
+  html = replaceOrInsertMarker(html, "WHATSAPP", getWhatsappHtml(), /\s*<!--\s*Floating WhatsApp Enquiry Button\s*-->[\s\S]*?<\/a>/i);
 
-  html = applyModeToPage(page.file, html);
+  html = applyPageBlocks(page.file, html);
+  html = ensureJsonLd(html, page.file);
 
   fs.writeFileSync(filePath, html, "utf8");
-  console.log(`Synced (${config.MODE}): ${page.file}`);
+  console.log(`Synced: ${page.file}`);
 }
 
-// Update sitemap.xml dynamically based on MODE
+// Sitemap: every live page, with last-modified dates (PDF section 18: "a sitemap")
+const SITE = config.siteUrl;
+const today = new Date().toISOString().slice(0, 10);
 const sitemapUrls = [
-  { loc: "https://genibag2-0.vercel.app/", prio: "1.0" },
-  { loc: "https://genibag2-0.vercel.app/about", prio: "0.8" },
-  { loc: "https://genibag2-0.vercel.app/service", prio: "0.9" },
-  { loc: "https://genibag2-0.vercel.app/service-details", prio: "0.8" },
-  ...(!IS_LAUNCH || HAS_REAL_CASE_STUDIES ? [{ loc: "https://genibag2-0.vercel.app/case-studies", prio: "0.8" }] : []),
-  { loc: "https://genibag2-0.vercel.app/faq", prio: "0.7" },
-  { loc: "https://genibag2-0.vercel.app/contact", prio: "0.9" },
+  { loc: `${SITE}/`, prio: "1.0" },
+  { loc: `${SITE}/about`, prio: "0.8" },
+  { loc: `${SITE}/service`, prio: "0.9" },
+  ...SERVICES.map((s) => ({ loc: `${SITE}/${s.slug}`, prio: "0.9" })),
+  { loc: `${SITE}/industries`, prio: "0.8" },
+  { loc: `${SITE}/global-presence`, prio: "0.8" },
+  { loc: `${SITE}/clients`, prio: "0.7" },
+  { loc: `${SITE}/careers`, prio: "0.7" },
+  { loc: `${SITE}/contact`, prio: "0.9" },
+  ...EXTRA_SITEMAP_PAGES.map((p) => ({ loc: `${SITE}/${p.slug}`, prio: p.prio })),
 ];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls
-  .map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <priority>${u.prio}</priority>\n  </url>`)
+  .map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${u.prio}</priority>\n  </url>`)
   .join("\n")}\n</urlset>\n`;
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemapXml, "utf8");
+fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`, "utf8");
 
-// Update vercel.json 302 redirect for /case-studies in launch mode
+// Permanent redirects for retired pages (Vercel). _redirects and .htaccess carry the same list.
 const vercelPath = path.join(ROOT, "vercel.json");
 const vercelCfg = JSON.parse(fs.readFileSync(vercelPath, "utf8"));
-if (IS_LAUNCH && !HAS_REAL_CASE_STUDIES) {
-  vercelCfg.redirects = [{ source: "/case-studies", destination: "/about", permanent: false }];
-} else {
-  delete vercelCfg.redirects;
-}
+vercelCfg.redirects = REDIRECTS.map((r) => ({ source: r.from, destination: r.to, permanent: true }));
 fs.writeFileSync(vercelPath, JSON.stringify(vercelCfg, null, 2) + "\n", "utf8");
-console.log(`Updated sitemap.xml & vercel.json for MODE=${config.MODE}`);
+console.log(`Updated sitemap.xml (${sitemapUrls.length} pages), robots.txt and vercel.json (${REDIRECTS.length} redirects)`);

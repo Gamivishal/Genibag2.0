@@ -49,9 +49,19 @@
   ],
   "redirects": [
     {
+      "source": "/service-details",
+      "destination": "/hr-compliance-audit",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/hr-compliance-audit",
+      "permanent": true
+    },
+    {
       "source": "/case-studies",
-      "destination": "/about",
-      "permanent": false
+      "destination": "/clients",
+      "permanent": true
     }
   ]
 }

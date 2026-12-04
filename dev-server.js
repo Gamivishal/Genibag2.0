@@ -25,6 +25,17 @@ const params = {
                 return;
             }
 
+            // Same permanent redirects as production (vercel.json), so they can be tested locally
+            try {
+                const redirects = JSON.parse(fs.readFileSync(path.join(rootDir, 'vercel.json'), 'utf8')).redirects || [];
+                const hit = redirects.find((r) => r.source === cleanPath.replace(/\.html$/, '').replace(/\/$/, ''));
+                if (hit) {
+                    res.writeHead(hit.permanent ? 301 : 302, { Location: hit.destination + queryString });
+                    res.end();
+                    return;
+                }
+            } catch (e) {}
+
             // Strip trailing slash if present (except root)
             if (cleanPath.length > 1 && cleanPath.endsWith('/')) {
                 cleanPath = cleanPath.slice(0, -1);

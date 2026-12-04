@@ -8,44 +8,40 @@ const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "assets", "dist");
 fs.mkdirSync(DIST, { recursive: true });
 
+const { services } = require("../data/site-content");
 const HTML_FILES = [
   "index.html",
   "about.html",
   "service.html",
-  "service-details.html",
-  "case-studies.html",
-  "faq.html",
+  ...services.map((s) => `${s.slug}.html`),
+  "industries.html",
+  "global-presence.html",
+  "clients.html",
+  "careers.html",
   "contact.html",
+  "privacy-notice.html",
   "404.html",
 ].map((f) => path.join(ROOT, f));
 
+// animate.css removed (Part C speed): the scroll reveal uses its own gbReveal* keyframes in geniebag-theme.css
 const BASE_CSS = [
   "assets/css/bootstrap.min.css",
   "assets/css/all.min.css",
-  "assets/css/animate.css",
   "assets/css/meanmenu.css",
-  "assets/css/swiper-bundle.min.css",
   "assets/css/main.css",
   "assets/css/legacy-sections.css",
 ];
 
+// Only stylesheets a page actually links (home-v2, about-v2 and services-v2 served the old pages)
 const PAGE_CSS = [
-  "assets/css/home-v2.css",
-  "assets/css/about-v2.css",
-  "assets/css/services-v2.css",
-  "assets/css/case-studies-v2.css",
-  "assets/css/faq-v2.css",
   "assets/css/contact.css",
+  "assets/css/pages-v3.css",
 ];
 
 const CORE_JS = [
+  // Part C (speed): Bootstrap JS, GSAP (+ScrollTrigger, SplitText) and Swiper removed;
+  // no page uses sliders, Bootstrap components or GSAP effects after Part B.
   "assets/js/jquery-3.7.1.min.js",
-  "assets/js/bootstrap.bundle.min.js",
-  "assets/js/gsap.min.js",
-  "assets/js/ScrollTrigger.min.js",
-  "assets/js/ScrollSmoother.min.js",
-  "assets/js/SplitText.min.js",
-  "assets/js/swiper-bundle.min.js",
   "assets/js/jquery.meanmenu.min.js",
   "assets/js/main.js",
 ];
@@ -54,60 +50,28 @@ async function run() {
   // 1. Purge unused CSS from vendor/legacy sheets
   const contentSources = [
     ...HTML_FILES.map((f) => ({ raw: fs.readFileSync(f, "utf8"), extension: "html" })),
-    ...["assets/js/main.js", "assets/js/about.js", "assets/js/contact.js"].map((f) => ({
+    ...["assets/js/main.js", "assets/js/contact.js", "assets/js/jquery.meanmenu.min.js"].map((f) => ({
       raw: fs.readFileSync(path.join(ROOT, f), "utf8"),
       extension: "js",
     })),
   ];
 
+  // Part C (speed): purge the vendor CSS and the theme against the real pages and scripts.
+  // Only classes that scripts build at runtime are whitelisted; everything else must
+  // appear in a page or script to be kept.
   const purgeRes = await new PurgeCSS().purge({
     content: contentSources,
     defaultExtractor: (content) => content.match(/[A-Za-z0-9_-]+/g) || [],
-    css: BASE_CSS.map((f) => ({ raw: fs.readFileSync(path.join(ROOT, f), "utf8") })),
+    css: [...BASE_CSS, "assets/css/geniebag-theme.css"].map((f) => ({ raw: fs.readFileSync(path.join(ROOT, f), "utf8") })),
     safelist: {
       standard: [
-        "sticky",
-        "info-open",
-        "overlay-open",
-        "active",
-        "active-block",
-        "current",
-        "show",
-        "open",
-        "opened",
-        "collapsed",
-        "collapsing",
-        "fade",
-        "wow",
-        "mean-container",
-        "mean-bar",
-        "mean-nav",
-        "mean-reveal",
-        "mean-expand",
+        "sticky", "info-open", "overlay-open", "active", "show", "open", "locked", "gb-menu-open",
+        "wow", "animated", "gb-rv-play", "gb-rv-done",
+        // meanmenu plugin (mobile menu) state classes
+        "mean-container", "mean-bar", "mean-nav", "mean-expand", "mean-clicked", "mean-last", "mean-remove",
+        "meanmenu-reveal", "meanclose", "dropdown-opened",
       ],
-      deep: [
-        /^is-/,
-        /^swiper-/,
-        /^mean-/,
-        /^fadeIn/,
-        /^animate__/,
-        /^gb-/,
-        /^gbc-/,
-        /^gba-/,
-        /^gbh-/,
-        /^fa-/,
-        /^col-/,
-        /^d-/,
-        /^flex-/,
-        /^gap-/,
-        /^justify-/,
-        /^align-/,
-        /^mt-/,
-        /^mb-/,
-        /^ms-/,
-        /^me-/,
-        /^py-/,
-      ],
+      deep: [/^is-/, /^gb-rv-/, /^mean/],
     },
   });
 
@@ -118,8 +82,7 @@ async function run() {
     .replace(/url\((['"]?)assets\/img\//gi, "url($1../img/")
     .replace(/font-display:\s*block/gi, "font-display: swap");
 
-  const themeCss = fs.readFileSync(path.join(ROOT, "assets/css/geniebag-theme.css"), "utf8");
-  const rawSiteCss = purgedCombined + "\n" + themeCss;
+  const rawSiteCss = purgedCombined; // the theme is purged together with the vendor CSS (it comes last, so it still wins)
   const minSiteCss = esbuild.transformSync(rawSiteCss, { loader: "css", minify: true }).code;
   fs.writeFileSync(path.join(DIST, "site.min.css"), minSiteCss, "utf8");
   console.log(`Built assets/dist/site.min.css (${(minSiteCss.length / 1024).toFixed(1)} KB)`);
@@ -133,6 +96,43 @@ async function run() {
     console.log(`Built assets/dist/${outName} (${(min.length / 1024).toFixed(1)} KB)`);
   }
 
+  // 2b. Part C (speed): icon-font subsets. The full Font Awesome fonts are ~450 KB; the site
+  // uses ~50 icons. Collect every icon code the built CSS uses and keep only those glyphs.
+  // File names carry a content hash because /assets/dist is cached for a year.
+  {
+    const subsetFont = require("subset-font");
+    const distCss = ["site.min.css", ...PAGE_CSS.map((p) => path.basename(p, ".css") + ".min.css")]
+      .map((f) => fs.readFileSync(path.join(DIST, f), "utf8"))
+      .join("\n");
+    // Every character any CSS `content` value can draw: hex escapes ("\f095") and plain
+    // characters (Font Awesome draws some icons, e.g. fa-plus, as a literal "+").
+    const codes = new Set();
+    for (const m of distCss.matchAll(/content:\s*"((?:[^"\\]|\\.)*)"/g)) {
+      const value = m[1].replace(/\\([0-9a-fA-F]{1,6})\s?/g, (x, hex) => String.fromCodePoint(parseInt(hex, 16))).replace(/\\(.)/g, "$1");
+      for (const ch of value) codes.add(ch.codePointAt(0));
+    }
+    for (const m of distCss.matchAll(/--fa:\s*"((?:[^"\\]|\\.)*)"/g)) {
+      const value = m[1].replace(/\\([0-9a-fA-F]{1,6})\s?/g, (x, hex) => String.fromCodePoint(parseInt(hex, 16)));
+      for (const ch of value) codes.add(ch.codePointAt(0));
+    }
+    const text = String.fromCodePoint(...codes);
+    for (const f of fs.readdirSync(DIST)) if (/^fa-(regular|brands)-400\.[a-f0-9]+\.woff2$/.test(f)) fs.unlinkSync(path.join(DIST, f));
+    let siteCss = fs.readFileSync(path.join(DIST, "site.min.css"), "utf8");
+    for (const face of ["regular", "brands"]) {
+      const src = path.join(ROOT, "assets/webfonts", `fa-${face}-400.woff2`);
+      const out = await subsetFont(fs.readFileSync(src), text, { targetFormat: "woff2" });
+      const name = `fa-${face}-400.${crypto.createHash("md5").update(out).digest("hex").slice(0, 10)}.woff2`;
+      fs.writeFileSync(path.join(DIST, name), out);
+      // Point every @font-face that used the full font at the subset (woff2 is supported by all target browsers)
+      siteCss = siteCss.replace(
+        new RegExp(`url\\(\\.\\./webfonts/fa-${face}-400\\.woff2\\) format\\("woff2"\\),url\\(\\.\\./webfonts/fa-${face}-400\\.ttf\\) format\\("truetype"\\)`, "g"),
+        `url(${name}) format("woff2")`
+      );
+      console.log(`Built assets/dist/${name} (${(out.length / 1024).toFixed(1)} KB, ${codes.size} icon codes)`);
+    }
+    fs.writeFileSync(path.join(DIST, "site.min.css"), siteCss, "utf8");
+  }
+
   // 3. Bundle & minify Core JS
   const coreRaw = CORE_JS.map((rel) => fs.readFileSync(path.join(ROOT, rel), "utf8")).join(";\n");
   const coreMin = esbuild.transformSync(coreRaw, { loader: "js", minify: true }).code;
@@ -140,7 +140,7 @@ async function run() {
   console.log(`Built assets/dist/core.min.js (${(coreMin.length / 1024).toFixed(1)} KB)`);
 
   // 4. Minify page-specific JS
-  for (const jsFile of ["assets/js/about.js", "assets/js/contact.js", "assets/js/jquery.waypoints.js", "assets/js/jquery.counterup.min.js"]) {
+  for (const jsFile of ["assets/js/contact.js"]) {
     const src = fs.readFileSync(path.join(ROOT, jsFile), "utf8");
     const min = esbuild.transformSync(src, { loader: "js", minify: true }).code;
     const outName = path.basename(jsFile, ".js").replace(/\.min$/, "") + ".min.js";
@@ -180,7 +180,7 @@ async function run() {
     }
 
     // Replace Core JS stack with assets/dist/core.min.js (ensure core.min.js loads before page-specific scripts)
-    for (const j of CORE_JS) {
+    for (const j of [...CORE_JS, "assets/js/bootstrap.bundle.min.js", "assets/js/gsap.min.js", "assets/js/ScrollTrigger.min.js", "assets/js/SplitText.min.js", "assets/js/swiper-bundle.min.js"]) {
       const re = new RegExp(`\\s*<script\\s+src="${j.replace(/\./g, "\\.")}"[^>]*><\\/script>`, "gi");
       if (j === "assets/js/main.js") {
         html = html.replace(re, '\n        <script src="assets/dist/core.min.js" defer></script>');
@@ -188,18 +188,12 @@ async function run() {
         html = html.replace(re, "");
       }
     }
+    // Part C (speed): the old counter animation (waypoints + counterup) is no longer used;
+    // the homepage stats are plain text.
     html = html
-      .replace(/\s*<script\s+src="assets\/(?:js|dist)\/jquery\.waypoints(?:\.min)?\.js"[^>]*><\/script>/gi, "")
-      .replace(/\s*<script\s+src="assets\/(?:js|dist)\/jquery\.counterup(?:\.min)?\.js"[^>]*><\/script>/gi, "");
-    if (path.basename(htmlPath) === "index.html") {
-      html = html.replace(
-        '<script src="assets/dist/core.min.js" defer></script>',
-        '<script src="assets/dist/core.min.js" defer></script>\n        <script src="assets/dist/jquery.waypoints.min.js" defer></script>\n        <script src="assets/dist/jquery.counterup.min.js" defer></script>'
-      );
-    }
-    html = html
-      .replace("assets/js/about.js", "assets/dist/about.min.js")
-      .replace("assets/js/contact.js", "assets/dist/contact.min.js");
+      .replace(/\s*<script\s+src="assets\/(?:js|dist)\/jquery\.waypoints(?:\.min)?\.js[^"]*"[^>]*><\/script>/gi, "")
+      .replace(/\s*<script\s+src="assets\/(?:js|dist)\/jquery\.counterup(?:\.min)?\.js[^"]*"[^>]*><\/script>/gi, "");
+    html = html.replace("assets/js/contact.js", "assets/dist/contact.min.js");
 
     fs.writeFileSync(htmlPath, html, "utf8");
   }

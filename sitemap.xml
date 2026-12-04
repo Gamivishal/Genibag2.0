@@ -2,26 +2,82 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://genibag2-0.vercel.app/</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://genibag2-0.vercel.app/about</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://genibag2-0.vercel.app/service</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://genibag2-0.vercel.app/service-details</loc>
+    <loc>https://genibag2-0.vercel.app/recruitment-staffing</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://genibag2-0.vercel.app/international-recruitment</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://genibag2-0.vercel.app/business-process-outsourcing</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://genibag2-0.vercel.app/hr-outsourcing-payroll</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://genibag2-0.vercel.app/hr-compliance-audit</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://genibag2-0.vercel.app/organisational-advisory-training</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://genibag2-0.vercel.app/hr-technology-virtual-hr</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://genibag2-0.vercel.app/industries</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://genibag2-0.vercel.app/faq</loc>
+    <loc>https://genibag2-0.vercel.app/global-presence</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://genibag2-0.vercel.app/clients</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://genibag2-0.vercel.app/careers</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://genibag2-0.vercel.app/contact</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://genibag2-0.vercel.app/privacy-notice</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.3</priority>
   </url>
 </urlset>

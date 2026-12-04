@@ -128,14 +128,15 @@
 
         var MESSAGES = {
             name: { valueMissing: "Please enter your name." },
-            email2: { valueMissing: "Please enter your email address.", typeMismatch: "Please enter a valid email, e.g. name@company.com." },
-            phone: { valueMissing: "Please enter your phone or WhatsApp number.", customError: "Please enter a valid phone number (7 to 15 digits)." },
-            subject: { valueMissing: "Please enter your company name." },
-            industry: { valueMissing: "Please select your industry." },
-            employee_strength: { valueMissing: "Please select your employee strength." },
+            company: { valueMissing: "Please enter your company name." },
+            email2: { valueMissing: "Please enter your business email.", typeMismatch: "Please enter a valid email, e.g. name@company.com." },
+            phone: { valueMissing: "Please enter your contact number.", customError: "Please enter a valid phone number (7 to 15 digits)." },
+            location: { valueMissing: "Please enter your country or location." },
+            service: { valueMissing: "Please select the service you need." },
+            message: { valueMissing: "Please describe your requirement briefly." },
             "gbc-consent": { valueMissing: "Please confirm we may contact you about your enquiry." }
         };
-        var checked = Array.prototype.slice.call(form.querySelectorAll(".gbc-field input[required], .gbc-field select[required], #gbc-consent"));
+        var checked = Array.prototype.slice.call(form.querySelectorAll(".gbc-field input[required], .gbc-field select[required], .gbc-field textarea[required], #gbc-consent"));
 
         function wrapOf(input) { return input.closest(".gbc-field, .gbc-consent"); }
         function errorFor(input) {
@@ -195,19 +196,13 @@
             });
         });
 
-        // Preselect package or service chip from ?package=... or ?service=... query params
-        var pkgInput = form.querySelector("#selected_package");
+        // Preselect the service from ?service=<page-slug> (each service page links here with it)
+        var serviceSelect = form.querySelector("#service");
         try {
-            var params = new URLSearchParams(window.location.search);
-            var rawPkg = (params.get("package") || "").trim();
-            if (pkgInput && rawPkg) pkgInput.value = rawPkg;
-            var target = (rawPkg || params.get("service") || "").trim().toLowerCase();
-            if (target) {
-                chips.forEach(function (chip) {
-                    var label = chip.textContent.trim().toLowerCase();
-                    if (label === target || label.indexOf(target) !== -1 || target.indexOf(label) !== -1) {
-                        chip.setAttribute("aria-pressed", "true");
-                    }
+            var wanted = (new URLSearchParams(window.location.search).get("service") || "").trim().toLowerCase();
+            if (serviceSelect && wanted) {
+                Array.prototype.forEach.call(serviceSelect.options, function (opt) {
+                    if (opt.getAttribute("data-slug") === wanted || opt.value.toLowerCase() === wanted) serviceSelect.value = opt.value;
                 });
             }
         } catch (e) {}
@@ -275,7 +270,7 @@
             if (msgBox) { msgBox.textContent = ""; msgBox.className = "form-message gbc-form__msg"; }
 
             var FALLBACK = "We could not send your enquiry right now. Please try again or reach us directly on WhatsApp or email.";
-            var WA_URL = "https://wa.me/919825022616?text=Hi%20Geniebag%2C%20I%27d%20like%20to%20book%20a%20Free%20HR%20Readiness%20Call.";
+            var WA_URL = "https://wa.me/919825022616?text=Hi%20Geniebag%2C%20I%27d%20like%20to%20discuss%20my%20requirement.";
             function showError(text) {
                 setLoading(false);
                 if (!msgBox) return;
@@ -293,8 +288,8 @@
                 wa.textContent = "Message us on WhatsApp (+91 98250 22616)";
                 var sep = document.createTextNode(" or email ");
                 var em = document.createElement("a");
-                em.href = "mailto:info@geniebag.com";
-                em.textContent = "info@geniebag.com";
+                em.href = "mailto:hr@geniebag.com";
+                em.textContent = "hr@geniebag.com";
                 actions.appendChild(wa);
                 actions.appendChild(sep);
                 actions.appendChild(em);
@@ -304,7 +299,7 @@
             var endpoint = form.getAttribute("action");
             if (!endpoint || !window.fetch) {
                 // Never confirm an enquiry that was not sent.
-                showError("Our form is unavailable right now. Please email us at info@geniebag.com.");
+                showError("Our form is unavailable right now. Please email us at hr@geniebag.com.");
                 return;
             }
 
@@ -333,7 +328,7 @@
                 })
                 .catch(function (err) {
                     showError(err && err.name === "AbortError"
-                        ? "This is taking longer than expected. Please try again or email info@geniebag.com."
+                        ? "This is taking longer than expected. Please try again or email hr@geniebag.com."
                         : FALLBACK);
                 })
                 .then(function () { clearTimeout(timer); });

@@ -1,16 +1,18 @@
 {
   "name": "geniebag-solutions",
   "version": "1.0.0",
-  "description": "Geniebag Solutions - HR Compliance & Audit Consultancy",
+  "description": "Geniebag HR & Outsourcing Solutions website",
   "scripts": {
     "dev": "node dev-server.js",
+    "pages": "node scripts/build-pages.js",
     "sync": "node scripts/sync-shared.js",
     "build:assets": "node scripts/build-assets.js",
-    "build": "npm run sync && npm run build:assets"
+    "build": "npm run pages && npm run sync && npm run build:assets"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
     "live-server": "^1.2.2",
-    "purgecss": "^9.1.0"
+    "purgecss": "^9.1.0",
+    "subset-font": "^2.10.0"
   }
 }

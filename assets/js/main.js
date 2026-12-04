@@ -12,7 +12,7 @@
     
       $('#mobile-menu').meanmenu({
         meanMenuContainer: '.mobile-menu',
-        meanScreenWidth: "991", // desktop nav from 992px (audit: nav fits at 1024px); keep in sync with main.css "Audit Phase 2"
+        meanScreenWidth: "1199", // full 8-item nav + "Request a Consultation" CTA from 1200px (PDF section 17); below that the menu collapses to the panel. Keep in sync with geniebag-theme.css "Header breakpoints".
         meanExpand: ['<i class="far fa-plus"></i>'],
     });
 
@@ -1099,26 +1099,18 @@
        Smooth Scroller And Title Animation Js Start
     ================================ */
     if ($('#smooth-wrapper').length && $('#smooth-content').length) {
-        gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
+        // Part C (speed): GSAP is no longer bundled; only register it if a page loads it.
+        if (typeof gsap !== "undefined") {
+            gsap.registerPlugin(ScrollTrigger, SplitText);
+            gsap.config({
+                nullTargetWarn: false,
+            });
+        }
 
-        gsap.config({
-            nullTargetWarn: false,
-        });
-
-        var prefersReducedMotion = window.matchMedia &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        let smoother = ScrollSmoother.create({
-            wrapper: "#smooth-wrapper",
-            content: "#smooth-content",
-            // 1.2s catch-up feels smooth on desktop; disable touch smoothing on mobile so sticky/floating UI stays native
-            smooth: prefersReducedMotion ? 0 : 1.2,
-            effects: !prefersReducedMotion,
-            smoothTouch: 0,
-            normalizeScroll: false,
-            ignoreMobileResize: true,
-        });
-        window.smoother = smoother;
+        // Part B (website guide: avoid excessive animation): GSAP ScrollSmoother is no
+        // longer used. The page scrolls natively; the anchor handlers below fall back
+        // to a short jQuery scroll whenever window.smoother is not set.
+        window.smoother = null;
 
         // Helper to get clean path without leading slash or .html
         function cleanPath(p) {
@@ -1342,6 +1334,8 @@
        Sticky Js Start
     ================================ */
 
+    // Template panel pinning: only when GSAP is loaded and the page has pinned panels (none do now).
+    if (typeof gsap !== "undefined" && document.querySelector(".tp-panel-pin, .tp-panel-pin2")) {
     let pr = gsap.matchMedia();
 	pr.add("(min-width: 1199px)", () => {
 		let tl = gsap.timeline();
@@ -1381,6 +1375,7 @@
             });
         });
     });
+    }
 
      /* ================================
        Approach Anim Js Start
