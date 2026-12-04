@@ -230,10 +230,12 @@ const serviceCards = (opts = {}) =>
     { ...opts, extraClass: "gp-cards--services" } // 4 + 3 grid (Part B decision)
   );
 
-function logosOrSectors(limit) {
+// Home: the suggested logos only (limit). Our Clients page (withMore): suggested + moreLogos.
+function logosOrSectors(limit, withMore) {
   if (c.clients.showLogos && c.clients.logos.length) {
-    return `                        <ul class="gp-logos" role="list">\n${c.clients.logos
-      .slice(0, limit || c.clients.logos.length)
+    const all = withMore ? [...c.clients.logos, ...(c.clients.moreLogos || [])] : c.clients.logos;
+    return `                        <ul class="gp-logos" role="list">\n${all
+      .slice(0, limit || all.length)
       .map(
         (l) =>
           `                            <li class="gp-logo"><img src="assets/img/clients/${l.file}" alt="${esc(l.name)}" loading="lazy" decoding="async"></li>`
@@ -507,7 +509,7 @@ pages.push({
       actions: [btn(contactHref(), "Partner With Us")],
     }),
     section({ id: "why-geniebag", eyebrow: "Why Geniebag", inner: cards(c.whyUs.items, { headingTag: "h2" }) }),
-    section({ soft: true, id: "our-clients", title: "Our Clients", sub: c.clients.intro, inner: logosOrSectors() }),
+    section({ soft: true, id: "our-clients", title: "Our Clients", sub: c.clients.intro, inner: logosOrSectors(0, true) }),
   ].join("\n\n"),
 });
 

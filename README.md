@@ -46,8 +46,7 @@ npm run dev     # local server on http://localhost:3000 (clean URLs)
 
 - `api/contact.js`: Business enquiry form endpoint (Vercel function, sends to hr@geniebag.com via Resend). Go-live steps: `Docs/Go_Live_Email_Setup.md`
 - `Docs/`: Source documents, guides and plans
-- `assets/`: CSS, JavaScript, fonts and images (client logos in `assets/img/clients/`)
-- `_demo_templates_archive/`: Archived original template demo pages (on the unused-files list: `Docs/Unused_Files_For_Approval.md`)
+- `assets/`: CSS, JavaScript, fonts and images (client logos in `assets/img/clients/`). Keep `assets/webfonts/fa-regular-400.woff2` and `fa-brands-400.woff2`: the build makes the small icon fonts from them.
 
 ## Speed (Part C)
 

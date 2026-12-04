@@ -1,7 +1,7 @@
 # Unused files: list for approval
 
 Part C, decision 7: "I list them, you approve the list, then I delete them."
-**Nothing on this list has been deleted.** Reply with the group IDs to delete (for example "delete U1–U11, keep U12").
+**Status (4 Dec 2026): U1–U11 deleted on your approval (608 files, about 35 MB). U12 kept.** One correction: U9 wrongly listed `assets/webfonts/fa-regular-400.woff2` and `fa-brands-400.woff2`, the full icon fonts the build makes its small subsets from. They were **kept**; only the two `.ttf` copies were deleted.
 
 How this list was made: a script read every built page, the built CSS and JavaScript, the build scripts and the server settings, and listed every project file none of them refers to. Then I added the build outputs and libraries that Part C stopped using. Kept on purpose and not listed: the font licence files, the full icon fonts the build subsets from, the 4 temporary hero photos and the client logos.
 

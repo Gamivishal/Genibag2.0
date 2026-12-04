@@ -596,26 +596,42 @@ const clients = {
     "Technology companies",
     "International businesses",
   ],
-  // Logos already published on the current site (assets/img/clients).
-  // PDF Part C: use only authorised logos. Set showLogos to false to show the sector list instead.
+  // PDF section 13 suggested, authorised logos (assets/img/clients).
+  // Set showLogos to false to show the sector list instead.
   showLogos: true,
   logos: [
-    { file: "aarvi-data.webp", name: "Aarvi Data Analytics" },
     { file: "amazon.webp", name: "Amazon" },
+    { file: "indusind-bank.webp", name: "IndusInd Bank" },
+    { file: "hdfc-bank.webp", name: "HDFC Bank" },
+    { file: "edelweiss.webp", name: "Edelweiss" },
+    { file: "chola-ms.webp", name: "Chola MS" },
+    { file: "zydus-hospitals.webp", name: "Zydus Hospitals" },
+    { file: "cims.webp", name: "CIMS Hospital" },
+    { file: "icici-securities.webp", name: "ICICI Securities" },
+    { file: "sterling-hospitals.webp", name: "Sterling Hospitals" },
+    { file: "responsive-industries.webp", name: "Responsive Industries" },
+    { file: "vikram-solar.webp", name: "Vikram Solar" },
+    { file: "jagdish-farshan.webp", name: "Jagdish Farshan" },
+    { file: "rak-ceramics.webp", name: "RAK Ceramics" },
+    { file: "eclinicalworks.webp", name: "eClinicalWorks" },
+    // Acute Research: logo file not supplied yet.
+  ],
+  // More client logos, shown on the Our Clients page only (after the suggested ones above).
+  // These were on the previous website. PDF page 19: "Obtain permission for client logos";
+  // remove any brand that is not authorised (see pending item P4).
+  moreLogos: [
+    { file: "aarvi-data.webp", name: "Aarvi Data Analytics" },
     { file: "ashika.webp", name: "Ashika" },
     { file: "bankers-hospital.webp", name: "Bankers Group of Hospitals" },
     { file: "betterect.webp", name: "Betterect" },
     { file: "calcutta-tube.webp", name: "Calcutta Tube" },
-    { file: "cfi.webp", name: "Cycling Federation of India" },
-    { file: "chola-ms.webp", name: "Chola MS General Insurance" },
-    { file: "cims.webp", name: "CIMS Hospital" },
     { file: "cnb-developer.webp", name: "CNB Developer" },
     { file: "creative-crazy.webp", name: "Creative Crazy" },
     { file: "crystal-ceramics.webp", name: "Crystal Ceramics" },
+    { file: "cfi.webp", name: "Cycling Federation of India" },
     { file: "dangee-dums.webp", name: "Dangee Dums" },
     { file: "dhfl.webp", name: "DHFL" },
     { file: "dj-toyota.webp", name: "DJ Toyota" },
-    { file: "edelweiss.webp", name: "Edelweiss" },
     { file: "emerald-honda.webp", name: "Emerald Honda" },
     { file: "endeavor.webp", name: "Endeavor" },
     { file: "eye-and-u-kenya.webp", name: "Eye & U Kenya" },
@@ -626,14 +642,12 @@ const clients = {
     { file: "gpa.webp", name: "GPA" },
     { file: "halewood.webp", name: "Halewood Laboratories" },
     { file: "hcg.webp", name: "HCG Cancer Care" },
-    { file: "hdfc-bank.webp", name: "HDFC Bank" },
     { file: "hdfc-securities.webp", name: "HDFC Securities" },
     { file: "hge.webp", name: "HGE" },
     { file: "hindustan-project.webp", name: "Hindustan Project" },
     { file: "hkrp.webp", name: "HKRP Innovations LLP" },
     { file: "hof.webp", name: "HOF Furniture & More" },
     { file: "indbest.webp", name: "Indbest Healthcare" },
-    { file: "indusind-bank.webp", name: "IndusInd Bank" },
     { file: "jk-masale.webp", name: "JK Masale" },
     { file: "kunvarji.webp", name: "Kunvarji" },
     { file: "landmark-group.webp", name: "Landmark Group" },
@@ -658,7 +672,6 @@ const clients = {
     { file: "vishvesh.webp", name: "Vishvesh Glasses" },
     { file: "vms.webp", name: "VMS Engineering + Architecture" },
     { file: "zeus.webp", name: "Zeus" },
-    { file: "zydus-hospitals.webp", name: "Zydus Hospitals" },
   ],
 };
 
