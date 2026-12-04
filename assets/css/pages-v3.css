@@ -415,7 +415,7 @@ a.gp-card:hover .gp-card__link { text-decoration: underline; }
   .gp-head--center { grid-column: 3 / span 8; }
   .gp-sec > .container > .gp-prose,
   .gp-sec > .container > .gp-closing,
-  .gp-sec > .container > .gp-note { grid-column: 1 / span 8; }
+  .gp-sec > .container > .gp-note { grid-column: 1 / -1; }   /* full width: no empty right side */
   .gp-hero__title, .gp-hero--home .gp-hero__title { grid-column: 1 / span 9; }
   .gp-hero__sub { grid-column: 1 / span 8; }
 
@@ -501,3 +501,20 @@ a.gp-card:hover .gp-card__link { text-decoration: underline; }
 .gp-legal li { margin-bottom: 6px; }
 .gp-legal li::marker { color: var(--gb-orange); }
 @media (min-width: 768px) { .gp-legal p, .gp-legal li { font-size: 17px; } }
+
+/* ---------- Justified long paragraphs (phone, tablet and PC) ---------- */
+.gp-prose p,
+.gp-hero__sub,
+.gp-split .gp-card__text,
+.gp-head:not(.gp-head--center) .gp-sub,
+.gp-closing,
+.gp-legal p {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Text-only sections (an intro with no heading or cards): less empty space above and below */
+.gp-sec:has(> .container > .gp-prose:only-child) { padding: 48px 0; }
+@media (min-width: 992px) {
+  .gp-sec:has(> .container > .gp-prose:only-child) { padding: 64px 0; }
+}
